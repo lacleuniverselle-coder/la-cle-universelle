@@ -4769,3 +4769,14 @@ body.pq-page { font-family: "Inter", sans-serif; }
 .pq-page .pq-tint .faq-item { max-width: 820px; }
 .pq-page .pq-tint .faq-item { background: #fff; }
 .pq-page .pq-hero .pq-chips li a { display: block; color: inherit; }
+
+/* === FAQ zones (ajout SEO) === */
+.pq-faqlist{max-width:820px;margin:1.5rem auto 0}
+.pq-faqlist details{background:var(--blanc);border:1px solid var(--lilas-clair);border-radius:12px;margin:0 0 .75rem}
+.pq-faqlist summary{cursor:pointer;font-weight:600;color:var(--violet);padding:1rem 1.25rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.pq-faqlist summary::-webkit-details-marker{display:none}
+.pq-faqlist summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--lilas);flex-shrink:0}
+.pq-faqlist details[open] summary::after{content:"\2013"}
+.pq-faqlist summary:focus-visible{outline:3px solid var(--lilas);outline-offset:2px;border-radius:12px}
+.pq-faqlist details p{padding:0 1.25rem 1.1rem;margin:0}
+.pq-faqlist a{color:var(--violet);text-decoration:underline}
