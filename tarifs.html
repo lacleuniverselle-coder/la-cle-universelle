@@ -37,6 +37,18 @@
   <link rel="manifest" href="site.webmanifest">
   <script src="script.js" defer></script>
   <title>Tarifs serrurerie à Toulouse — Dépannage | La clé universElle</title>
+  <style>
+    /* Pastille « déplacement inclus » : jaune (jour / soir), violet en mode week-end (fond jaune) */
+    .zone-pastille{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em .5em;
+      width:fit-content;max-width:100%;margin:.6em auto .8em;padding:.35em .9em;
+      background:#E8B92A;color:#2B1445;border-radius:999px;
+      font-size:.8rem;font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
+    .zone-pastille-lien{text-decoration:underline;text-underline-offset:.2em}
+    .zone-pastille:hover .zone-pastille-lien{text-decoration-thickness:2px}
+    .zone-pastille:focus-visible{outline:3px solid #2B1445;outline-offset:3px}
+    #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille{background:#2B1445;color:#E8B92A}
+    #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille:focus-visible{outline-color:#2B1445}
+  </style>
 </head>
 
 <body class="pq-page">
@@ -147,7 +159,10 @@
     <div class="page-content tarifs-main-col">
       <section class="tarif-principal" aria-labelledby="titre-principal">
         <h2 id="titre-principal">Prestations principales</h2>
-        <p style="text-align:center;font-size:0.65em;">(Déplacement inclus dans un rayon de 5 km)</p>
+        <a class="zone-pastille" href="zones.html" aria-label="Déplacement inclus dans un rayon de 5 km : voir les zones d'intervention">
+          <span>Déplacement inclus dans un rayon de 5&nbsp;km&nbsp;·</span>
+          <span class="zone-pastille-lien">Voir les zones →</span>
+        </a>
         <div class="mode-bar">
           <div class="mode-switch" role="group" aria-label="Tarif selon le moment de l'intervention">
             <button class="mode-btn actif" id="toggle-sem-serr" type="button" aria-pressed="true"><span aria-hidden="true">&#9728;&#xFE0E;</span> Jour</button>
