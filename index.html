@@ -71,13 +71,13 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
-      "reviewCount": "30",
+      "reviewCount": "33",
       "bestRating": "5",
       "worstRating": "1"
     },
    "address": {
   "@type": "PostalAddress",
-  "streetAddress": "Rte d'Agde",
+  "streetAddress": "Route d'Agde",
   "addressLocality": "Toulouse",
   "postalCode": "31500",
   "addressRegion": "Occitanie",
@@ -99,7 +99,8 @@
     "hasMap": "https://www.google.com/maps/place/La+cl%C3%A9+universElle/@43.6297657,1.4717541,17z/data=!4m8!3m7!1s0x6d4135590ed7d59:0xf2a6055d9d1da9a7!8m2!3d43.6297657!4d1.4717541!9m1!1b1!16s%2Fg%2F11zc6xmt7s?entry=ttu",
     "sameAs": [
       "https://www.facebook.com/lacleuniverselle",
-      "https://www.instagram.com/lacleuniverselle/"
+      "https://www.instagram.com/lacleuniverselle/",
+       "https://pagesjaunes.fr"
     ],
     "founder": {
       "@type": "Person",
@@ -172,6 +173,8 @@
     ]
   }
   </script>
+
+
 </head>
 
 
@@ -210,7 +213,6 @@
       <li><a href="pourquoi.html">Le concept</a></li>
       <li><a href="index.html#contact">Contact</a></li>
       <li><a href="actus.html">Actus</a></li>
-      <li><a href="mecanique-velo.html">Option vélo</a></li>
       <li><a href="faq.html">FAQ</a></li>
     </ul>
     <div style="display:flex; align-items:center; gap:0.6rem;">
@@ -255,7 +257,6 @@
       <a href="pourquoi.html" onclick="closeMenu()">Le concept</a>
       <a href="index.html#contact" onclick="closeMenu()">Contact</a>
       <a href="actus.html" onclick="closeMenu()">Actus</a>
-      <a href="mecanique-velo.html" onclick="closeMenu()">Option vélo</a>
       <a href="faq.html" onclick="closeMenu()">FAQ</a>
     </div>
   </nav>
@@ -495,6 +496,49 @@
         <p style="margin-top:1.5rem;"><a href="pourquoi.html" style="font-size:0.85rem; color:var(--violet); font-weight:600; text-decoration:underline;">En savoir plus sur mon engagement et les tarifs solidaires →</a></p>
       </div>
     </section>
+
+    <!-- AVIS CLIENTS -->
+    <section id="avis">
+      <style>
+        #avis .avis-rating { display:flex; align-items:center; gap:.5rem; margin:0; }
+        #avis .avis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.2rem; }
+        #avis .avis-card { background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:12px; padding:.9rem 1rem; box-shadow:0 2px 8px rgba(0,0,0,.05); display:flex; flex-direction:column; }
+        #avis .avis-stars { color:#f5b301; letter-spacing:2px; font-size:.95rem; }
+        #avis .avis-text { margin:.5rem 0 .7rem; font-size:.85rem; line-height:1.5; flex:1; }
+        #avis .avis-name { margin:0; font-size:.8rem; display:flex; align-items:center; gap:.4rem; }
+        #avis .avis-hint { display:none; margin:.6rem 0 0; font-size:.75rem; opacity:.7; text-align:right; }
+        @media (max-width:700px) {
+          #avis .avis-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; gap:.8rem; padding-bottom:.6rem; }
+          #avis .avis-card { flex:0 0 78%; scroll-snap-align:start; }
+          #avis .avis-text { font-size:.9rem; }
+          #avis .avis-hint { display:block; }
+        }
+      </style>
+      <div class="section-inner">
+        <span class="section-label">Ils m'ont fait confiance</span>
+        <h2>Ce que disent mes clients à Toulouse</h2>
+        <p class="avis-rating"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Note moyenne : <strong>5,0/5</strong> sur 33 avis Google.</span></p>
+        <div class="avis-grid">
+          <article class="avis-card">
+            <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+            <p class="avis-text">«&nbsp;Un grand merci à Elena pour son professionnalisme et sa réactivité ! J'ai fais appel à La Clé Universelle pour un problème de serrure. Elena maîtrise parfaitement son sujet : diagnostic rapide, travail soigné et de grande qualité, le tout avec de précieux conseils. C'est rare de trouver un savoir-faire aussi pointu et un service client bienveillant Je recommande les yeux fermés !&nbsp;»</p>
+            <p class="avis-name"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><strong>Super Nova</strong></p>
+          </article>
+          <article class="avis-card">
+            <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+            <p class="avis-text">«&nbsp;J'ai perdu mes clés et il était déjà minuit passé. Par téléphone, la serrurière m'a calmé le stress en m'expliquant qu'il existe des solutions de remboursement pour la perte de clés. Elle est venue super vite et a réussi à ouvrir la porte. Le prix était annoncé déjà par téléphone et sur place il y a pas eu des surprises. Franchement au top, je recommande à 100 % ! Merci 🙏&nbsp;»</p>
+            <p class="avis-name"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><strong>Stéfan Chambolle P.</strong></p>
+          </article>
+          <article class="avis-card">
+            <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+            <p class="avis-text">«&nbsp;Super intervention d'Elena pour aider sur une serrure bloquée. Facilité pour trouver un créneau et prix très abordable comparé à d'autres !! Merci encore&nbsp;»</p>
+            <p class="avis-name"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><strong>Thibaud Roger</strong></p>
+          </article>
+        </div>
+        <p class="avis-hint">Glissez pour lire les autres avis →</p>
+        <p style="margin-top:1.2rem; text-align:center;"><a href="https://www.google.com/maps/place/La+cl%C3%A9+universElle/@43.6297657,1.4717541,17z/data=!4m8!3m7!1s0x6d4135590ed7d59:0xf2a6055d9d1da9a7!8m2!3d43.6297657!4d1.4717541!9m1!1b1!16s%2Fg%2F11zc6xmt7s?entry=ttu" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--violet); font-weight:600; text-decoration:underline;">Voir tous les avis sur Google →</a></p>
+      </div>
+    </section>
   <!-- À PROPOS -->
 
    <section id="apropos">
@@ -504,7 +548,7 @@
         <div class="apropos-content">
             <!-- Conteneur pour l'image -->
             <div class="apropos-image">
-                <img src="moi-velo.webp" alt="Elena, serrurière et mécanicienne vélo à Toulouse, avec son vélo cargo" width="560" height="420" loading="lazy">
+                <img src="moi-velo.webp" alt="Elena, artisane serrurière à Toulouse avec son vélo cargo d'intervention" width="560" height="420" loading="lazy">
             </div>
             <!-- Conteneur pour le texte -->
             <div class="apropos-text">

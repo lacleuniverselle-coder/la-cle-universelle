@@ -100,7 +100,6 @@
       <li><a href="pourquoi.html">Le concept</a></li>
       <li><a href="index.html#contact">Contact</a></li>
       <li><a href="actus.html">Actus</a></li>
-      <li><a href="mecanique-velo.html">Option vélo</a></li>
       <li><a href="faq.html">FAQ</a></li>
     </ul>
     <div style="display:flex; align-items:center; gap:0.6rem;">
@@ -145,7 +144,6 @@
       <a href="pourquoi.html" onclick="closeMenu()">Le concept</a>
       <a href="index.html#contact" onclick="closeMenu()">Contact</a>
       <a href="actus.html" onclick="closeMenu()">Actus</a>
-      <a href="mecanique-velo.html" onclick="closeMenu()">Option vélo</a>
       <a href="faq.html" onclick="closeMenu()">FAQ</a>
     </div>
   </nav>
@@ -222,9 +220,20 @@
             <h3><span aria-hidden="true">🛠️</span> Artisane engagée</h3>
             <p>Un travail soigné à chaque étape, du diagnostic à la réparation. La qualité est une exigence, pas une option.</p>
           </article>
-          <article class="pq-reason">
-            <h3><span aria-hidden="true">🔧</span> 2-en-1 exclusif</h3>
-            <p>Seule artisane à Toulouse à proposer la réparation de serrures et de vélos lors d'une même intervention.</p>
+          <article class="pq-reason pq-reason-link">
+            <style>
+              .pq-reason-link { box-shadow:0 0 0 2px #f5b301, 0 6px 18px rgba(245,179,1,.45); transition:transform .2s ease, box-shadow .2s ease; }
+              .pq-reason-link:hover, .pq-reason-link:focus-within { transform:translateY(-3px); box-shadow:0 0 0 2px #f5b301, 0 10px 26px rgba(245,179,1,.7); }
+              .pq-reason-link a { color:inherit; text-decoration:none; display:block; }
+              .pq-reason-cta { display:inline-flex; align-items:center; gap:.5rem; margin-top:.6rem; font-weight:700; font-size:.9rem; }
+              .pq-reason-arrow { display:inline-flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; border-radius:50%; background:#f5b301; color:#2b1a47; font-weight:800; line-height:1; transition:transform .2s ease; }
+              .pq-reason-link:hover .pq-reason-arrow { transform:translateX(3px); }
+            </style>
+            <a href="mecanique-velo.html">
+              <h3><span aria-hidden="true">🔧</span> 2-en-1 exclusif</h3>
+              <p>Seule artisane à Toulouse à proposer la réparation de serrures et de vélos lors d'une même intervention.</p>
+              <span class="pq-reason-cta">Découvrir l'option vélo <span class="pq-reason-arrow" aria-hidden="true">→</span></span>
+            </a>
           </article>
         </div>
       </div>
