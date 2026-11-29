@@ -4780,3 +4780,18 @@ body.pq-page { font-family: "Inter", sans-serif; }
 .pq-faqlist summary:focus-visible{outline:3px solid var(--lilas);outline-offset:2px;border-radius:12px}
 .pq-faqlist details p{padding:0 1.25rem 1.1rem;margin:0}
 .pq-faqlist a{color:var(--violet);text-decoration:underline}
+
+/* ===================================================================
+   CONTACT — formulaire seul, centré (page d'accueil)
+   =================================================================== */
+.contact-columns--solo {
+    display: block;
+    max-width: 520px;
+    margin: 0 auto
+}
+
+.contact-columns--solo .contact-form-new {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto
+}
