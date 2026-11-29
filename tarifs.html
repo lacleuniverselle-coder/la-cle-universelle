@@ -48,7 +48,26 @@
     .zone-pastille:focus-visible{outline:3px solid #2B1445;outline-offset:3px}
     #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille{background:#2B1445;color:#E8B92A}
     #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille:focus-visible{outline-color:#2B1445}
+    /* Liens dans la grille d'installations et bloc explicatif */
+    .lien-presta{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+    .seo-content h3{font-size:1.05rem;margin:1.4em 0 .4em}
+    .seo-content p{margin:0 0 .8em;line-height:1.6}
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Locksmith",
+    "name": "La clé universElle",
+    "url": "https://lacleuniverselle.fr/",
+    "telephone": "+33743990437",
+    "image": "https://lacleuniverselle.fr/og-image.jpg",
+    "areaServed": [
+      { "@type": "City", "name": "Toulouse" },
+      { "@type": "City", "name": "Balma" },
+      { "@type": "City", "name": "L'Union" }
+    ]
+  }
+  </script>
 </head>
 
 <body class="pq-page">
@@ -143,7 +162,7 @@
       <p class="pq-eyebrow">Tarifs · Serrurerie · Toulouse</p>
       <h1>Tarifs serrurerie à Toulouse</h1>
       <p class="pq-lead">Le tarif définitif est annoncé avant que je commence : pas de surprise une fois la porte ouverte.</p>
-      <ul class="pq-chips"><li>Déplacement inclus dans 5 km</li><li>Devis gratuit sur demande</li><li>Prix TTC</li><li>Tarifs solidaires et étudiants</li></ul>
+      <ul class="pq-chips"><li>Déplacement inclus dans 5 km</li><li>Devis gratuit sur demande</li><li>Prix nets (TVA non applicable)</li><li>Tarifs solidaires et étudiants</li></ul>
       <div class="pq-cta">
         <a class="pq-btn pq-btn--main" href="tel:0743990437" aria-label="Appeler le 07 43 99 04 37">07 43 99 04 37</a>
         <a class="pq-btn pq-btn--ghost" href="sms:+33743990437" aria-label="Envoyer un SMS">SMS</a>
@@ -184,7 +203,7 @@
               <td class="prix-ferie" style="display:none"><span class="tp-ap">à partir de</span><span class="tp-montant">180&nbsp;€</span></td>
             </tr>
             <tr>
-              <td class="tp-nom">Porte verrouillée</td>
+              <td class="tp-nom"><a class="tp-lien" href="ouverture-porte.html">Porte verrouillée <span aria-hidden="true">→</span></a></td>
               <td class="prix-semaine"><span class="tp-ap">à partir de</span><span class="tp-montant">150&nbsp;€</span></td>
               <td class="prix-nuit" style="display:none"><span class="tp-ap">à partir de</span><span class="tp-montant">180&nbsp;€</span></td>
               <td class="prix-ferie" style="display:none"><span class="tp-ap">à partir de</span><span class="tp-montant">200&nbsp;€</span></td>
@@ -198,7 +217,7 @@
             </tr>
             
             <tr>
-              <td class="tp-nom">Changement de cylindre<p style="font-size: 0.55em;">  (pièce non incluse)</p></td> 
+              <td class="tp-nom"><a class="tp-lien" href="changement-cylindre.html">Changement de cylindre <span aria-hidden="true">→</span></a><p style="font-size: 0.55em;">  (pièce non incluse)</p></td> 
               <td class="prix-semaine"><span class="tp-ap">à partir de</span><span class="tp-montant">100&nbsp;€</span></td>
               <td class="prix-nuit" style="display:none"><span class="tp-ap">à partir de</span><span class="tp-montant">120&nbsp;€</span></td>
               <td class="prix-ferie" style="display:none"><span class="tp-ap">à partir de</span><span class="tp-montant">130&nbsp;€</span></td>
@@ -241,44 +260,44 @@
           <tbody>
                
              <tr>
-              <td>Verrou simple</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Verrou simple</a></td>
               <td class="prix-semaine">90,00 €</td>
               <td class="prix-nuit" style="display:none">115,00 €</td>
               <td class="prix-ferie" style="display:none">145,00 €</td>
             </tr>
             <tr>
-              <td>Verrou avec cylindre</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Verrou avec cylindre</a></td>
               <td class="prix-semaine">120,00 €</td>
               <td class="prix-nuit" style="display:none">155,00 €</td>
               <td class="prix-ferie" style="display:none">195,00 €</td>
             </tr>
             <tr>
-              <td>Serrure à larder monopoint (porte palière)</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Serrure à larder monopoint (porte palière)</a></td>
               <td class="prix-semaine">120,00 €</td>
               <td class="prix-nuit" style="display:none">140,00 €</td>
               <td class="prix-ferie" style="display:none">175,00 €</td>
             </tr>
              <tr>
-              <td>Serrure en applique (multipoints)</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Serrure en applique (multipoints)</a></td>
               <td class="prix-semaine">190,00 €</td>
               <td class="prix-nuit na-tag" style="display:none">Non disponible</td>
               <td class="prix-ferie" style="display:none">250,00 €</td>
             </tr>
                        <tr>
-              <td>Serrure encastrable 3 points</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Serrure encastrable 3 points</a></td>
               <td class="prix-semaine">180,00 €</td>
               <td class="prix-nuit na-tag" style="display:none">Non disponible</td>
               <td class="prix-ferie" style="display:none">250,00 €</td>
             </tr>
           <tr>
-              <td>Crémone PVC</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Crémone PVC</a></td>
               <td class="prix-semaine">180,00 €</td>
               <td class="prix-nuit na-tag" style="display:none">Non disponible</td>
               <td class="prix-ferie" style="display:none">280,00 €</td>
             </tr>
                     
             <tr>
-              <td>Serrure Carénée</td>
+              <td><a class="lien-presta" href="changement-serrure.html">Serrure Carénée</a></td>
               <td class="prix-semaine">à partir de 190,00 €</td>
               <td class="prix-nuit na-tag" style="display:none">Non disponible</td>
               <td class="prix-ferie" style="display:none">280,00 €</td>
@@ -334,13 +353,57 @@
       <p class="tarifs-note">* Pièces non incluses — tarifs comprenant la main d'œuvre uniquement.<br>
               ** Si remplacement (dépose de l'ancien) : +20 €.<br>
               - La main d'œuvre à l'heure est de 70€ et s'applique aux interventions spécifiques hors grille tarifaire, sur devis préalable<br>
-        <strong>Tous les prix affichés sont HT: TVA non applicable, art. L. 223-3 du CIBS  — entreprise en régime micro-entrepreneur.</strong></p>
+        <strong>Prix nets : TVA non applicable, art. L. 223-3 du CIBS — entreprise en régime micro-entrepreneur.</strong></p>
       <p class="tarifs-note-legal" style="opacity:0.6;">Grille tarifaire mise à jour en octobre 2026. Déplacement inclus dans un rayon de 5&nbsp;km, majoration au kilomètre au-delà (voir <a href="cgv.html">CGV, art. 15</a>).</p>
       <p class="tarifs-note-legal">Interventions sur quincaillerie et bâti existant uniquement (cylindres, serrures, verrous, ferme-portes) — hors pose de bâtis/dormants neufs, non couverts par une garantie décennale (voir <a href="cgv.html">CGV, art. 17</a>).</p>
       <p class="tarifs-note-legal">Tarifs solidaires et étudiants sous conditions de ressources — <a href="pourquoi.html">plus d'infos ici</a>.</p>
     </div><!-- /.tarifs-main-col -->
 
   </div><!-- /.tarifs-page-wrapper -->
+    <section class="pq-sec seo-content" aria-labelledby="seo-titre">
+    <div class="pq-wrap">
+      <h2 class="pq-h2" id="seo-titre">Comment sont calculés mes tarifs en serrurerie à Toulouse ?</h2>
+      <p>
+        J'interviens à <strong>vélo cargo</strong> à Toulouse Centre, Nord et Est, ainsi qu'à Balma et L'Union : rapidité assurée, pas de contrainte de stationnement.<br> Le tarif est <strong>annoncé avant chaque intervention</strong>, déplacement inclus dans un rayon de 5&nbsp;km.
+      </p>
+    <h2 class="pq-h2" id="seo-faq">Questions fréquentes sur les prix</h2>
+
+      <h3>Puis-je annuler une intervention en urgence &nbsp;?</h3>
+      <p>
+        Oui, l'annulation est <strong>gratuite tant que je ne suis pas en route</strong> vers le lieu de l'intervention.
+      </p>
+
+      <h3>Quels frais en cas d'annulation tardive ou d'absence&nbsp;?</h3>
+      <p>
+        Si je suis déjà en route, ou si personne n'est présent à l'heure convenue, des frais de déplacement sont dus. Les montants et conditions figurent dans les <a href="cgv.html">CGV, art. 15</a>.
+      </p>
+
+    
+           <h3>Dans quels cas la serrurière peut-elle refuser ou interrompre une intervention&nbsp;?</h3>
+      <p>
+        Je peux refuser ou interrompre une intervention si ma sécurité ou celle de mes outils ne me paraît pas assurée. Je ne suis alors redevable d'aucun frais (voir <a href="cgv.html">CGV, art. 15.4</a>).
+      </p>
+      <h3>Puis-je annuler une intervention, même après avoir accepté le devis&nbsp;?</h3>
+      <p>
+        Oui, <strong>gratuitement tant que je ne suis pas en route et que je n'ai pas commandé de pièce</strong> pour votre intervention. Si une pièce particulière a déjà été commandée pour vous, elle reste due (voir <a href="cgv.html">CGV, art. 15</a>).
+      </p>
+      <h3>Quel est le prix pour ouvrir une porte claquée à Toulouse&nbsp;?</h3>
+      <p>
+        L'ouverture d'une porte simplement claquée (non verrouillée) est facturée <strong>à partir de 120&nbsp;€ en journée</strong> (du lundi au vendredi, 8h30–18h), déplacement inclus dans un rayon de 5&nbsp;km. Le tarif en soirée et le week-end figure dans la grille ci-dessus.
+      </p>
+
+      <h3>Les frais de déplacement sont-ils compris dans le tarif&nbsp;?</h3>
+      <p>
+        Oui, le déplacement est <strong>inclus dans un rayon de 5&nbsp;km</strong>. Au-delà, une majoration au kilomètre s'applique (voir <a href="cgv.html">CGV, art. 15.3</a>) et vous est annoncée avant mon départ.
+      </p>
+
+      <h3>Existe-t-il un tarif réduit pour les étudiants&nbsp;?</h3>
+      <p>
+        Oui, des <strong>tarifs solidaires et étudiants</strong> sont proposés sur présentation d'un justificatif, sous conditions de ressources. Mentionnez-le dès votre appel ou SMS . Plus d'infos sur la page <a href="pourquoi.html">Le concept</a>.
+      </p>
+    </div>
+  </section>
+
     <section class="pq-sec pq-final" aria-labelledby="pq-final">
     <div class="pq-wrap">
       <h2 class="pq-h2" id="pq-final">Un doute sur le prix ? Demandez-moi.</h2>
