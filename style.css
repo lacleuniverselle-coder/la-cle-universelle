@@ -4795,3 +4795,15 @@ body.pq-page { font-family: "Inter", sans-serif; }
     width: 100%;
     margin: 0 auto
 }
+
+/* ---- Bandeau tarifs : version mobile compacte ---- */
+@media (max-width: 600px) {
+  .pq-page .pq-hero--page { padding: .6rem .9rem .75rem; }
+  .pq-page .pq-hero--page .pq-back { font-size: .72rem; margin-bottom: .3rem; }
+  .pq-page .pq-hero--page .pq-eyebrow { font-size: .58rem; margin-bottom: .15rem; }
+  .pq-page .pq-hero--page h1 { font-size: 1.05rem; margin-bottom: .3rem; }
+  .pq-page .pq-hero--page .pq-lead { font-size: .78rem; line-height: 1.4; margin-bottom: .45rem; }
+  .pq-page .pq-hero--page .pq-chips { flex-wrap: nowrap; gap: .25rem; margin-bottom: .5rem; }
+  .pq-page .pq-hero--page .pq-chips li { font-size: .64rem; padding: .15rem .4rem; border-width: 1.5px; white-space: nowrap; }
+  .pq-page .pq-hero--page .pq-btn { font-size: .74rem; padding: .22rem .65rem; }
+}

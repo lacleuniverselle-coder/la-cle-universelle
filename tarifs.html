@@ -48,6 +48,13 @@
     .zone-pastille:focus-visible{outline:3px solid #2B1445;outline-offset:3px}
     #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille{background:#2B1445;color:#E8B92A}
     #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille:focus-visible{outline-color:#2B1445}
+    /* Mobile : plaque sobre, une ligne */
+    @media (max-width:600px){
+      .zone-pastille{flex-wrap:nowrap;gap:.4em;margin:.4em auto .5em;padding:.25em .7em;
+        background:#FBF1CC;border:1.5px solid #E8B92A;font-size:.74rem;white-space:nowrap}
+      .zone-pastille .zp-long{display:none}
+      #page-tarifs-serrurerie[data-mode="ferie"] .zone-pastille{background:#2B1445;border-color:#2B1445}
+    }
     /* Liens dans la grille d'installations et bloc explicatif */
     .lien-presta{color:inherit;text-decoration:underline;text-underline-offset:.2em}
     .seo-content h3{font-size:1.05rem;margin:1.4em 0 .4em}
@@ -162,7 +169,7 @@
       <p class="pq-eyebrow">Tarifs · Serrurerie · Toulouse</p>
       <h1>Tarifs serrurerie à Toulouse</h1>
       <p class="pq-lead">Le tarif définitif est annoncé avant que je commence : pas de surprise une fois la porte ouverte.</p>
-      <ul class="pq-chips"><li>Déplacement inclus dans 5 km</li><li>Devis gratuit sur demande</li><li>Prix nets (TVA non applicable)</li><li>Tarifs solidaires et étudiants</li></ul>
+      <ul class="pq-chips"><li>Déplacement inclus</li><li>Devis gratuit</li><li>Agréé assurances</li></ul>
       <div class="pq-cta">
         <a class="pq-btn pq-btn--main" href="tel:0743990437" aria-label="Appeler le 07 43 99 04 37">07 43 99 04 37</a>
         <a class="pq-btn pq-btn--ghost" href="sms:+33743990437" aria-label="Envoyer un SMS">SMS</a>
@@ -179,7 +186,7 @@
       <section class="tarif-principal" aria-labelledby="titre-principal">
         <h2 id="titre-principal">Prestations principales</h2>
         <a class="zone-pastille" href="zones.html" aria-label="Déplacement inclus dans un rayon de 5 km : voir les zones d'intervention">
-          <span>Déplacement inclus dans un rayon de 5&nbsp;km&nbsp;·</span>
+          <span>Déplacement inclus <span class="zp-long">dans un rayon de </span>5&nbsp;km&nbsp;·</span>
           <span class="zone-pastille-lien">Voir les zones →</span>
         </a>
         <div class="mode-bar">
