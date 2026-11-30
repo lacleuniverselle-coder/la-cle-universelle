@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>Cymer Monday : poignée blindée et cylindre A2P* à Toulouse | La clé universElle</title>
+  <meta name="description" content="Offre jusqu'au 23 décembre 2026 : poignée blindée et cylindre haute sécurité, pose et déplacement offerts, −20 € ou −30 € sur les packs. Sur RDV à Toulouse. 📞07 43 99 04 37">
+
+  <link rel="canonical" href="https://lacleuniverselle.fr/cymer-monday.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#482664">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lacleuniverselle.fr/cymer-monday.html">
+  <meta property="og:title" content="Cymer Monday : poignée blindée et cylindre A2P* | La clé universElle">
+  <meta property="og:description" content="Le Cyber Monday est fini ? Le Cymer Monday continue jusqu'au 23 décembre : pose et déplacement offerts, −20 € ou −30 € sur les packs.">
+  <meta property="og:image" content="https://lacleuniverselle.fr/og-image.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <style>
+    /* ===== Page Cymer Monday : tout est préfixé .cm pour ne pas toucher le reste du site ===== */
+    .cm { --cm-jaune: #fac517; --cm-violet: #482664; --cm-nuit: #2f1a48; --cm-lilas: #8d68b1; --cm-pale: #f4eefa; --cm-clair: #b99bd6; font-family: "Inter", sans-serif; font-size: 1rem; color: var(--cm-nuit); line-height: 1.7; }
+    .cm *, .cm *::before, .cm *::after { box-sizing: border-box; }
+    .cm :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+    .cm ul { list-style: none; }
+    .cm a:focus-visible, .cm button:focus-visible { outline: 3px solid var(--cm-jaune); outline-offset: 3px; }
+    .cm-wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+    .cm-sec { padding: 4.5rem 0; scroll-margin-top: 70px; }
+    .cm-sec--pale { background: var(--cm-pale); }
+    .cm h2 { font-size: clamp(1.6rem, 4.2vw, 2.3rem); font-weight: 800; line-height: 1.18; letter-spacing: -.02em; color: var(--cm-violet); margin-bottom: 1.1rem; max-width: 24ch; }
+    .cm h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.3; color: var(--cm-violet); }
+    .cm-lead { font-size: 1.05rem; line-height: 1.75; max-width: 64ch; }
+    .cm-lead + .cm-lead { margin-top: 1rem; }
+
+    /* Boutons */
+    .cm-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: .9rem 1.6rem; border-radius: 10px; font-weight: 800; font-size: 1rem; text-decoration: none; line-height: 1.3; text-align: center; transition: transform .15s, background .2s; }
+    .cm-btn small { font-weight: 500; font-size: .78rem; opacity: .8; margin-top: .2rem; }
+    .cm-btn--jaune { background: var(--cm-jaune); color: var(--cm-violet); }
+    .cm-btn--jaune:hover { background: #ffd23f; transform: translateY(-2px); }
+    .cm-btn--ligne { border: 2px solid currentColor; color: inherit; }
+    .cm-btn--ligne:hover { background: rgba(255,255,255,.12); }
+    .cm-btn--violet { background: var(--cm-violet); color: #fff; }
+    .cm-btn--violet:hover { background: var(--cm-nuit); transform: translateY(-2px); }
+    .cm-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+    /* Hero */
+    .cm-hero { background: var(--cm-violet); color: #fff; padding: 4rem 0 4.2rem; position: relative; overflow: hidden; }
+    .cm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: center; position: relative; z-index: 1; }
+    .cm-kicker { font-size: 1.05rem; font-weight: 500; color: var(--cm-clair); margin-bottom: 1.1rem; line-height: 1.5; }
+    .cm-kicker s { color: #fff; text-decoration-color: var(--cm-jaune); text-decoration-thickness: 1px; }
+    .cm-hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.3rem); font-weight: 900; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1.5rem; max-width: 16ch; }
+    .cm-hero h1 em { font-style: normal; color: var(--cm-jaune); white-space: nowrap; }
+    .cm-hero .cm-lead { color: #efe6f8; margin-bottom: 1rem; }
+    .cm-wink { font-size: .92rem; line-height: 1.65; color: var(--cm-clair); margin-bottom: 2rem; max-width: 60ch; }
+    .cm-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; max-width: 360px; margin-bottom: .9rem; }
+    .cm-count-box { padding: .55rem .4rem; border: 1px solid rgba(185,155,214,.55); border-radius: 10px; text-align: center; min-width: 0; }
+    .cm-count-box b { display: block; font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .cm-count-box span { display: block; font-size: .72rem; color: var(--cm-clair); line-height: 1.3; }
+    .cm-count-note { font-size: .85rem; line-height: 1.6; color: var(--cm-clair); margin-bottom: 2rem; }
+    .cm-hero-photo { margin: 0; order: 2; }
+    .cm-hero-photo img { display: block; width: 100%; height: auto; border-radius: 20px 20px 44px 20px; border: 2px solid var(--cm-jaune); }
+
+    /* Avant les fêtes */
+    .cm-fetes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem 2.2rem; margin: 2.2rem 0 2rem; }
+    .cm-fetes-list li { padding-left: 1.2rem; border-left: 4px solid var(--cm-jaune); }
+    .cm-fetes-list h3 { margin-bottom: .5rem; }
+    .cm-fetes-list p { font-size: 1rem; line-height: 1.7; }
+    .cm-fetes-calc { margin-bottom: 1.8rem; font-weight: 600; max-width: 60ch; line-height: 1.7; }
+
+    /* Packs */
+    .cm-packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2.4rem; align-items: stretch; }
+    .cm-pack { border-radius: 20px; padding: 1.8rem 1.6rem 1.7rem; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--cm-clair); position: relative; min-width: 0; }
+    .cm-pack--a2p { background: var(--cm-violet); color: #fff; border-color: var(--cm-jaune); border-radius: 20px 20px 44px 20px; }
+    .cm-pack--a2p h3 { color: #fff; }
+    .cm-badge { position: absolute; top: -.9rem; right: 1.4rem; background: var(--cm-jaune); color: var(--cm-violet); font-weight: 800; font-size: .82rem; padding: .25rem .85rem; border-radius: 999px; line-height: 1.5; }
+    .cm-compo { font-size: .95rem; line-height: 1.6; opacity: .88; margin: .5rem 0 1.3rem; }
+    .cm-prix { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .9rem; margin-bottom: .5rem; }
+    .cm-prix-new { font-size: 2.4rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cm-pack--a2p .cm-prix-new { color: var(--cm-jaune); }
+    .cm-prix-old { font-size: 1.1rem; text-decoration: line-through; opacity: .65; }
+    .cm-eco { font-size: .92rem; font-weight: 700; line-height: 1.5; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(141,104,177,.35); }
+    .cm-points { display: grid; gap: .85rem; margin-bottom: 1.6rem; font-size: 1rem; line-height: 1.65; }
+    .cm-points li { padding-left: 1.5rem; position: relative; }
+    .cm-points li::before { content: ""; position: absolute; left: 0; top: .6em; width: .7rem; height: .7rem; border-radius: 3px; background: var(--cm-lilas); }
+    .cm-pack--a2p .cm-points li::before { background: var(--cm-jaune); }
+    .cm-ideal { margin-top: auto; font-size: .93rem; line-height: 1.65; padding-top: 1.2rem; border-top: 1px solid rgba(141,104,177,.35); }
+
+    /* Carrousel coloris */
+    .cm-carousel { margin-bottom: 1.4rem; }
+    .cm-stage { position: relative; }
+    .cm-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; }
+    .cm-track::-webkit-scrollbar { display: none; }
+    .cm-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+    .cm-slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .cm-ph { aspect-ratio: 4 / 3; border: 2px dashed var(--cm-lilas); background: repeating-linear-gradient(135deg, rgba(141,104,177,.08) 0 12px, transparent 12px 24px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-size: .88rem; line-height: 1.5; color: var(--cm-lilas); border-radius: 12px; }
+    .cm-pack--a2p .cm-ph { border-color: var(--cm-clair); color: var(--cm-clair); }
+    .cm-slide--cfg { background: #fff; }
+    .cm-slide--cfg img { object-fit: contain; }
+    .cm-desc { font-size: .9rem; line-height: 1.6; margin-top: .5rem; min-height: 3.3em; opacity: .92; }
+    .cm-bar { flex-wrap: wrap; }
+    .cm-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--cm-violet); font-size: 1.6rem; line-height: 1; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(47,26,72,.25); display: flex; align-items: center; justify-content: center; padding: 0 0 .15rem; }
+    .cm-prev { left: .5rem; } .cm-next { right: .5rem; }
+    .cm-nav:hover { background: var(--cm-jaune); }
+    .cm-bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .8rem; }
+    .cm-cap { font-size: .9rem; font-weight: 700; line-height: 1.4; }
+    .cm-dots { display: flex; gap: .2rem; }
+    .cm-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+    .cm-dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: currentColor; opacity: .3; }
+    .cm-dot[aria-current="true"]::after { opacity: 1; background: var(--cm-jaune); }
+    .cm-pack:not(.cm-pack--a2p) .cm-dot { color: var(--cm-violet); }
+    .cm-pack:not(.cm-pack--a2p) .cm-dot[aria-current="true"]::after { background: var(--cm-violet); }
+    .cm-pack--a2p .cm-dot { color: #fff; }
+
+    /* Produit seul */
+    .cm-solo { margin-top: 2.2rem; background: #fff; border: 2px solid var(--cm-clair); border-radius: 20px; padding: 1.7rem 1.6rem; }
+    .cm-solo ul { margin: 1.1rem 0 1.2rem; }
+    .cm-solo li { display: flex; justify-content: space-between; gap: 1.2rem; padding: .8rem 0; border-bottom: 1px dashed var(--cm-clair); line-height: 1.5; }
+    .cm-solo li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cm-solo p { font-size: .95rem; line-height: 1.65; }
+
+    /* Formule maillon faible */
+    .cm-formule { margin: 2rem 0; padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--cm-nuit); color: #fff; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: clamp(.9rem, 2.8vw, 1.2rem); line-height: 1.8; overflow-wrap: anywhere; }
+    .cm-formule b { color: var(--cm-jaune); }
+    .cm-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem 2.4rem; margin-top: 1.4rem; }
+    .cm-duo h3 { margin-bottom: .7rem; }
+    .cm-duo p { line-height: 1.75; }
+    .cm-duo p + p { margin-top: 1rem; }
+    .cm-jackpot { margin-top: 2.4rem; padding: 1.3rem 1.5rem; border-left: 6px solid var(--cm-jaune); background: #fff; border-radius: 0 14px 14px 0; font-weight: 600; line-height: 1.75; max-width: 64ch; }
+
+    /* Tableaux */
+    .cm-table-wrap { overflow-x: auto; margin-top: 2rem; border-radius: 16px; border: 2px solid var(--cm-clair); background: #fff; }
+    .cm-table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.6; }
+    .cm-table th, .cm-table td { padding: 1rem 1.2rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--cm-pale); }
+    .cm-table thead th { background: var(--cm-violet); color: #fff; font-weight: 800; }
+    .cm-table thead th:last-child { background: var(--cm-nuit); color: var(--cm-jaune); }
+    .cm-table tbody th { font-weight: 700; color: var(--cm-violet); width: 24%; }
+    .cm-table tbody tr:last-child th, .cm-table tbody tr:last-child td { border-bottom: 0; }
+    .cm-table--cmp td:last-child { background: #fbf8fe; font-weight: 600; }
+    .cm-note { font-size: .9rem; line-height: 1.65; margin-top: 1rem; opacity: .9; max-width: 64ch; }
+    .cm-note a { color: var(--cm-violet); font-weight: 700; }
+
+    /* Modalités */
+    .cm-modal { display: grid; gap: 1rem; margin-top: 1.8rem; max-width: 70ch; }
+    .cm-modal li { padding: 1rem 1.2rem; background: #fff; border-radius: 12px; border-left: 5px solid var(--cm-lilas); line-height: 1.7; }
+
+    /* Bandeau punchy */
+    .cm-final { background: var(--cm-violet); color: #fff; padding: 4.5rem 0; text-align: center; }
+    .cm-final h2 { color: #fff; margin: 0 auto 1.2rem; max-width: 20ch; font-size: clamp(1.8rem, 5.5vw, 3rem); }
+    .cm-final h2 em { font-style: normal; color: var(--cm-jaune); }
+    .cm-final p { color: #efe6f8; margin: 0 auto 2rem; max-width: 52ch; line-height: 1.75; }
+    .cm-final .cm-actions { justify-content: center; }
+
+    /* Section A2P */
+    .cm-a2p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 1.8rem; }
+    .cm-a2p-grid h3 { margin-bottom: .7rem; }
+    .cm-a2p-grid p { line-height: 1.75; }
+    .cm-a2p-grid p + p { margin-top: .9rem; }
+    .cm-source { font-size: .85rem; line-height: 1.65; margin-top: 1.4rem; opacity: .9; max-width: 70ch; }
+    .cm-source a { color: var(--cm-violet); }
+
+    /* Tablette et mobile */
+    @media (max-width: 820px) { .cm-hero-grid { gap: 1.5rem; } }
+
+
+    /* Bandeau fixe mobile : téléphone, SMS, formulaire */
+    .cm-dock { display: none; }
+    .cm-hero .cm-actions { flex-wrap: nowrap; gap: .4rem; }
+    .cm-hero .cm-btn { flex: 0 0 auto; flex-direction: row; white-space: nowrap; padding: .4rem .8rem; font-size: .78rem; border-width: 1px; border-radius: 8px; }
+    .cm-hero .cm-btn small { display: none; }
+    /* Nouveaux blocs */
+    .cm-solo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: .8rem 0 .9rem; }
+    .cm-solo-t { font-size: .8rem; font-weight: 800; color: var(--cm-lilas); text-transform: uppercase; letter-spacing: .04em; }
+    .cm-solo-cols ul { margin: .3rem 0 0; }
+    .cm-solo-cols li { margin: 0; padding: .55rem 0; }
+    .cm-chaine-row { display: flex; align-items: center; gap: 1.2rem; margin: 1.4rem 0 .6rem; }
+    .cm-chaine { display: flex; flex: 1; min-width: 0; gap: 0; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .cm-chaine li { flex: 1; min-width: 0; text-align: center; padding: .7rem .3rem; background: var(--cm-pale); border: 2px solid var(--cm-clair); border-radius: 999px; font-weight: 800; color: var(--cm-violet); font-size: .9rem; line-height: 1.25; position: relative; margin-right: 14px; }
+    .cm-chaine li:last-child { margin-right: 0; }
+    .cm-chaine li:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 18px; height: 4px; background: var(--cm-clair); transform: translateY(-50%); }
+    .cm-chaine .cm-faible { background: var(--cm-jaune); border-color: var(--cm-violet); }
+    .cm-chaine small { display: block; font-size: .66rem; font-weight: 600; line-height: 1.2; margin-top: .15rem; }
+    .cm-cyl { margin: 0; flex: 0 0 150px; }
+    .cm-cyl img { display: block; width: 100%; height: auto; }
+    .cm-duo { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+    .cm-niv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1.2rem; }
+    .cm-niv li { text-align: center; padding: .7rem .4rem; background: #fff; border: 2px solid var(--cm-clair); border-radius: 14px; line-height: 1.3; }
+    .cm-niv b { display: block; color: var(--cm-violet); font-weight: 800; }
+    .cm-niv span { display: block; font-size: .8rem; }
+    .cm-niv strong { display: block; font-size: 1.3rem; font-weight: 900; color: var(--cm-violet); }
+    .cm-table { font-size: .88rem; line-height: 1.45; }
+    .cm-table th, .cm-table td { padding: .6rem .8rem; }
+    @media (max-width: 640px) {
+
+      /* ===== Mobile : tout serré, colonnes conservées ===== */
+      .cm-dock { display: flex; position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important; height: auto !important; min-height: 0 !important; width: auto !important; margin: 0 !important; transform: none !important; flex-direction: row !important; align-items: stretch; z-index: 90; gap: .4rem; padding: .4rem .6rem calc(.4rem + env(safe-area-inset-bottom, 0px)); background: var(--cm-nuit, #2f1a48); box-shadow: 0 -2px 10px rgba(47,26,72,.35); font-family: "Inter", sans-serif; }
+      .cm-dock a { flex: 1; display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .5rem .3rem; border-radius: 8px; font-size: .75rem; font-weight: 800; line-height: 1; text-decoration: none; color: #fff; border: 1px solid #b99bd6; }
+      .cm-dock a:first-child { background: #fac517; color: #482664; border-color: #fac517; }
+      .cm-dock svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      body { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
+
+      .cm { line-height: 1.5; }
+      .cm-sec { padding: 1.8rem 0; }
+      .cm-wrap { padding: 0 .8rem; }
+      .cm h2 { font-size: 1.3rem; margin-bottom: .6rem; max-width: none; }
+      .cm h3 { font-size: .8rem; line-height: 1.25; }
+      .cm-lead { font-size: .8rem; line-height: 1.5; }
+      .cm-lead + .cm-lead { margin-top: .5rem; }
+      .cm-btn { width: auto; padding: .4rem .85rem; font-size: .75rem; border-radius: 8px; }
+      .cm-btn small { display: none; }
+      .cm-actions { gap: .5rem; }
+      .cm-hero { padding: 1.4rem 0 1.6rem; }
+      .cm-hero-grid { display: block; }
+      .cm-hero-photo { float: right; width: 34%; margin: 0 0 .4rem .7rem; }
+      .cm-hero-photo img { border-radius: 12px 12px 26px 12px; border-width: 1px; }
+      .cm-hero-grid::after { content: ""; display: block; clear: both; }
+      .cm-hero .cm-actions { clear: both; }
+      .cm-hide-mob { display: none !important; }
+      .cm-hero .cm-btn { font-size: .72rem; padding: .4rem .7rem; }
+      .cm-kicker { font-size: .72rem; margin-bottom: .4rem; }
+      .cm-hero h1 { font-size: 1.35rem; margin-bottom: .6rem; max-width: none; }
+      .cm-wink { font-size: .68rem; margin-bottom: .8rem; line-height: 1.45; }
+      .cm-count { gap: .3rem; margin-bottom: .4rem; max-width: 220px; }
+      .cm-count-box { padding: .25rem .2rem; border-radius: 6px; }
+      .cm-count-box b { font-size: .95rem; }
+      .cm-count-box span { font-size: .55rem; }
+      .cm-count-note { font-size: .65rem; margin-bottom: .8rem; line-height: 1.4; }
+      .cm-fetes-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+      .cm-fetes-list li { padding-left: .5rem; border-left-width: 3px; }
+      .cm-fetes-list p { font-size: .66rem; line-height: 1.4; }
+      .cm-fetes-list h3 { margin-bottom: .25rem; }
+      .cm-fetes-calc { font-size: .75rem; margin-bottom: .8rem; line-height: 1.45; }
+      .cm-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: 1.2rem; }
+      .cm-pack { padding: .6rem .5rem .6rem; border-radius: 12px; border-width: 1px; }
+      .cm-pack--a2p { border-radius: 12px 12px 24px 12px; }
+      .cm-badge { font-size: .55rem; padding: .1rem .5rem; top: -.55rem; right: .6rem; }
+      .cm-carousel { margin-bottom: .5rem; }
+      .cm-nav { width: 24px; height: 24px; font-size: 1rem; }
+      .cm-prev { left: .15rem; } .cm-next { right: .15rem; }
+      .cm-cap { font-size: .6rem; }
+      .cm-bar { margin-top: .3rem; gap: .2rem; }
+      .cm-dot { width: 14px; height: 14px; } .cm-dot::after { inset: 4px; }
+      .cm-desc { font-size: .58rem; line-height: 1.35; min-height: 0; margin-top: .2rem; }
+      .cm-compo { font-size: .62rem; line-height: 1.35; margin: .2rem 0 .5rem; }
+      .cm-prix-new { font-size: 1.25rem; }
+      .cm-prix-old { font-size: .7rem; }
+      .cm-prix { margin-bottom: .2rem; }
+      .cm-eco { font-size: .58rem; margin-bottom: .5rem; padding-bottom: .5rem; }
+      .cm-points { gap: .3rem; font-size: .62rem; line-height: 1.35; margin-bottom: .6rem; }
+      .cm-points li { padding-left: .9rem; }
+      .cm-points li::before { width: .45rem; height: .45rem; top: .4em; border-radius: 2px; }
+      .cm-ideal { font-size: .58rem; line-height: 1.35; padding-top: .5rem; }
+      .cm-solo { margin-top: 1.2rem; padding: .7rem .6rem; border-radius: 12px; border-width: 1px; }
+      .cm-solo-cols { gap: .6rem; margin: .4rem 0; }
+      .cm-solo-t { font-size: .58rem; }
+      .cm-solo li { font-size: .64rem; padding: .35rem 0; gap: .3rem; line-height: 1.3; flex-wrap: wrap; }
+      .cm-solo p { font-size: .62rem; line-height: 1.4; }
+      .cm-chaine-row { gap: .5rem; margin: .8rem 0 .4rem; }
+      .cm-chaine li { font-size: .62rem; padding: .4rem .1rem; margin-right: 8px; border-width: 1px; }
+      .cm-chaine li:not(:last-child)::after { width: 10px; height: 3px; right: -9px; }
+      .cm-chaine small { font-size: .5rem; }
+      .cm-cyl { flex-basis: 80px; }
+      .cm-duo { gap: .7rem; margin-top: .8rem; }
+      .cm-duo h3 { margin-bottom: .3rem; }
+      .cm-duo p { font-size: .68rem; line-height: 1.4; }
+      .cm-jackpot { margin-top: 1rem; padding: .6rem .8rem; font-size: .7rem; line-height: 1.45; border-left-width: 4px; }
+      .cm-table-wrap { margin-top: 1rem; border-width: 1px; border-radius: 10px; }
+      .cm-table { font-size: .62rem; line-height: 1.35; }
+      .cm-table th, .cm-table td { padding: .35rem .4rem; }
+      .cm-table tbody th { width: 22%; }
+      .cm-note, .cm-source { font-size: .62rem; line-height: 1.4; margin-top: .5rem; }
+      .cm-modal { gap: .4rem; margin-top: .8rem; }
+      .cm-modal li { padding: .5rem .7rem; font-size: .7rem; line-height: 1.4; }
+      .cm-final { padding: 1.8rem 0; }
+      .cm-final h2 { font-size: 1.3rem; }
+      .cm-final p { font-size: .75rem; margin-bottom: 1rem; }
+      .cm-niv { gap: .4rem; margin-top: .7rem; }
+      .cm-niv li { padding: .4rem .2rem; border-width: 1px; border-radius: 8px; }
+      .cm-niv b { font-size: .7rem; } .cm-niv span { font-size: .58rem; } .cm-niv strong { font-size: .9rem; }
+      .cm-a2p-grid { gap: .6rem; margin-top: .8rem; }
+      .cm-a2p-grid p { font-size: .6rem; line-height: 1.4; }
+      .cm-a2p-grid p + p { margin-top: .4rem; }
+      .cm-a2p-grid h3 { margin-bottom: .3rem; }
+
+    }
+    @media (prefers-reduced-motion: reduce) { .cm-btn { transition: none; } .cm-btn:hover { transform: none; } }
+  </style>
+</head>
+
+<body>
+
+  <nav id="main-nav">
+    <a class="nav-logo" href="index.html" aria-label="Accueil La clé universElle">
+      <div class="nav-logo-svg-wrap"><img src="LOGO_seulpunchy.svg" alt="Logo La clé universElle"
+          width="48" height="48" style="height:48px;width:auto;display:block;"></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-dropdown">
+        <a href="prestations-serrurerie.html" class="nav-dropdown-toggle nav-services" role="button" aria-haspopup="true">Services <span class="nav-dropdown-arrow">▾</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="ouverture-porte.html">Ouverture de porte</a></li>
+          <li><a href="changement-serrure.html">Changement de serrure</a></li>
+          <li><a href="changement-cylindre.html">Changement de cylindre</a></li>
+          <li><a href="urgence-serrurerie.html">Urgence serrurerie</a></li>
+          <li><a href="mise-en-securite.html">Mise en sécurité</a></li>
+          <li class="nav-all"><a href="prestations-serrurerie.html">Tous nos services →</a></li>
+        </ul>
+      </li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="cymer-monday.html" class="nav-offre">Promos <span class="nav-badge">−5&nbsp;%</span></a></li>
+      <li class="nav-dropdown">
+        <a href="zones.html" class="nav-dropdown-toggle" role="button" aria-haspopup="true">Zones <span class="nav-dropdown-arrow">▾</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="serrurier-l-union.html">L'Union</a></li>
+          <li><a href="serrurier-toulouse-nord.html">Toulouse Nord</a></li>
+          <li><a href="serrurier-toulouse-centre.html">Toulouse Centre</a></li>
+          <li><a href="serrurier-toulouse-est.html">Toulouse Est</a></li>
+          <li><a href="serrurier-balma.html">Balma</a></li>
+          <li class="nav-all"><a href="zones.html">Toutes nos zones →</a></li>
+        </ul>
+      </li>
+      <li><a href="pourquoi.html">Le concept</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="actus.html">Actus</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-accordion">
+        <div class="mobile-accordion-row">
+          <a href="prestations-serrurerie.html" class="mobile-accordion-link" onclick="closeMenu()">Services</a>
+          <button class="mobile-accordion-toggle" aria-label="Sous-menu Services" onclick="toggleMobileAccordion(this)" type="button">
+            <span class="accordion-arrow">▾</span>
+          </button>
+        </div>
+        <div class="mobile-accordion-panel">
+          <a href="ouverture-porte.html" onclick="closeMenu()">Ouverture de porte</a>
+          <a href="changement-serrure.html" onclick="closeMenu()">Changement de serrure</a>
+          <a href="changement-cylindre.html" onclick="closeMenu()">Changement de cylindre</a>
+          <a href="urgence-serrurerie.html" onclick="closeMenu()">Urgence serrurerie</a>
+          <a href="mise-en-securite.html" onclick="closeMenu()">Mise en sécurité</a>
+          <a href="prestations-serrurerie.html" class="nav-all-mobile" onclick="closeMenu()">Tous nos services →</a>
+        </div>
+      </div>
+      <a href="tarifs.html" onclick="closeMenu()">Tarifs</a>
+      <a href="cymer-monday.html" class="nav-offre" onclick="closeMenu()">Promos <span class="nav-badge">−5&nbsp;%</span></a>
+      <div class="mobile-accordion">
+        <div class="mobile-accordion-row">
+          <a href="zones.html" class="mobile-accordion-link" onclick="closeMenu()">Zones</a>
+          <button class="mobile-accordion-toggle" aria-label="Sous-menu Zones" onclick="toggleMobileAccordion(this)" type="button">
+            <span class="accordion-arrow">▾</span>
+          </button>
+        </div>
+        <div class="mobile-accordion-panel">
+          <a href="serrurier-l-union.html" onclick="closeMenu()">L'Union</a>
+          <a href="serrurier-toulouse-nord.html" onclick="closeMenu()">Toulouse Nord</a>
+          <a href="serrurier-toulouse-centre.html" onclick="closeMenu()">Toulouse Centre</a>
+          <a href="serrurier-toulouse-est.html" onclick="closeMenu()">Toulouse Est</a>
+          <a href="serrurier-balma.html" onclick="closeMenu()">Balma</a>
+          <a href="zones.html" class="nav-all-mobile" onclick="closeMenu()">Toutes nos zones →</a>
+        </div>
+      </div>
+      <a href="pourquoi.html" onclick="closeMenu()">Le concept</a>
+      <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+      <a href="actus.html" onclick="closeMenu()">Actus</a>
+      <a href="faq.html" onclick="closeMenu()">FAQ</a>
+    </div>
+  </nav>
+
+  <main class="cm">
+
+    <!-- HERO -->
+    <header class="cm-hero">
+      <div class="cm-wrap">
+        <div class="cm-hero-grid">
+          <figure class="cm-hero-photo">
+            <img src="cymer-monday-hero.webp" width="800" height="1067" alt="Poignée blindée, cylindres haute sécurité et clés bleues posés sur une plaque, entourés de guirlandes lumineuses et de branches de sapin">
+          </figure>
+          <div>
+            <p class="cm-kicker">Oh non, le <s>Cyber Monday</s> est déjà fini ?</p>
+            <h1>Pas d'inquiétude.<br>Place au <em>Cymer Monday.</em></h1>
+            <p class="cm-lead">La clé universElle prolonge les avantages jusqu'au 23 décembre : poignée blindée et cylindre haute sécurité, pose et déplacement offerts, et −20&nbsp;€ ou −30&nbsp;€ sur les packs.</p>
+            <p class="cm-wink">Si la référence vous parle, vous êtes déjà du bon côté de la porte.</p>
+
+            <div class="cm-count" id="cm-count" aria-label="Temps restant avant la fin de l'offre">
+              <div class="cm-count-box"><b id="cm-j">--</b><span>jours</span></div>
+              <div class="cm-count-box"><b id="cm-h">--</b><span>heures</span></div>
+              <div class="cm-count-box"><b id="cm-m">--</b><span>min</span></div>
+              <div class="cm-count-box"><b id="cm-s">--</b><span>sec</span></div>
+            </div>
+            <p class="cm-count-note" id="cm-count-note">Offre valable du lundi 30 novembre au mercredi 23 décembre 2026 inclus.</p>
+
+            <div class="cm-actions">
+              <a class="cm-btn cm-btn--jaune cm-hide-mob" href="tel:+33743990437">Appeler<small>07 43 99 04 37</small></a>
+              <a class="cm-btn cm-btn--ligne cm-hide-mob" href="index.html#contact" style="color: #fac517;">Formulaire</a>
+                       <a class="cm-btn cm-btn--ligne" href="#offres" style="color:#fff;">Voir les offres</a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- AVANT LES FETES -->
+    <div class="cm-sec" id="fetes">
+      <div class="cm-wrap">
+        <h2>Sécurisez avant les fêtes, pas après.</h2>
+        <p class="cm-lead">Décembre, ce sont les départs, les week-ends en famille et les logements laissés seuls plusieurs jours. Une porte renforcée avant tout ça protège toute la période, pas seulement la fin.</p>
+
+        <ul class="cm-fetes-list">
+          <li>
+            <h3>Les absences</h3>
+            <p>Quand le logement reste vide plusieurs jours, la porte travaille seule. Mieux vaut qu'elle soit prête avant de partir.</p>
+          </li>
+          <li>
+            <h3>Les nuits longues</h3>
+            <p>En décembre, la nuit tombe tôt et dure longtemps. Un équipement posé avant les fêtes, c'est une inquiétude en moins.</p>
+          </li>
+          <li>
+            <h3>L'agenda</h3>
+            <p>La pose se fait sur rendez-vous, selon le stock, et l'offre ferme le 23 décembre. Réserver tôt, c'est être posé avant le 24.</p>
+          </li>
+        </ul>
+
+        <p class="cm-fetes-calc">Le calcul est simple : une pose avant les fêtes couvre toute la période. Une pose après ne couvre que la suite.</p>
+        <a class="cm-btn cm-btn--violet" href="index.html#contact">Réserver ma pose avant les fêtes<small>Choisissez votre pack par écrit</small></a>
+      </div>
+    </div>
+
+    <!-- OFFRES -->
+    <div class="cm-sec cm-sec--pale" id="offres">
+      <div class="cm-wrap">
+        <h2>Deux packs, ou un seul produit.</h2>
+        <p class="cm-lead">Vous choisissez. <b>Dans tous les cas, la pose et le déplacement sont offerts&nbsp;🎁.</b> Sur les packs, une remise de 20&nbsp;€ ou 30&nbsp;€ s'ajoute. Prix TTC.</p>
+
+        <div class="cm-packs">
+
+          <!-- Pack Renforcé -->
+          <article class="cm-pack">
+            <div class="cm-carousel cm-has-desc" role="region" aria-roledescription="carrousel" aria-label="Configurations et coloris du pack Sécurité Renforcée">
+              <div class="cm-stage">
+                <div class="cm-track" tabindex="0">
+                  <!-- PHOTOS coloris : remplacer chaque <div class="cm-ph"> par <img src="IMAGE.webp" alt="Poignée Héraclès Salomé, coloris ..." width="800" height="600" loading="lazy"> -->
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Configuration" data-label="Borgne" data-desc="Côté extérieur : plaque fixe, sans béquille. Côté intérieur : béquille."><img src="config-borgne.webp" width="271" height="277" alt="Poignée borgne : plaque extérieure fixe avec protection du cylindre, béquille côté intérieur" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Configuration" data-label="Double béquille" data-desc="Une béquille de chaque côté de la porte."><img src="config-double-bequille.webp" width="317" height="268" alt="Poignée double béquille : une béquille de chaque côté de la porte" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Configuration" data-label="Palière" data-desc="Côté extérieur : aileron fixe. Côté intérieur : béquille."><img src="config-paliere.webp" width="283" height="263" alt="Poignée palière : aileron fixe côté extérieur, béquille côté intérieur" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Argenté"><img src="coloris-argente.webp" width="221" height="237" alt="Poignée Héraclès Salomé, coloris argenté" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Aspect inox"><img src="coloris-aspect-inox.webp" width="245" height="290" alt="Poignée Héraclès Salomé, coloris aspect inox" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Laiton poli"><img src="coloris-laiton-poli.webp" width="245" height="290" alt="Poignée Héraclès Salomé, coloris laiton poli" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Champagne"><img src="coloris-champagne.webp" width="245" height="290" alt="Poignée Héraclès Salomé, coloris champagne" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Doré"><img src="coloris-dore.webp" width="245" height="290" alt="Poignée Héraclès Salomé, coloris doré" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Gris perle"><img src="coloris-gris-perle.webp" width="245" height="290" alt="Poignée Héraclès Salomé, coloris gris perle" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Noir"><img src="coloris-noir.webp" width="261" height="287" alt="Poignée Héraclès Salomé, coloris noir" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Cylindre" data-label="Y7+" data-desc="Cylindre haute sécurité Y7+, non certifié A2P*. Clés à capuchons bleus."><img src="cylindre-y7plus.webp" width="500" height="500" alt="Cylindre Y7+ Héraclès avec ses clés à capuchons bleus" loading="lazy"></figure>
+                </div>
+                <button class="cm-nav cm-prev" type="button" aria-label="Vue précédente">‹</button>
+                <button class="cm-nav cm-next" type="button" aria-label="Vue suivante">›</button>
+              </div>
+              <div class="cm-bar"><p class="cm-cap" aria-live="polite"></p><div class="cm-dots"></div></div>
+              <p class="cm-desc"></p>
+            </div>
+
+            <h3>Pack Sécurité Renforcée</h3>
+            <p class="cm-compo">Poignée Héraclès Salomé 230&nbsp;€ + cylindre Y7 Haute sécurité 145&nbsp;€</p>
+            <div class="cm-prix"><span class="cm-prix-new">355&nbsp;€</span><span class="cm-prix-old">375&nbsp;€</span></div>
+            <p class="cm-eco">−20&nbsp;€ avec l'offre, pose et déplacement offerts</p>
+            <ul class="cm-points">
+              <li>Poignée blindée avec pastille tournante de protection contre le perçage et l'arrachement.</li>
+              <li>3 configurations : double béquille, palière avec aileron fixe ou borgne.</li>
+              <li><b>7 coloris</b> : argenté, aspect inox, laiton poli, champagne, doré, gris perle, noir.</li>
+              <li>Cylindre à 6 éléments de verrouillage et 2 goupilles anti-perçage en acier trempé.</li>
+            </ul>
+            <p class="cm-ideal">Idéal pour un budget maîtrisé, une location, une porte secondaire ou un coloris imposé en copropriété. Sans certification A2P*.</p>
+          </article>
+
+          <!-- Pack A2P* -->
+          <article class="cm-pack cm-pack--a2p">
+            <span class="cm-badge">Certifié A2P*</span>
+            <div class="cm-carousel cm-has-desc" role="region" aria-roledescription="carrousel" aria-label="Configurations et coloris du pack Haute Sécurité A2P*">
+              <div class="cm-stage">
+                <div class="cm-track" tabindex="0">
+                  <!-- PHOTOS coloris : remplacer chaque <div class="cm-ph"> par <img src="IMAGE.webp" alt="Poignée Blindée A2P* Héraclès Salomé, coloris ..." width="800" height="600" loading="lazy"> -->
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Configuration" data-label="Double béquille" data-desc="Une béquille de chaque côté de la porte. Visuel indicatif, finition argent."><img src="config-double-bequille.webp" width="317" height="268" alt="Poignée double béquille : une béquille de chaque côté de la porte" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Configuration" data-label="Palière" data-desc="Côté extérieur : aileron fixe. Côté intérieur : béquille. Visuel indicatif, finition argent."><img src="config-paliere.webp" width="283" height="263" alt="Poignée palière : aileron fixe côté extérieur, béquille côté intérieur" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Inox"><img src="coloris-aspect-inox.webp" width="245" height="290" alt="Poignée Blindée A2P* Héraclès Salomé, finition inox" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-label="Noir"><img src="coloris-noir.webp" width="245" height="290" alt="Poignée Blindée A2P* Héraclès Salomé, finition noire" loading="lazy"></figure>
+                  <figure class="cm-slide cm-slide--cfg" data-kind="Cylindre" data-label="Y8C HSH A2P*" data-desc="Cylindre haute sécurité A2P*, 5 ans de garantie, clés à capuchons colorés."><img src="cylindre-y8c-a2p.webp" width="565" height="472" alt="Cylindre Y8C HSH A2P* Héraclès avec ses clés à capuchons colorés" loading="lazy"></figure>
+                </div>
+                <button class="cm-nav cm-prev" type="button" aria-label="Vue précédente">‹</button>
+                <button class="cm-nav cm-next" type="button" aria-label="Vue suivante">›</button>
+              </div>
+              <div class="cm-bar"><p class="cm-cap" aria-live="polite"></p><div class="cm-dots"></div></div>
+              <p class="cm-desc"></p>
+            </div>
+
+            <h3>Pack Haute Sécurité A2P*</h3>
+            <p class="cm-compo">Poignée Blindée A2P* 275&nbsp;€ + cylindre Y8C Haute Sécurité A2P* 280&nbsp;€</p>
+            <div class="cm-prix"><span class="cm-prix-new">525&nbsp;€</span><span class="cm-prix-old">555&nbsp;€</span></div>
+            <p class="cm-eco">−30&nbsp;€ avec l'offre, pose et déplacement offerts</p>
+            <ul class="cm-points">
+              <li>Poignée Blindée A2P* Héraclès Salomé : plaque extérieure de 15&nbsp;mm et pastille tournante anti-perçage.</li>
+              <li>Cylindre Y8C HSH A2P* à pré-découpe du stator : en cas d'attaque brutale, seule l'extrémité cède, le mécanisme reste intact.</li>
+              <li>Cylindre résistant au crochetage et au perçage.</li>
+              <li>Poignée en double béquille ou palière, <b>2 coloris seulement</b> : inox ou noir.</li>
+            </ul>
+            <p class="cm-ideal">Idéal pour une résidence principale ou si l'assurance demande un équipement certifié. Certification A2P* sur la poignée et sur le cylindre.</p>
+          </article>
+        </div>
+
+        <p class="cm-note"><b>Sur commande :</b> acompte de 200&nbsp;€ pour chacun des deux packs.</p>
+
+        <!-- Produit seul -->
+        <div class="cm-solo">
+          <h3>Un seul produit, sans le pack</h3>
+          <div class="cm-solo-cols">
+            <div>
+              <p class="cm-solo-t">Certifiés A2P*</p>
+              <ul>
+                <li><span>Poignée Blindée A2P*</span><b>275&nbsp;€</b></li>
+                <li><span>Cylindre Y8C HSH A2P*</span><b>280&nbsp;€</b></li>
+              </ul>
+            </div>
+            <div>
+              <p class="cm-solo-t">Standard</p>
+              <ul>
+                <li><span>Poignée Blindée Héraclès</span><b>230&nbsp;€</b></li>
+                <li><span>Cylindre Y7+</span><b>145&nbsp;€</b></li>
+              </ul>
+            </div>
+          </div>
+          <p>Pas de remise à l'unité, mais la pose et le déplacement restent offerts. Sur commande, l'acompte correspond au prix de la pièce.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAILLON FAIBLE -->
+    <div class="cm-sec" id="maillon">
+      <div class="cm-wrap">
+        <h2>Une porte vaut son point faible.</h2>
+        <p class="cm-lead">Une chaîne casse toujours par son maillon le plus fragile. Une porte, c'est pareil : on attaque ce qui cède en premier, pas ce qui est solide.</p>
+        <div class="cm-chaine-row">
+          <ol class="cm-chaine" aria-label="Les quatre pièces d'une porte sécurisée">
+            <li>Porte</li><li>Serrure</li><li class="cm-faible">Cylindre<small>maillon faible</small></li><li>Poignée</li>
+          </ol>
+          <figure class="cm-cyl"><img src="cylindre-y8c-a2p.webp" width="565" height="472" alt="Cylindre Y8C HSH A2P* avec ses clés à capuchons colorés" loading="lazy"></figure>
+        </div>
+        <div class="cm-duo">
+          <div>
+            <h3>Une seule pièce renforcée ne suffit pas</h3>
+            <p>Une porte très solide avec un cylindre fragile reste facile à forcer : le cambrioleur choisit la pièce la plus faible.</p>
+          </div>
+          <div>
+            <h3>Cylindre + poignée blindée</h3>
+            <p>Un cylindre haute sécurité est une bonne base. La poignée blindée le couvre côté extérieur et rend l'arrachement et le perçage plus difficiles. L'offre associe donc les deux.</p>
+          </div>
+        </div>
+        <p class="cm-jackpot">Le but de cette offre : sensibiliser et sécuriser votre porte, pas vous faire acheter plus que nécessaire. Un appel suffit pour trouver la bonne configuration.</p>
+      </div>
+    </div>
+
+    <!-- POURQUOI A2P* -->
+    <div class="cm-sec cm-sec--pale" id="choisir">
+      <div class="cm-wrap">
+        <h2>Pour 45&nbsp;€ de plus, un blindage testé.</h2>
+        <p class="cm-lead">La Poignée Blindée A2P* coûte 275&nbsp;€ contre 230&nbsp;€ pour la standard. L'écart est de 45&nbsp;€, et la certification repose sur des tests réalisés en laboratoire par un organisme indépendant.</p>
+        <p class="cm-lead">Beaucoup de contrats d'assurance habitation demandent un équipement certifié A2P*. Vérifiez le vôtre : c'est votre assureur qui fixe l'exigence.</p>
+        <p class="cm-lead">Associer un cylindre A2P* à une poignée non certifiée affaiblit l'ensemble : la protection extérieure du cylindre n'est alors pas testée.</p>
+
+        <div class="cm-table-wrap">
+          <table class="cm-table cm-table--cmp">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Pack Sécurité Renforcée</th><th scope="col">Pack Haute Sécurité A2P*</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Tarif TTC</th><td data-label="Pack Renforcé">230 + 145 = 375&nbsp;€</td><td data-label="Pack A2P*">275 + 280 = 555&nbsp;€</td></tr>
+              <tr><th scope="row">Prix de l'offre</th><td data-label="Pack Renforcé">355&nbsp;€</td><td data-label="Pack A2P*">525&nbsp;€</td></tr>
+              <tr><th scope="row">Certification</th><td data-label="Pack Renforcé">Sans certification</td><td data-label="Pack A2P*">A2P* sur la poignée et le cylindre</td></tr>
+              <tr><th scope="row">Cylindre</th><td data-label="Pack Renforcé">Y7+ : 6 éléments, 2 goupilles anti-perçage</td><td data-label="Pack A2P*">Y8C HSH : pré-découpe du stator, anti-crochetage, anti-perçage</td></tr>
+              <tr><th scope="row">Poignée</th><td data-label="Pack Renforcé">Double béquille, palière ou borgne</td><td data-label="Pack A2P*">Double béquille ou palière</td></tr>
+              <tr><th scope="row">Coloris</th><td data-label="Pack Renforcé">7 coloris</td><td data-label="Pack A2P*">2 coloris seulement : inox ou noir</td></tr>
+              <tr><th scope="row">Idéal pour</th><td data-label="Pack Renforcé">Budget maîtrisé, location, coloris imposé</td><td data-label="Pack A2P*">Résidence principale, exigence de l'assurance</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cm-note">Détails sur la certification <a href="#a2p">en bas de page</a>.</p>
+      </div>
+    </div>
+
+    <!-- MODALITES -->
+    <div class="cm-sec" id="modalites">
+      <div class="cm-wrap">
+        <h2>Comment ça se passe ?</h2>
+        <ul class="cm-modal">
+          <li><b>Durée :</b> du lundi 30 novembre au mercredi 23 décembre 2026 inclus.</li>
+          <li><b>Sur rendez-vous</b> uniquement, dans la limite des stocks disponibles.</li>
+          <li><b>Un appel pour valider :</b> plusieurs coloris et plusieurs modèles de serrure acceptent cette configuration. Un échange permet de vérifier ce qui convient à votre porte.</li>
+          <li><b>Acompte si commande :</b> 200&nbsp;€ pour chacun des deux packs. Pour un produit seul, l'acompte correspond au prix de la pièce.</li>
+          <li><b>Pose et déplacement offerts</b> sur tout produit de l'offre. <b>−20&nbsp;€</b> sur le pack Sécurité Renforcée et <b>−30&nbsp;€</b> sur le pack Haute Sécurité A2P*, uniquement sur les packs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PUNCHY -->
+    <div class="cm-final">
+      <div class="cm-wrap">
+        <h2>Le 23 décembre, <em>l'offre ferme à clé.</em></h2>
+        <p>Posé avant le 24, protégé pendant les fêtes. Un appel, un rendez-vous, et le tour est joué.</p>
+        <div class="cm-actions">
+          <a class="cm-btn cm-btn--jaune" href="tel:+33743990437">Appeler maintenant<small>07 43 99 04 37</small></a>
+          <a class="cm-btn cm-btn--ligne" href="index.html#contact" style="color:#fff;">Envoyer une demande</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- A2P : TOUT SAVOIR -->
+    <div class="cm-sec" id="a2p">
+      <div class="cm-wrap">
+        <h2>L'A2P*, c'est quoi ?</h2>
+        <p class="cm-lead">A2P signifie Assurance Prévention Protection. C'est une certification délivrée par le CNPP, un organisme indépendant, après des tests en laboratoire sur la résistance à l'effraction.</p>
+
+        <ul class="cm-niv" aria-label="Niveaux A2P et temps de résistance">
+          <li><b>A2P*</b><span>1 étoile</span><strong>5 min</strong></li>
+          <li><b>A2P**</b><span>2 étoiles</span><strong>10 min</strong></li>
+          <li><b>A2P***</b><span>3 étoiles</span><strong>15 min</strong></li>
+        </ul>
+        <p class="cm-note">Ces temps sont mesurés en laboratoire, avec des tests intensifs. Ils ne tiennent pas compte du contexte d'un cambriolage réel.</p>
+
+        <div class="cm-a2p-grid">
+          <div>
+            <h3>Pourquoi le temps compte</h3>
+            <p>Plus la porte résiste longtemps, plus le cambrioleur risque d'être entendu ou repéré. Chaque minute gagnée compte.</p>
+            <p>Le niveau A2P* correspond à un cambriolage d'opportunité, par une personne ayant peu de connaissance des produits de sécurité.</p>
+          </div>
+          <div>
+            <h3>Ce que testent les laboratoires</h3>
+            <p>Les épreuves incluent des méthodes destructives : chocs, arrachement, perçage des cylindres, en plus du crochetage.</p>
+            <p>Un perçage ou une extraction réussis trop vite font échouer l'équipement à la certification.</p>
+          </div>
+          <div>
+            <h3>Blindé certifié ou blindé non certifié</h3>
+            <p>Un équipement certifié a été testé par un laboratoire indépendant et fait l'objet d'un contrôle du fabricant. Un équipement non certifié peut être de bonne qualité, mais sa durée de résistance n'est pas mesurée de cette façon.</p>
+            <p>Sa résistance reste donc une inconnue.</p>
+          </div>
+        </div>
+
+        <p class="cm-source">Votre assureur fixe ses propres exigences : pensez à relire votre contrat d'assurance habitation ou à le contacter avant de choisir.</p>
+        <p class="cm-source">Sources : fiche sûreté « Sécurisation des accès » (2024), ministère de la Culture, pour les niveaux et durées ; <a href="https://www.culture.gouv.fr/Media/Thematiques/Securite-Surete/Fichiers/surete-vol-malveillance/fiche-surete-n-2-securisation-des-acces-2024" rel="noopener" target="_blank">consulter la fiche</a>.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="footer-main">
+      <p>© 2026 <span>"La clé universElle"</span> - Artisane Serrurière </p>
+      <p style="margin-top:0.4rem;">Dépannage serrurerie 24h/24 et 7j/7 · SIRET : 81002319200026</p>
+     <p style="margin-top:0.4rem;">Route d'Agde, 31500 Toulouse</p>
+
+      <div class="footer-links">
+        <a href="index.html">← Retour au site</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+   </footer>
+
+  <div class="cm-dock" role="navigation" aria-label="Contacter La clé universElle">
+    <a href="tel:+33743990437"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+    <a href="sms:+33743990437"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L3 21l2-5.3A8 8 0 1 1 21 12z"/></svg>SMS</a>
+    <a href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Formulaire</a>
+  </div>
+
+
+  <script>
+    /* Menu mobile (même comportement que le reste du site) */
+    function toggleMenu() {
+      var m = document.getElementById('mobile-menu'), b = document.getElementById('hamburger-btn');
+      if (m) m.classList.toggle('open'); if (b) b.classList.toggle('open');
+    }
+    function closeMenu() {
+      var m = document.getElementById('mobile-menu'), b = document.getElementById('hamburger-btn');
+      if (m) m.classList.remove('open'); if (b) b.classList.remove('open');
+    }
+    function toggleMobileAccordion(btn) {
+      var panel = btn.parentElement.nextElementSibling;
+      btn.classList.toggle('open'); if (panel) panel.classList.toggle('open');
+    }
+
+    /* Compte à rebours : fin de l'offre le 23 décembre 2026 à 23h59 */
+    (function () {
+      var end = new Date(2026, 11, 23, 23, 59, 59).getTime();
+      var j = document.getElementById('cm-j'), h = document.getElementById('cm-h'),
+          m = document.getElementById('cm-m'), s = document.getElementById('cm-s'),
+          note = document.getElementById('cm-count-note'), box = document.getElementById('cm-count');
+      function two(n) { return n < 10 ? '0' + n : '' + n; }
+      function tick() {
+        var d = end - Date.now();
+        if (d <= 0) {
+          box.style.display = 'none';
+          note.textContent = "L'offre Cymer Monday est terminée. Appelez pour connaître les tarifs en cours.";
+          return false;
+        }
+        var sec = Math.floor(d / 1000);
+        j.textContent = Math.floor(sec / 86400);
+        h.textContent = two(Math.floor(sec % 86400 / 3600));
+        m.textContent = two(Math.floor(sec % 3600 / 60));
+        s.textContent = two(sec % 60);
+        return true;
+      }
+      if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+    })();
+
+    /* Carrousels de coloris */
+    document.querySelectorAll('.cm-carousel').forEach(function (c) {
+      var track = c.querySelector('.cm-track'), slides = [].slice.call(track.children),
+          cap = c.querySelector('.cm-cap'), desc = c.querySelector('.cm-desc'), dotsBox = c.querySelector('.cm-dots'),
+          prev = c.querySelector('.cm-prev'), next = c.querySelector('.cm-next'), timer, dots = [];
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      function update() {
+        var i = Math.max(0, Math.min(slides.length - 1, current()));
+        cap.textContent = (slides[i].getAttribute('data-kind') || 'Coloris') + ' : ' + slides[i].getAttribute('data-label') + ' (' + (i + 1) + '/' + slides.length + ')';
+        if (desc) desc.textContent = slides[i].getAttribute('data-desc') || '';
+        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      }
+      slides.forEach(function (sl, k) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'cm-dot';
+        d.setAttribute('aria-label', 'Voir : ' + sl.getAttribute('data-label'));
+        d.addEventListener('click', function () { go(k); });
+        dotsBox.appendChild(d); dots.push(d);
+      });
+      prev.addEventListener('click', function () { go(current() - 1); });
+      next.addEventListener('click', function () { go(current() + 1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      });
+      track.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(update, 60); });
+      window.addEventListener('resize', function () { go(current()); });
+      update();
+    });
+  </script>
+</body>
+
+</html>
