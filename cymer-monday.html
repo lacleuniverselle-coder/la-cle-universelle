@@ -222,6 +222,18 @@
     .cm-solo li { display: flex; justify-content: space-between; gap: 1.2rem; padding: .8rem 0; border-bottom: 1px dashed var(--cm-clair); line-height: 1.5; }
     .cm-solo li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cm-solo p { font-size: .95rem; line-height: 1.65; }
+    .cm-mix { margin-top: 1.4rem; padding-top: 1.3rem; border-top: 2px solid var(--cm-clair); }
+    .cm-mix h3 { margin-bottom: .4rem; }
+    .cm-mix-badge { display: inline-block; background: var(--cm-jaune); color: var(--cm-violet); font-weight: 800; font-size: .8rem; line-height: 1.5; padding: .1rem .65rem; border-radius: 999px; margin-left: .6rem; vertical-align: middle; }
+    .cm-mix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1rem 0; }
+    .cm-mix-card { display: flex; flex-direction: column; background: var(--cm-pale); border: 2px solid var(--cm-clair); border-radius: 14px; padding: 1rem 1.1rem; }
+    .cm-mix-t { font-size: .8rem; font-weight: 800; color: var(--cm-lilas); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; }
+    .cm-mix-card ul { margin: .4rem 0 .8rem; }
+    .cm-mix-total { margin-top: auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .7rem; }
+    .cm-mix-old { text-decoration: line-through; opacity: .65; }
+    .cm-mix-new { font-size: 1.6rem; font-weight: 900; line-height: 1.1; color: var(--cm-violet); font-variant-numeric: tabular-nums; }
+    .cm-mix-eco { font-size: .85rem; font-weight: 700; color: var(--cm-violet); }
+    .cm-mix-note { font-weight: 700; }
 
     /* Formule maillon faible */
     .cm-formule { margin: 2rem 0; padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--cm-nuit); color: #fff; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: clamp(.9rem, 2.8vw, 1.2rem); line-height: 1.8; overflow-wrap: anywhere; }
@@ -359,6 +371,13 @@
       .cm-solo-t { font-size: .64rem; }
       .cm-solo li { font-size: .7rem; padding: .35rem 0; gap: .3rem; line-height: 1.3; flex-wrap: wrap; }
       .cm-solo p { font-size: .68rem; line-height: 1.4; }
+      .cm-mix { margin-top: .9rem; padding-top: .8rem; border-top-width: 1px; }
+      .cm-mix-badge { font-size: .64rem; padding: .05rem .45rem; margin-left: .3rem; }
+      .cm-mix-grid { gap: .5rem; margin: .6rem 0; }
+      .cm-mix-card { padding: .5rem; border-radius: 10px; border-width: 1px; }
+      .cm-mix-t { font-size: .64rem; }
+      .cm-mix-card ul { margin: .25rem 0 .5rem; }
+      .cm-mix-new { font-size: 1.2rem; } .cm-mix-old { font-size: .7rem; } .cm-mix-eco { font-size: .7rem; }
       .cm-chaine-row { gap: .5rem; margin: .8rem 0 .4rem; }
       .cm-chaine li { font-size: .68rem; padding: .4rem .1rem; margin-right: 8px; border-width: 1px; }
       .cm-chaine li:not(:last-child)::after { width: 10px; height: 3px; right: -9px; }
@@ -606,7 +625,7 @@
               <div class="cm-count-box"><b id="cm-m">--</b><span>min</span></div>
               <div class="cm-count-box"><b id="cm-s">--</b><span>sec</span></div>
             </div>
-            <p class="cm-count-note" id="cm-count-note">Offre valable du mardi 1 décembre au mercredi 23 décembre 2026 inclus.</p>
+            <p class="cm-count-note" id="cm-count-note">Offre valable du lundi 30 novembre au mercredi 23 décembre 2026 inclus.</p>
 
             <div class="cm-actions">
               <a class="cm-btn cm-btn--jaune cm-hide-mob" href="tel:+33743990437">Appeler<small>07 43 99 04 37</small></a>
@@ -718,7 +737,7 @@
             <p class="cm-eco">−30&nbsp;€ avec l'offre, pose et déplacement offerts</p>
             <ul class="cm-points">
               <li>Poignée Blindée A2P* Héraclès Salomé : plaque extérieure de 15&nbsp;mm et pastille tournante anti-perçage.</li>
-              <li>Cylindre Y8C HSH A2P* à pré-découpe du stator : en cas d'attaque brutale, seule l'extrémité cède, le mécanisme reste intact.</li>
+              <li>Cylindre Y8C HSH A2P* : <b>10 éléments de verrouillage</b> (contre 6 pour le Y7+), toutes les goupilles en acier trempé, pré-découpe du stator : en cas d'attaque brutale, seule l'extrémité cède, le mécanisme reste intact.</li>
               <li>Cylindre résistant au crochetage et au perçage.</li>
               <li>Poignée en double béquille ou palière, <b>2 coloris seulement</b> : inox ou noir.</li>
             </ul>
@@ -748,6 +767,31 @@
             </div>
           </div>
           <p>Pas de remise à l'unité, mais la pose et le déplacement restent offerts. Sur commande, l'acompte correspond au prix de la pièce.</p>
+
+          <!-- Pack mixte -->
+          <div class="cm-mix">
+            <h3>Pack mixte : mélangez les deux<span class="cm-mix-badge">−5&nbsp;%</span></h3>
+            <p>Un cylindre d'une gamme, une poignée de l'autre : au choix. La remise de 5&nbsp;% s'applique aussi, avec la pose et le déplacement offerts.</p>
+            <div class="cm-mix-grid">
+              <div class="cm-mix-card">
+                <div class="cm-mix-t">Cylindre A2P* + poignée standard</div>
+                <ul>
+                  <li><span>Cylindre Y8C HSH A2P*</span><b>280&nbsp;€</b></li>
+                  <li><span>Poignée Blindée Héraclès</span><b>230&nbsp;€</b></li>
+                </ul>
+                <div class="cm-mix-total"><span class="cm-mix-old">510&nbsp;€</span><span class="cm-mix-new">485&nbsp;€</span><span class="cm-mix-eco">−25&nbsp;€</span></div>
+              </div>
+              <div class="cm-mix-card">
+                <div class="cm-mix-t">Poignée A2P* + cylindre standard</div>
+                <ul>
+                  <li><span>Poignée Blindée A2P*</span><b>275&nbsp;€</b></li>
+                  <li><span>Cylindre Y7+</span><b>145&nbsp;€</b></li>
+                </ul>
+                <div class="cm-mix-total"><span class="cm-mix-old">420&nbsp;€</span><span class="cm-mix-new">399&nbsp;€</span><span class="cm-mix-eco">−21&nbsp;€</span></div>
+              </div>
+            </div>
+            <p class="cm-mix-note">Dans un pack mixte, l'ensemble n'est pas certifié A2P* de bout en bout.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -794,7 +838,7 @@
               <tr><th scope="row">Tarif TTC</th><td data-label="Pack Renforcé">230 + 145 = 375&nbsp;€</td><td data-label="Pack A2P*">275 + 280 = 555&nbsp;€</td></tr>
               <tr><th scope="row">Prix de l'offre</th><td data-label="Pack Renforcé">355&nbsp;€</td><td data-label="Pack A2P*">525&nbsp;€</td></tr>
               <tr><th scope="row">Certification</th><td data-label="Pack Renforcé">Sans certification</td><td data-label="Pack A2P*">A2P* sur la poignée et le cylindre</td></tr>
-              <tr><th scope="row">Cylindre</th><td data-label="Pack Renforcé">Y7+ : 6 éléments, 2 goupilles anti-perçage</td><td data-label="Pack A2P*">Y8C HSH : pré-découpe du stator, anti-crochetage, anti-perçage</td></tr>
+              <tr><th scope="row">Cylindre</th><td data-label="Pack Renforcé">Y7+ : <b>6 éléments</b>, 2 goupilles anti-perçage en acier trempé</td><td data-label="Pack A2P*">Y8C HSH : <b>10 éléments</b>, toutes les goupilles en acier trempé, pré-découpe du stator, anti-crochetage, anti-perçage</td></tr>
               <tr><th scope="row">Poignée</th><td data-label="Pack Renforcé">Double béquille, palière ou borgne</td><td data-label="Pack A2P*">Double béquille ou palière</td></tr>
               <tr><th scope="row">Coloris</th><td data-label="Pack Renforcé">7 coloris</td><td data-label="Pack A2P*">2 coloris seulement : inox ou noir</td></tr>
               <tr><th scope="row">Idéal pour</th><td data-label="Pack Renforcé">Budget maîtrisé, location, coloris imposé</td><td data-label="Pack A2P*">Résidence principale, exigence de l'assurance</td></tr>
