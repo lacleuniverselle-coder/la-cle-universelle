@@ -4803,9 +4803,16 @@ body.pq-page { font-family: "Inter", sans-serif; }
   .pq-page .pq-hero--page .pq-eyebrow { font-size: .58rem; margin-bottom: .15rem; }
   .pq-page .pq-hero--page h1 { font-size: 1.05rem; margin-bottom: .3rem; }
   .pq-page .pq-hero--page .pq-lead { font-size: .78rem; line-height: 1.4; margin-bottom: .45rem; }
-  .pq-page .pq-hero--page .pq-chips { flex-wrap: nowrap; gap: .25rem; margin-bottom: .5rem; }
-  .pq-page .pq-hero--page .pq-chips li { font-size: .64rem; padding: .15rem .4rem; border-width: 1.5px; white-space: nowrap; }
+  .pq-page .pq-hero--page .pq-chips { flex-wrap: wrap; gap: .2rem; margin-bottom: .45rem; }
+  .pq-page .pq-hero--page .pq-chips li { font-size: .62rem; padding: .12rem .35rem; border-width: 1.5px; white-space: normal; max-width: 100%; }
   .pq-page .pq-hero--page .pq-btn { font-size: .74rem; padding: .22rem .65rem; }
+  .pq-page .pq-hero--page .pq-cta { gap: .4rem; margin-bottom: .5rem; flex-wrap: wrap; }
+  .pq-page .pq-hero--page .pq-meta { font-size: .66rem; line-height: 1.35; gap: .1rem 0; flex-wrap: wrap; margin: 0; }
+  .pq-page .pq-hero--page .pq-meta > * + *::before { margin: 0 .4rem; }
+  .pq-page .pq-hero--svc { padding: .7rem .9rem .85rem; }
+  .pq-page .pq-hero--svc h1 { font-size: 1.1rem; margin-bottom: .3rem; }
+  .pq-page .pq-hero--svc .pq-lead { font-size: .78rem; line-height: 1.4; margin-bottom: .5rem; }
+  .pq-page .pq-hero--svc .pq-chips { margin-bottom: .5rem; }
 }
 
 
