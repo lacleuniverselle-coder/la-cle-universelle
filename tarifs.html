@@ -9,6 +9,7 @@
   content="Tarifs serrurerie à Toulouse : dépannage, ouverture de porte claquée ou verrouillée, remplacement de cylindres, installation de serrures multipoints. Intervention à domicile à vélo cargo, centre, nord et est Toulouse.">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La clé universElle">
   <meta property="og:url" content="https://lacleuniverselle.fr/tarifs.html">
   <meta property="og:title" content="Serrurerie à Toulouse — Tarifs & Dépannage | La clé universElle">
   <meta property="og:description"
@@ -61,19 +62,215 @@
     .seo-content p{margin:0 0 .8em;line-height:1.6}
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Locksmith",
-    "name": "La clé universElle",
-    "url": "https://lacleuniverselle.fr/",
-    "telephone": "+33743990437",
-    "image": "https://lacleuniverselle.fr/og-image.jpg",
-    "areaServed": [
-      { "@type": "City", "name": "Toulouse" },
-      { "@type": "City", "name": "Balma" },
-      { "@type": "City", "name": "L'Union" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Locksmith",
+      "@id": "https://lacleuniverselle.fr/#business",
+      "name": "La clé universElle",
+      "url": "https://lacleuniverselle.fr/",
+      "telephone": "+33743990437",
+      "image": "https://lacleuniverselle.fr/og-image.jpg",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://lacleuniverselle.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tarifs",
+          "item": "https://lacleuniverselle.fr/tarifs.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Ouverture de porte claquée",
+      "url": "https://lacleuniverselle.fr/ouverture-porte.html",
+      "serviceType": "Serrurerie à domicile",
+      "provider": {
+        "@id": "https://lacleuniverselle.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ],
+      "description": "Tarif à partir de, en semaine de 8h30 à 18h, déplacement inclus dans un rayon de 5 km. Majoration le soir, le week-end et les jours fériés.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 120,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Ouverture de porte verrouillée",
+      "url": "https://lacleuniverselle.fr/ouverture-porte.html",
+      "serviceType": "Serrurerie à domicile",
+      "provider": {
+        "@id": "https://lacleuniverselle.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ],
+      "description": "Tarif à partir de, en semaine de 8h30 à 18h, déplacement inclus dans un rayon de 5 km. Majoration le soir, le week-end et les jours fériés.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 150,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Clé cassée dans la serrure",
+      "url": "https://lacleuniverselle.fr/urgence-serrurerie.html",
+      "serviceType": "Serrurerie à domicile",
+      "provider": {
+        "@id": "https://lacleuniverselle.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ],
+      "description": "Tarif à partir de, en semaine de 8h30 à 18h, déplacement inclus dans un rayon de 5 km. Majoration le soir, le week-end et les jours fériés.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 140,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Serrure bloquée",
+      "url": "https://lacleuniverselle.fr/ouverture-porte.html",
+      "serviceType": "Serrurerie à domicile",
+      "provider": {
+        "@id": "https://lacleuniverselle.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ],
+      "description": "Tarif à partir de, en semaine de 8h30 à 18h, déplacement inclus dans un rayon de 5 km. Majoration le soir, le week-end et les jours fériés.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 150,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Changement de cylindre",
+      "url": "https://lacleuniverselle.fr/changement-cylindre.html",
+      "serviceType": "Serrurerie à domicile",
+      "provider": {
+        "@id": "https://lacleuniverselle.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Toulouse"
+        },
+        {
+          "@type": "City",
+          "name": "Balma"
+        },
+        {
+          "@type": "City",
+          "name": "L'Union"
+        }
+      ],
+      "description": "Tarif à partir de (pièce non incluse), en semaine de 8h30 à 18h, déplacement inclus dans un rayon de 5 km. Majoration le soir, le week-end et les jours fériés.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 100,
+          "priceCurrency": "EUR"
+        }
+      }
+    }
+  ]
+}
   </script>
 </head>
 
