@@ -25,11 +25,14 @@
       "@type": "Locksmith",
       "@id": "https://lacleuniverselle.fr/#business",
       "name": "La clé universElle",
+      "description": "Serrurière indépendante à Toulouse : ouverture de porte, changement de serrure et de cylindre, poignées blindées, mise en sécurité. Déplacement à domicile à vélo cargo.",
       "founder": {
         "@type": "Person",
-        "name": "Elena Righettini"
+        "name": "Elena Righettini",
+        "jobTitle": "Serrurière"
       },
       "url": "https://lacleuniverselle.fr",
+      "image": "https://lacleuniverselle.fr/og-image-cymer-monday.jpg",
       "telephone": "+33743990437",
       "email": "contact@lacleuniverselle.fr",
       "priceRange": "€€",
@@ -46,11 +49,17 @@
         "addressRegion": "Occitanie",
         "addressCountry": "FR"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 43.6297657,
+        "longitude": 1.4717541
+      },
       "areaServed": [
         { "@type": "City", "name": "Toulouse" },
         { "@type": "City", "name": "Balma" },
         { "@type": "City", "name": "L'Union" }
       ],
+      "knowsAbout": ["Ouverture de porte", "Changement de serrure", "Changement de cylindre", "Poignée blindée", "Certification A2P", "Mise en sécurité"],
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
@@ -58,30 +67,64 @@
       }
     },
     {
+      "@type": "WebPage",
+      "@id": "https://lacleuniverselle.fr/cymer-monday.html#webpage",
+      "url": "https://lacleuniverselle.fr/cymer-monday.html",
+      "name": "Promo poignée blindée + cylindre à Toulouse – jusqu'au 23 décembre",
+      "inLanguage": "fr-FR",
+      "about": { "@id": "https://lacleuniverselle.fr/#business" },
+      "primaryImageOfPage": "https://lacleuniverselle.fr/og-image-cymer-monday.jpg",
+      "breadcrumb": { "@id": "https://lacleuniverselle.fr/cymer-monday.html#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://lacleuniverselle.fr/cymer-monday.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lacleuniverselle.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Offre Cymer Monday", "item": "https://lacleuniverselle.fr/cymer-monday.html" }
+      ]
+    },
+    {
       "@type": "OfferCatalog",
       "name": "Offre Cymer Monday - Sécurisation de porte à Toulouse",
-      "url": "https://lacleuniverselle.fr",
+      "url": "https://lacleuniverselle.fr/cymer-monday.html",
       "offeredBy": { "@id": "https://lacleuniverselle.fr/#business" },
       "itemListElement": [
         {
           "@type": "Offer",
           "name": "Pack Sécurité Renforcée (Poignée blindée Héraclès Salomé + Cylindre Y7+)",
           "description": "Poignée blindée avec pastille anti-perçage et cylindre renforcé 6 éléments. Pose et déplacement offerts à Toulouse, Balma et L'Union.",
+          "url": "https://lacleuniverselle.fr/cymer-monday.html",
           "price": "355.00",
           "priceCurrency": "EUR",
+          "validFrom": "2026-12-01",
           "priceValidUntil": "2026-12-23",
           "availability": "https://schema.org/InStock",
-          "areaServed": ["Toulouse", "Balma", "L'Union"]
+          "seller": { "@id": "https://lacleuniverselle.fr/#business" },
+          "areaServed": ["Toulouse", "Balma", "L'Union"],
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Poignée blindée Héraclès Salomé + cylindre Y7+",
+            "brand": { "@type": "Brand", "name": "Héraclès" }
+          }
         },
         {
           "@type": "Offer",
           "name": "Pack Haute Sécurité A2P* (Poignée Blindée Héraclès Salomé A2P* + Cylindre Y8C HSH A2P*)",
           "description": "Ensemble certifié A2P* résistant à l'arrachement, au crochetage et au perçage. Pose et déplacement offerts à Toulouse, Balma et L'Union.",
+          "url": "https://lacleuniverselle.fr/cymer-monday.html",
           "price": "525.00",
           "priceCurrency": "EUR",
+          "validFrom": "2026-12-01",
           "priceValidUntil": "2026-12-23",
           "availability": "https://schema.org/InStock",
-          "areaServed": ["Toulouse", "Balma", "L'Union"]
+          "seller": { "@id": "https://lacleuniverselle.fr/#business" },
+          "areaServed": ["Toulouse", "Balma", "L'Union"],
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Poignée blindée Héraclès Salomé A2P* + cylindre Y8C HSH A2P*",
+            "brand": { "@type": "Brand", "name": "Héraclès" }
+          }
         }
       ]
     }
@@ -90,8 +133,8 @@
 </script>
 
 
-  <title>Cymer Monday : poignée blindée et cylindre A2P* à Toulouse | La clé universElle</title>
-  <meta name="description" content="Offre jusqu'au 23 décembre 2026 : poignée blindée et cylindre haute sécurité, pose et déplacement offerts, −5% sur les packs. Sur RDV à Toulouse. 📞07 43 99 04 37">
+  <title>Promo poignée blindée + cylindre à Toulouse | La clé universElle</title>
+  <meta name="description" content="Serrurière à Toulouse : poignée blindée et cylindre A2P, pose et déplacement offerts, −5 % sur les packs jusqu'au 23 décembre. Sur RDV. Tél. 07 43 99 04 37">
 
   <link rel="canonical" href="https://lacleuniverselle.fr/cymer-monday.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -99,11 +142,14 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lacleuniverselle.fr/cymer-monday.html">
-  <meta property="og:title" content="Cymer Monday : poignée blindée et cylindre A2P* | La clé universElle">
-  <meta property="og:description" content="Le Cyber Monday est fini ? Le Cymer Monday continue jusqu'au 23 décembre : pose et déplacement offerts, −5% sur les packs.">
+  <meta property="og:title" content="Promo poignée blindée + cylindre à Toulouse | Cymer Monday">
+  <meta property="og:description" content="Le Cyber Monday est fini ? Le Cymer Monday continue jusqu'au 23 décembre : pose et déplacement offerts, −5 % sur les packs. Serrurière à Toulouse, Balma et L'Union.">
   <meta property="og:image" content="https://lacleuniverselle.fr/og-image-cymer-monday.jpg">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Promo poignée blindée + cylindre à Toulouse | Cymer Monday">
+  <meta name="twitter:description" content="Pose et déplacement offerts, −5 % sur les packs jusqu'au 23 décembre. Serrurière à Toulouse, Balma et L'Union.">
+  <meta name="twitter:image" content="https://lacleuniverselle.fr/og-image-cymer-monday.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -527,6 +573,11 @@
       .cm-points { gap: .4rem; margin-bottom: .8rem; }
       .cm-ideal { padding-top: .65rem; }
     }
+    .cm-h1-sub { display: block; margin-top: .55rem; font-size: .95rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; opacity: .85; }
+    .cm-local p { max-width: 70ch; line-height: 1.7; font-weight: 500; }
+    .cm-local-links { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .cm-local-links a { display: inline-block; padding: .45rem .9rem; border: 2px solid var(--cm-clair); border-radius: 999px; background: #fff; color: var(--cm-violet); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .cm-local-links a:hover, .cm-local-links a:focus-visible { border-color: var(--cm-lilas); }
   </style>
 </head>
 
@@ -621,12 +672,12 @@
       <div class="cm-wrap">
         <div class="cm-hero-grid">
           <figure class="cm-hero-photo">
-            <img src="cymer-monday-hero.webp" width="800" height="1067" alt="Poignée blindée, cylindres haute sécurité et clés bleues posés sur une plaque, entourés de guirlandes lumineuses et de branches de sapin">
+            <img src="cymer-monday-hero.webp" width="800" height="1067" alt="Poignée blindée et cylindres haute sécurité posés avec des clés bleues, entourés de guirlandes lumineuses : offre d'une serrurière à Toulouse">
           </figure>
           <div>
             <p class="cm-kicker">Oh non, le <s>Cyber Monday</s> est déjà fini ?</p>
-            <h1>Place au <em>Cymer Monday </em><br>à Toulouse.</h1><p class="cm-wink">Si vous avez la référence, vous êtes déjà du bon côté de la porte.</p>
-            <p class="cm-lead">La clé universElle prolonge les avantages jusqu'au 23 décembre : poignée blindée et cylindre haute sécurité, pose et déplacement offerts, et −5&nbsp;% sur les packs. À Toulouse, Balma et L'Union.</p>
+            <h1>Place au <em>Cymer Monday </em><br>à Toulouse.<span class="cm-h1-sub">Promo sur les packs poignée blindée + cylindre renforcé</span></h1><p class="cm-wink">Si vous avez la référence, vous êtes déjà du bon côté de la porte.</p>
+            <p class="cm-lead">La clé universElle, serrurière indépendante à Toulouse, prolonge les avantages jusqu'au 23 décembre : poignée blindée et cylindre haute sécurité, pose et déplacement offerts, et −5&nbsp;% sur les packs. À Toulouse, Balma et L'Union.</p>
             
 
             <div class="cm-count" id="cm-count" aria-label="Temps restant avant la fin de l'offre">
@@ -929,6 +980,23 @@
 
         <p class="cm-source">Votre assureur fixe ses propres exigences : pensez à relire votre contrat d'assurance habitation ou à le contacter avant de choisir.</p>
         <p class="cm-source">Sources : fiche sûreté « Sécurisation des accès » (2024), ministère de la Culture, pour les niveaux et durées ; <a href="https://www.culture.gouv.fr/Media/Thematiques/Securite-Surete/Fichiers/surete-vol-malveillance/fiche-surete-n-2-securisation-des-acces-2024" rel="noopener" target="_blank">consulter la fiche</a>.</p>
+      </div>
+    </div>
+
+    <div class="cm-sec cm-sec--pale cm-local" id="zones">
+      <div class="cm-wrap">
+        <h2>Serrurière à Toulouse, Balma et L'Union</h2>
+        <p>Artisane serrurière indépendante, je me déplace à vélo cargo chez vous, sur rendez-vous, à Toulouse, Balma et L'Union. Pose et déplacement sont offerts pendant l'offre. Mon service est aussi pensé pour les femmes qui préfèrent faire appel à une serrurière.</p>
+        <ul class="cm-local-links">
+          <li><a href="serrurier-toulouse-centre.html">Toulouse Centre</a></li>
+          <li><a href="serrurier-toulouse-nord.html">Toulouse Nord</a></li>
+          <li><a href="serrurier-toulouse-est.html">Toulouse Est</a></li>
+          <li><a href="serrurier-balma.html">Balma</a></li>
+          <li><a href="serrurier-l-union.html">L'Union</a></li>
+          <li><a href="changement-cylindre.html">Changement de cylindre</a></li>
+          <li><a href="changement-serrure.html">Changement de serrure</a></li>
+          <li><a href="mise-en-securite.html">Mise en sécurité</a></li>
+        </ul>
       </div>
     </div>
 
