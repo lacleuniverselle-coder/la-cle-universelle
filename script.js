@@ -132,6 +132,48 @@ document.addEventListener('keydown', function(e) {
 });
 
 // =============================================
+// CHARGEMENT À LA DEMANDE (Leaflet, hCaptcha)
+// =============================================
+
+function chargerCSS(href) {
+  const l = document.createElement('link');
+  l.rel = 'stylesheet'; l.href = href;
+  document.head.appendChild(l);
+}
+function chargerScript(src) {
+  return new Promise(function (ok, ko) {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+let leafletPromise = null;
+function chargerLeaflet() {
+  if (typeof L !== 'undefined') return Promise.resolve();
+  if (!leafletPromise) {
+    chargerCSS('leaflet.css');
+    leafletPromise = chargerScript('leaflet.js');
+  }
+  return leafletPromise;
+}
+let captchaPromise = null;
+function chargerCaptcha() {
+  if (!captchaPromise) {
+    captchaPromise = chargerScript('https://web3forms.com/client/script.js').then(function () {
+      // attend que l'API hCaptcha soit disponible (5 s maximum)
+      return new Promise(function (ok) {
+        let essais = 0;
+        (function test() {
+          if (window.hcaptcha || ++essais > 50) return ok();
+          setTimeout(test, 100);
+        })();
+      });
+    }).catch(function () {});
+  }
+  return captchaPromise;
+}
+
+// =============================================
 // INITIALISATION LEAFLET (CARTE ZONES)
 // =============================================
 
@@ -220,14 +262,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          initMap();
+          chargerLeaflet().then(initMap).catch(function () { console.error('Leaflet non chargé.'); });
           obs.disconnect();
         }
       });
     }, { rootMargin: '200px' });
     observer.observe(mapEl);
   } else {
-    initMap(); // fallback navigateurs anciens
+    chargerLeaflet().then(initMap); // fallback navigateurs anciens
   }
 });
 
@@ -385,6 +427,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
+  // Précharge hCaptcha dès le premier contact avec le formulaire
+  ['focusin', 'touchstart', 'pointerdown'].forEach(function (ev) {
+    form.addEventListener(ev, chargerCaptcha, { once: true, passive: true });
+  });
+
   const champs = {
     nom: { el: document.getElementById('cf-nom'), err: document.getElementById('err-nom') },
     prenom: { el: document.getElementById('cf-prenom'), err: document.getElementById('err-prenom') },
@@ -468,11 +515,13 @@ if (description && compteur) {
 
     // Le hCaptcha invisible doit être déclenché manuellement puisque le
     // formulaire n'est pas envoyé nativement (voir envoyerFormulaire ci-dessous).
-    if (window.hcaptcha) {
-      hcaptcha.execute();
-    } else {
-      envoyerFormulaire();
-    }
+    chargerCaptcha().then(function () {
+      if (window.hcaptcha) {
+        hcaptcha.execute();
+      } else {
+        envoyerFormulaire();
+      }
+    });
   });
 
   // Callback appelé par hCaptcha une fois le token obtenu (voir data-callback dans le HTML).

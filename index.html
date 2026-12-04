@@ -32,8 +32,9 @@
   <!-- Polices et Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="leaflet.css">
+  <link rel="preload" as="image" href="imagesite.webp" imagesrcset="imagesite-800.webp 800w, imagesite.webp 1236w" imagesizes="(max-width: 700px) 100vw, 860px" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
 
   <!-- Favicons -->
@@ -44,7 +45,6 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Scripts -->
-  <script src="leaflet.js" defer></script>
   <script src="script.js" defer></script>
 
   <!-- Données structurées SEO Local -->
@@ -240,7 +240,6 @@
         </div>
       </div>
       <a href="tarifs.html" onclick="closeMenu()">Tarifs</a>
-      <a href="cymer-monday.html" class="nav-offre" onclick="closeMenu()">Promos <span class="nav-badge">−20&nbsp;€</span></a>
       <a href="cymer-monday.html" class="nav-offre" onclick="closeMenu()">Promos <span class="nav-badge">−5&nbsp;%</span></a>
       <div class="mobile-accordion">
         <div class="mobile-accordion-row">
@@ -273,7 +272,7 @@
     <!-- HERO -->
     <div class="hero-v2" id="imagesite" aria-label="Présentation">
       <div class="hero-media">
-        <img class="hero-photo" src="imagesite.webp" width="1400" height="841"
+        <img class="hero-photo" src="imagesite.webp" srcset="imagesite-800.webp 800w, imagesite.webp 1236w" sizes="(max-width: 700px) 100vw, 860px" width="1236" height="742"
              alt="Elena, artisane serrurier en urgence à Toulouse avec son vélo cargo pour une ouverture de porte"
              fetchpriority="high" decoding="async">
       </div>
@@ -794,8 +793,7 @@
     });
   </script>
 
-  <!-- Web3Forms - requis pour hCaptcha -->
-  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <!-- Web3Forms / hCaptcha : chargé au premier contact avec le formulaire (voir script.js) -->
 </body>
 
 </html>
