@@ -35,7 +35,7 @@
   <link rel="preload" as="image" href="imagesite.webp" imagesrcset="imagesite-800.webp 800w, imagesite.webp 1236w" imagesizes="(max-width: 700px) 100vw, 860px" fetchpriority="high">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.min.css">
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -45,7 +45,7 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Scripts -->
-  <script src="script.js" defer></script>
+  <script src="script.min.js" defer></script>
 
   <!-- Données structurées SEO Local -->
   <script type="application/ld+json">
@@ -727,10 +727,10 @@
      <p style="margin-top:0.4rem;">Route d'Agde, 31500 Toulouse</p>
 
       <div class="footer-links">
-        <a href="javascript:void(0)" onclick="showPage('main')">← Retour au site</a>
+        <a href="index.html" onclick="showPage('main'); return false;">← Retour au site</a>
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="cgv.html">CGV</a>
-        <a href="javascript:void(0)" onclick="openPolitiqueConfidentialite()">Politique de confidentialité</a>
+        <a href="#politique-confidentialite" onclick="openPolitiqueConfidentialite(); return false;">Politique de confidentialité</a>
       </div>
    </footer>
 
