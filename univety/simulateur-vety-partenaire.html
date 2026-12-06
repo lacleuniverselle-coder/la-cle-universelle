@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Simulateur Vety – partenaire</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#ccc;--hd:#f0f0f0;--acc:#1a7a3a;--bad:#b00020;--inp:#fffbe0;--pn:#f6f6f6}
+@media (prefers-color-scheme:dark){:root{--bg:#181818;--fg:#eee;--mut:#aaa;--line:#444;--hd:#2a2a2a;--acc:#5fd08a;--bad:#ff8a9a;--inp:#3a3720;--pn:#222}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.4 Arial,Helvetica,sans-serif;margin:0 auto;max-width:1500px;padding:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:4px 0 6px}
+.s{font-size:13px;color:var(--mut)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 290px;gap:16px;align-items:start}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:right}
+th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:var(--hd);font-size:13px}
+tr.fam td{background:var(--hd);font-weight:bold;text-align:left}
+tr.off{opacity:.5}
+input[type=number],input[type=text]{background:var(--inp);color:var(--fg);border:1px solid var(--line);padding:4px;font-size:15px;text-align:right}
+input.q{width:52px}input.v{width:84px}input.nm{width:100%;min-width:150px;text-align:left}
+input[type=checkbox]{width:20px;height:20px}
+button{padding:6px 10px;margin:2px;border:1px solid var(--line);background:var(--hd);color:var(--fg);cursor:pointer;font-size:14px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:bold}.ok{color:var(--acc)}.ko{color:var(--bad)}
+.panel{background:var(--pn);border:1px solid var(--line);padding:12px;position:sticky;top:8px}
+.panel div.r{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.panel .big{font-size:18px;font-weight:bold}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0}
+.bar input{width:66px}
+
+:root{--yel:#8a6d00;--yb:rgba(255,200,0,.22);--pk:#c2185b;--pb:rgba(233,30,99,.14);--tp:rgba(60,120,220,.13);--tph:rgba(60,120,220,.30);--ta:rgba(40,160,100,.13);--tah:rgba(40,160,100,.30)}
+@media (prefers-color-scheme:dark){:root{--yel:#ffd84d;--yb:rgba(255,200,0,.16);--pk:#ff7eb6;--pb:rgba(255,100,170,.16);--tp:rgba(90,150,255,.12);--tph:rgba(90,150,255,.28);--ta:rgba(70,200,130,.11);--tah:rgba(70,200,130,.26)}}
+h1{font-size:28px;text-transform:uppercase;letter-spacing:.04em}
+h2{font-size:24px;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px;padding-bottom:4px}
+#h_p{border-bottom:4px solid #4a7fd8}#h_a{border-bottom:4px solid #2fa36b}
+tr.fam td{text-transform:uppercase;font-size:15px;letter-spacing:.05em}
+#tp td{background:var(--tp)}#tp th{background:var(--tph)}#tp tr.fam td{background:var(--tph)}
+#ta td{background:var(--ta)}#ta th{background:var(--tah)}#ta tr.fam td{background:var(--tah)}
+#tp td input,#ta td input[type=text]{background:var(--inp)}
+.panel div.r span,.panel div.r b{white-space:nowrap}
+.panel div.r.y{background:var(--yb);color:var(--yel);padding:8px 6px;font-size:19px}
+.panel div.r.pk{background:var(--pb);color:var(--pk);padding:8px 6px;font-size:19px}
+.panel div.r.sep{border-bottom:4px solid var(--fg);padding-bottom:10px;margin-bottom:8px}
+.panel{width:290px}
+
+th,td{padding:3px 5px}
+input[type=number],input[type=text],textarea.nm{font-size:14px;padding:3px}
+textarea.nm{width:100%;min-width:0;background:var(--inp);color:var(--fg);border:1px solid var(--line);font-family:inherit;text-align:left;resize:none;field-sizing:content;overflow:hidden}
+input.cat{width:150px;text-align:left}input.q{width:44px}input.v{width:74px}
+tr.fam button{text-transform:none;font-size:12px;padding:2px 8px;margin-left:10px;letter-spacing:0;font-weight:normal}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hd h2{margin:0 0 4px}
+@media(min-width:1051px){
+html,body{height:100%}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:8px 12px}
+h1{font-size:20px;margin:0}
+body>p.s{margin:2px 0;font-size:12px}
+.bar{margin:4px 0}
+h2{font-size:18px}
+.layout{flex:1;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 280px;align-items:stretch;gap:12px}
+.col{display:flex;flex-direction:column;min-height:0}
+.col .wrap{flex:1;min-height:0;overflow:auto}
+.panel{position:static;overflow:auto;width:auto}
+#tp th{position:sticky;top:0;z-index:2;background:linear-gradient(var(--tph),var(--tph)),var(--bg)}
+#ta th{position:sticky;top:0;z-index:2;background:linear-gradient(var(--tah),var(--tah)),var(--bg)}
+}
+@media(max-width:1050px){.panel{width:auto}.layout{grid-template-columns:minmax(0,1fr)}.panel{position:sticky;bottom:0;top:auto;order:2;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+
+/* Panneau : aucun débordement horizontal */
+.panel{overflow-x:hidden;box-sizing:border-box;min-width:0}
+.panel div.r{flex-wrap:wrap;align-items:baseline;min-width:0}
+.panel div.r>span:first-child{white-space:normal;min-width:0;flex:1 1 auto}
+.panel div.r>span:last-child,.panel div.r>b{white-space:nowrap;margin-left:auto}
+.panel div.r.y,.panel div.r.pk{font-size:clamp(15px,1.4vw,19px);box-sizing:border-box}
+/* Tableaux compacts : largeur juste nécessaire pour la saisie */
+input.q,input.v{box-sizing:content-box;min-width:0;padding:2px}
+input.q{width:2.2ch}                 /* qté : 2 chiffres */
+#tp input.v{width:3.2ch}             /* prestations : prix 3 chiffres */
+#ta input.v{width:6.2ch}             /* articles : prix 6 caractères, virgule incluse */
+#tp th,#tp td,#ta th,#ta td{padding:2px 3px}
+#tp td:nth-child(5),#ta td:nth-child(5){white-space:nowrap}  /* marge sur une ligne */
+button.xs{padding:0 3px;margin:0;font-size:9px;line-height:13px;opacity:.6}
+.panel div.r.g{background:rgba(110,190,130,.16);color:var(--acc);padding:6px 6px;align-items:center}
+.panel div.r.g input{width:90px;margin-left:auto}
+textarea.nm{background:transparent;border:1px solid transparent;color:inherit}
+textarea.nm:focus{border-color:var(--line);outline:none}
+input.hko::placeholder{color:#e57373;opacity:1}
+input.cn{width:170px;text-align:left;text-transform:uppercase;font-weight:bold}
+.tv{margin-top:16px}.tv h2{font-size:18px}
+.tvat th,.tvat td{text-align:left;vertical-align:top;padding:6px 8px;font-size:14px}
+.tvat td:first-child{white-space:nowrap;font-weight:bold}
+@media(min-width:1051px){html{height:auto}body{height:auto;min-height:100dvh;display:block;overflow:auto}.layout{height:calc(100dvh - 165px);min-height:420px}}
+.dh{cursor:grab;width:18px;padding:0 3px!important;touch-action:none;user-select:none}
+.dh i{display:block;width:10px;height:14px;margin:auto;background:repeating-linear-gradient(to bottom,var(--mut) 0 2px,transparent 2px 4px)}
+tr.dragging{opacity:.4}tr.dropt td{box-shadow:inset 0 3px 0 #4a8cff}tr.dropb td{box-shadow:inset 0 -3px 0 #4a8cff}
+#tp th:nth-child(2),#ta th:nth-child(2),#tp td:nth-child(2),#ta td:nth-child(2){text-align:center}
+#tp th:nth-child(3),#tp td:nth-child(3),#ta th:nth-child(3),#ta td:nth-child(3){text-align:left}
+#tp td:nth-child(6),#ta td:nth-child(6){white-space:nowrap}
+#tp th:nth-child(n+7),#ta th:nth-child(n+7){font-size:11px;padding:2px 1px}
+#tp td:nth-child(n+7),#ta td:nth-child(n+7){font-size:12px;padding:2px 1px;white-space:nowrap}
+.panel{font-size:13px}.panel div.r{padding:3px 0;gap:2px 6px}.panel .big{font-size:15px}
+.panel div.r.y,.panel div.r.pk{font-size:clamp(13px,1.1vw,16px);padding:4px 5px}
+.panel div.r.g{padding:4px 5px}.panel div.r.g input{width:76px}
+@media(min-width:1051px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 225px;gap:10px}}
+.bar input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#ta input.v{width:7.2ch}
+.panel input,.bar input{}
+#tp td input[type=text]:not([data-f="w"]),#ta td input[type=text]:not([data-f="w"]),#ta tr.fam input.cn{background:transparent;border:1px solid transparent;color:inherit}
+#tp td input[type=text]:not([data-f="w"]):focus,#ta td input[type=text]:not([data-f="w"]):focus{border-color:var(--line);outline:none}
+input.cn{font:inherit;letter-spacing:inherit;font-weight:bold;text-transform:uppercase;width:170px;text-align:left;padding:2px}
+input.tv{width:6.5ch;text-align:right;box-sizing:content-box;padding:2px;font-size:14px}
+input.nm{width:100%;min-width:0}
+#tp th:nth-child(9),#ta th:nth-child(9),#tp td:nth-child(9),#ta td:nth-child(9){width:14px;padding:0 1px;text-align:center}
+#tp td,#ta td{vertical-align:middle}
+input.cn{width:250px}
+#tp td input,#ta td input,#tp td textarea{vertical-align:middle;margin:0}
+#tp td,#ta td{line-height:1.2}
+button:disabled{opacity:.4;cursor:default}
+
+#lock{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:16px}
+#lock .box{width:100%;max-width:340px}
+#lockpw{width:100%;font-size:16px;text-align:left;padding:8px;margin:10px 0 6px;background:var(--inp);color:var(--fg);border:1px solid var(--line)}
+#lock label{display:block;font-size:13px;margin:6px 0 10px}
+#lock button{font-size:15px;padding:8px 16px}
+#dlg{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:12px}
+#dlg .box{background:var(--bg);color:var(--fg);border:1px solid var(--line);max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:16px}
+#dlg h2{margin:0 0 6px}
+.vr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+#dlg textarea{background:var(--inp);color:var(--fg);border:1px solid var(--line);font:13px monospace}
+</style></head><body>
+<div id="lock"><form id="lockf" class="box" autocomplete="on">
+<h2>Simulateur Vety</h2>
+<div class="s">Accès protégé. Entre le mot de passe qui t'a été communiqué.</div>
+<input type="password" id="lockpw" autocomplete="current-password" placeholder="Mot de passe">
+<label><input type="checkbox" id="lockkeep"> Rester connecté sur cet appareil</label>
+<button type="submit">Ouvrir</button>
+<div id="lockmsg" class="s" style="margin-top:8px"></div>
+</form></div>
+<div id="dlg"><div class="box" id="dlgb"></div></div>
+<h1>Simulateur Vety – partenaire</h1>
+<p class="s">Coche les lignes du devis. « Tarif direct » = ce que Elena facture à ses clients en direct. « Facturé à Vety » = le prix que tu simules (vide = égal au tarif direct).</p>
+<div class="bar"><span><b>Commission Vety :</b> <button data-cm="15">15 %</button><button data-cm="20">20 %</button><button data-cm="25">25 %</button> <label>Autre % <input id="r_m" type="text" inputmode="decimal"></label></span>
+<label>TVA Vety % <input id="r_t" type="text" inputmode="decimal"></label>
+<span class="s"><b>Nature de l'intervention :</b> <label title="Dépannage d'urgence, ou pose/remplacement dans un logement de plus de 2 ans"><input type="checkbox" data-tva="10"> 10 %</label> <label title="Locaux professionnels, logement neuf hors urgence, équipements électroniques, matériel seul"><input type="checkbox" data-tva="20"> 20 %</label> <label title="Sous-traitance pour une entreprise assujettie à la TVA"><input type="checkbox" data-tva="0"> 0 % (HT)</label></span>
+<button id="clr">Tout décocher</button><button id="rest" style="display:none">Restaurer les lignes retirées</button><button id="undo" disabled>↩ Retour</button><span id="st" class="s"></span><button id="valid">✔ Valider cette version</button><button id="hist">Historique</button><button id="imp" style="opacity:.7">Importer</button><span id="vd" class="s"></span></div>
+<div class="layout"><div class="col"><div class="hd"><h2 id="h_p">Prestations</h2></div><div class="wrap"><table id="tp"></table></div></div>
+<div class="col"><div class="hd"><h2 id="h_a">Articles</h2><button id="addcat" style="font-size:12px;padding:2px 8px">+ Ajouter une catégorie</button></div><div class="wrap"><table id="ta"></table></div></div>
+<div class="panel" id="pn">
+<div class="r"><span>Lignes cochées</span><b id="o_n">0</b></div>
+<div class="r big y"><span>Total Elena TTC<br><small style="font-weight:normal">(ses tarifs)</small></span><span id="o_t">0,00 €</span></div>
+<div class="r big"><span>Facturé à Vety</span><span id="o_f">0,00 €</span></div>
+<div class="r"><span>Remise effectuée</span><b id="o_e">0,00 %</b></div>
+<div class="r"><span>Remise max</span><b id="o_d">0,00 %</b></div>
+<div class="r g"><span>Prix client visé (TTC)</span><input id="r_cv" type="text" inputmode="decimal" placeholder="ex : 130"></div>
+<div class="r"><span>Facture nécessaire</span><b id="o_vf">–</b></div>
+<div class="r"><span>Remise nécessaire (totale)</span><b id="o_vr">–</b></div>
+<div class="r"><span>Articles à facturer</span><b id="o_aa">–</b></div>
+<div class="r sep"><span>Remise sur articles seuls</span><b id="o_ar">–</b></div>
+<div class="r"><span>Vety HT</span><b id="o_h">0,00 €</b></div>
+<div class="r big pk"><span>Vety TTC client</span><span id="o_c">0,00 €</span></div>
+<div class="s" id="o_k" style="text-align:right;margin:2px 0 6px"></div>
+<div class="r big"><span>Gain brut Vety</span><span id="o_g" class="ok">0,00 €</span></div>
+<div class="r"><span>Commission HT réelle (hors TVA)</span><b id="o_r">0,00 €</b></div>
+</div></div>
+<div class="tv"><h2>Quel taux de TVA appliquer ?</h2>
+<div class="wrap"><table class="tvat"><tr><th>Taux</th><th>Quand l'appliquer ?</th></tr>
+<tr><td>10 %</td><td>• Dépannage d'urgence dans tout logement (même neuf).<br>• Pose / remplacement (serrure, cylindre, blindage) dans un logement de plus de 2 ans.</td></tr>
+<tr><td>20 %</td><td>• Locaux professionnels, commerces, bureaux.<br>• Logement neuf (&lt; 2 ans) hors urgence.<br>• Équipements électroniques (digicode, interphone, alarme).<br>• Matériel vendu seul (sans pose).</td></tr>
+<tr><td>0 % (HT)</td><td>• Sous-traitance pour un confrère ou une entreprise du bâtiment assujettie à la TVA.</td></tr></table></div>
+<p class="s">Repères généraux, à confirmer auprès d'un comptable ou du service des impôts.</p></div>
+<script>
+const D={"a": [["Cylindres", [["CYL Y7C+ 30x30 5 clés Héraclès", 145], ["CYL Y7C+ 30x60 5 clés Héraclès", 157.8], ["CYL Y7C+ 30x30 MG7 S/N Héraclès", 157], ["CYL 5G 30x30 LN 3 clés", 54.8], ["CYL 5G 30x40 LN 3 clés", 57.8], ["CYL 5G 35x35 LN 3 clés", 61.2], ["CYL 5G 30x50 LN 3 clés", 63.4], ["½ CYL 5G 10x30 LN 3 clés", 54.9]]], ["Serrures et verrous", [["5 pts Y8C Sésame appliquer A2P1", 1236.8], ["3 pts 73 A2P1 s/cylindre blanc", 623.8], ["Serrure encastrée GK portail", 168.9], ["Verrou Héraclès éco cyl 40", 104.7]]], ["Coffrets et petites pièces", [["ENS SANYA EA165 clé I arg", 45.8], ["ENS SANYA EA165 clé L arg", 43.9], ["ENS SANYA EA195 clé L arg", 53.2], ["COF Héraclès clé L 40 blc", 35.4], ["COF Héraclès clé I 40 blc", 54.9], ["COF Héraclès NF clé I 40 NR", 54.9], ["COF Héraclès NF clé I 50 IX", 57.8], ["COF Héraclès NF EP10 clé L 40 blc", 55.9], ["COF Héraclès NFQC carré 7 clé I 50 IX", 58.6], ["Barillet PTT / BAL fixation écrou", 70], ["Batteuse SER 196-01 N varié", 70], ["911 A ½ 2S N varié", 70], ["1201 ½ 2S", 70], ["Plaque demi-lune 300x150 adhésive alu", 28], ["Plaque de poussée 70x250 arg", 37], ["Kit béquille Salomé arg", 48.9]]]], "p": [["Porte claquée simple (dès)", 120], ["Porte verrouillée (dès)", 150], ["Clé cassée (dès)", 140], ["Serrure bloquée (dès)", 150], ["Changement de cylindre, pièce non incluse (dès)", 100], ["Boîte aux lettres (dès)", 100], ["Déverrouillage batterie VAE (dès)", 100], ["Verrou simple", 100], ["Verrou avec cylindre", 120], ["Serrure à larder monopoint (porte palière)", 120], ["Serrure en applique (multipoints)", 180], ["Serrure encastrable 3 points", 170], ["Crémone PVC", 150], ["Serrure carénée (dès)", 190], ["Ferme-porte à compas **", 120], ["Ferme-porte à glissière **", 130], ["Anti-panique 1 point **", 140], ["Anti-panique multipoints **", 210], ["Sécurichauffe **", 150]]};
+const NP=D.p.length;D.p.push(["MO 70",70],["Installation Poignée blindé",120]);
+let S={r:{m:25,t:10,cv:""},l:{},xc:[],xa:[],rm:{},nm:{},ord:{},tr:{},cn:{},nid:1};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=x=>{const v=parseFloat(String(x==null?"":x).replace(",","."));return isFinite(v)?v:0};
+const qty=x=>(x===undefined||x==="")?1:num(x);
+const f2=n=>n.toFixed(2).replace(".",","),e=n=>f2(n)+" €",p2=n=>f2(n)+" %",pc=n=>f2(n)+"%",pz=n=>String(+n.toFixed(2)).replace(".",",")+" %";
+const L=[];
+function nmT(k,n,ex){return '<textarea class="nm" rows="1" data-nm="'+k+'"'+(ex||"")+'>'+esc(S.nm[k]==null?n:S.nm[k])+'</textarea>'}
+function syncT(){document.querySelectorAll("[data-tva]").forEach(c=>c.checked=+c.dataset.tva===S.r.t)}
+const tEff=(k,t)=>(S.tr[k]!=null&&String(S.tr[k]).trim()!=="")?num(S.tr[k]):t;
+const tOf=ln=>ln.xid!=null?num((S.xa.find(a=>a.id===ln.xid)||{}).t):tEff(ln.k,ln.t);
+const ph=t=>t>0?f2(t).replace(",00",""):"";
+let B={};
+function row(g,k,nmCell,tCell,t,mx,xid,xb){L.push({k:k,t:t,mx:mx,xid:xid});const o=S.l[k]||{},x=' data-k="'+k+'"';
+ (B[g]=B[g]||[]).push({k:k,h:'<tr data-row="'+k+'" data-g="'+g+'"><td class="dh" title="Glisser pour changer la place"><i></i></td><td><input type="checkbox"'+x+' data-f="c"'+(o.c?" checked":"")+'></td><td>'+nmCell+'</td><td><input class="q" type="text" inputmode="decimal"'+x+' data-f="q" value="'+esc(o.q==null?1:o.q)+'"></td><td>'+tCell+'</td><td><input class="v" type="text" inputmode="decimal"'+x+' data-f="w" placeholder="'+ph(t)+'" value="'+esc(o.w==null?"":o.w)+'"></td><td data-e="'+k+'">–</td><td>'+pz(mx).replace(" ","")+'</td><td>'+(xb||"")+'</td></tr>'})}
+const HD='<tr><th></th><th></th><th>NOM</th><th>Qté</th><th>Tarif direct TTC</th><th>Facturé à Vety</th><th title="Remise effectuée">Remise %</th><th title="Remise maximale">Max %</th><th></th></tr>';
+function grp(g){const o=S.ord[g]||[];return (B[g]||[]).map((x,i)=>({x:x,r:o.indexOf(x.k)>=0?o.indexOf(x.k):1000+i})).sort((a,b)=>a.r-b.r).map(z=>z.x.h).join("")}
+function trIn(k,t){return '<input class="tv" type="text" inputmode="decimal" data-tr="'+k+'" placeholder="'+f2(t)+'" value="'+esc(S.tr[k]==null?f2(t):S.tr[k])+'">'}
+function addRows(c){S.xa.filter(a=>a.c===c).forEach(a=>row(c,"x"+a.id,'<input class="nm" type="text" data-xa="'+a.id+'" data-f="n" placeholder="Nom de l\'article" value="'+esc(a.n)+'">','<input class="tv" type="text" inputmode="decimal" data-xa="'+a.id+'" data-f="t" placeholder="Tarif" value="'+esc(a.t||"")+'">',num(a.t),6,a.id,'<button class="xs" data-delx="'+a.id+'" title="Retirer">✕</button>'))}
+function render(){L.length=0;B={};
+ D.p.forEach(([n,t],i)=>{const k="p"+i;if(!S.rm[k])row("p",k,nmT(k,n),trIn(k,t),tEff(k,t),8,undefined,'<button class="xs" data-delp="'+k+'" title="Retirer">✕</button>')});
+ $("tp").innerHTML=HD.replace("NOM","Prestation")+grp("p");
+ let h=HD.replace("NOM","Article");
+ D.a.forEach(([f,it],fi)=>{const g="o"+fi;it.forEach(([n,t],i)=>{const k="a"+fi+"_"+i;if(!S.rm[k])row(g,k,nmT(k,n),trIn(k,t),tEff(k,t),6,undefined,'<button class="xs" data-delp="'+k+'" title="Retirer">✕</button>')});addRows(g);
+  h+='<tr class="fam"><td colspan="9"><input class="cn" type="text" data-cn="'+fi+'" value="'+esc(S.cn[fi]==null?f:S.cn[fi])+'"><button data-addart="'+g+'">+ article</button></td></tr>'+grp(g)});
+ S.xc.forEach(c=>{const g="n"+c.id;addRows(g);
+  h+='<tr class="fam"><td colspan="8"><input class="cn" type="text" data-xc="'+c.id+'" placeholder="Nom de la catégorie" value="'+esc(c.n)+'"><button data-addart="'+g+'">+ article</button></td><td><button class="xs" data-delc="'+c.id+'" title="Retirer">✕</button></td></tr>'+grp(g)});
+ $("ta").innerHTML=h;$("rest").style.display=Object.keys(S.rm).length?"":"none";recalc()}
+function recalc(){const r=S.r;let T=0,FV=0,n=0,DM=0,TA=0,FP=0;
+ L.forEach(ln=>{const k=ln.k,o=S.l[k]||{},q=qty(o.q),t=tOf(ln),mx=ln.mx,w=String(o.w==null?"":o.w).trim(),pv=w===""?t:num(w);
+  const c=document.querySelector('[data-e="'+k+'"]');if(!c)return;
+  if(!(t>0)){c.textContent="–";c.className="";return}
+  const x=(1-pv/t)*100;c.textContent=pc(x);c.className=x>mx+1e-9?"ko":"ok";
+  if(o.c){T+=t*q;FV+=pv*q;DM+=mx*t*q;n++;if(k[0]!=="p")TA+=t*q;else FP+=pv*q}});
+ const C=FV*(1+r.m/100),H=C/(1+r.t/100),CV=num(r.cv);
+ $("o_n").textContent=n;$("o_t").textContent=e(T);$("o_f").textContent=e(FV);const de=T>0?(1-FV/T)*100:0,dm=T>0?DM/T:0;$("o_e").textContent=p2(de)+" ("+e(FV-T).replace("-","−")+")";$("o_e").className=de>dm+1e-9?"ko":"ok";$("o_d").textContent=pz(dm);
+ $("o_h").textContent=e(H);$("o_c").textContent=e(C);$("o_k").textContent="Commission Vety : "+r.m+" %";$("o_g").textContent=e(C-FV);$("o_r").textContent=e(H-FV);
+ if(CV>0&&T>0){const nd=CV/(1+r.m/100);$("o_vf").textContent=e(nd);$("o_vr").textContent=p2((1-nd/T)*100)}else{$("o_vf").textContent="–";$("o_vr").textContent="–"}
+ let ra=null;const aa=$("o_aa"),ar=$("o_ar");
+ if(CV>0&&TA>0){const nd=CV/(1+r.m/100);ra=(1-(nd-FP)/TA)*100;aa.textContent=e(nd-FP);ar.textContent=p2(ra)+" (max "+pz(6)+")";ar.className=ra>6+1e-9?"ko":"ok"}else{aa.textContent="–";ar.textContent="–";ar.className=""}
+ L.forEach(ln=>{const i=document.querySelector('input[data-k="'+ln.k+'"][data-f="w"]');if(!i)return;const o=S.l[ln.k]||{},t=tOf(ln),on=ln.k[0]!=="p"&&ra!==null&&o.c&&t>0;
+  i.placeholder=on?(t*(1-ra/100)).toFixed(2).replace(".",","):ph(t);i.classList.toggle("hko",on&&ra>ln.mx+1e-9)})}
+function syncR(){syncT();$("r_t").value=S.r.t;$("r_cv").value=S.r.cv||"";const std=[15,20,25].includes(S.r.m);$("r_m").value=std?"":S.r.m;
+ document.querySelectorAll("[data-cm]").forEach(b=>b.classList.toggle("on",+b.dataset.cm===S.r.m))}
+function onC(ev){const t=ev.target,d=t.dataset;
+ if(d&&d.k){(S.l[d.k]=S.l[d.k]||{})[d.f]=t.type==="checkbox"?t.checked:t.value}
+ else if(d&&d.tr!==undefined){S.tr[d.tr]=t.value}
+ else if(d&&d.cn!==undefined){S.cn[d.cn]=t.value}
+ else if(d&&d.nm){S.nm[d.nm]=t.value}
+ else if(d&&d.tva){if(!t.checked){syncT();return}S.r.t=+d.tva;$("r_t").value=S.r.t;syncT()}
+ else if(d&&d.xa){const a=S.xa.find(a=>a.id==d.xa);if(a)a[d.f]=t.value}
+ else if(d&&d.xc){const c=S.xc.find(c=>c.id==d.xc);if(c)c.n=t.value}
+ else if(t.id==="r_cv"){S.r.cv=t.value}
+ else if(t.id==="r_m"||t.id==="r_t"){const v=parseFloat(String(t.value).replace(",","."));if(!isFinite(v))return;S.r[t.id.slice(2)]=v;syncT();document.querySelectorAll("[data-cm]").forEach(b=>b.classList.toggle("on",+b.dataset.cm===S.r.m))}
+ else return;recalc();save()}
+document.addEventListener("input",onC);document.addEventListener("change",onC);
+document.addEventListener("click",ev=>{const t=ev.target,d=t.dataset||{};
+ if(d.cm){S.r.m=+d.cm;syncR();recalc();save()}
+ else if(t.id==="clr"){Object.values(S.l).forEach(o=>o.c=false);document.querySelectorAll('input[data-f="c"]').forEach(c=>c.checked=false);recalc();save()}
+ else if(d.addart){const id=S.nid++;S.xa.push({id:id,c:d.addart,n:"",t:"",fresh:true});render();save();const i=document.querySelector('[data-xa="'+id+'"][data-f="n"]');if(i)i.focus()}
+ else if(t.id==="addcat"){const id=S.nid++;S.xc.push({id:id,n:"",fresh:true});render();save();const i=document.querySelector('[data-xc="'+id+'"]');if(i)i.focus()}
+ else if(d.delx){const a=S.xa.find(a=>a.id==d.delx);if(!a)return;const l={};if(S.l["x"+a.id])l["x"+a.id]=S.l["x"+a.id];pushU({xa:[{a:a,i:S.xa.indexOf(a)}],l:l});S.xa=S.xa.filter(x=>x!==a);delete S.l["x"+a.id];render();save()}
+ else if(d.delc){const c=S.xc.find(c=>c.id==d.delc);if(!c)return;const arts=S.xa.map((a,i)=>({a:a,i:i})).filter(z=>z.a.c==="n"+c.id),l={};arts.forEach(z=>{if(S.l["x"+z.a.id])l["x"+z.a.id]=S.l["x"+z.a.id]});
+  pushU({xc:c,xci:S.xc.indexOf(c),xa:arts,l:l});arts.forEach(z=>delete S.l["x"+z.a.id]);S.xa=S.xa.filter(a=>a.c!=="n"+c.id);S.xc=S.xc.filter(x=>x!==c);render();save()}
+ else if(d.delp){pushU({rm:d.delp});S.rm[d.delp]=1;render();save()}
+ else if(t.id==="undo"){undo()}
+ else if(t.id==="rest"){S.rm={};render();save()}});
+document.addEventListener("focusout",ev=>{const t=ev.target,d=t.dataset||{},v=(t.value||"").trim();
+ if(d.xc!==undefined){const c=S.xc.find(c=>c.id==d.xc);if(!c)return;if(v===""&&c.fresh){S.xa.filter(a=>a.c==="n"+c.id).forEach(a=>delete S.l["x"+a.id]);S.xa=S.xa.filter(a=>a.c!=="n"+c.id);S.xc=S.xc.filter(x=>x!==c);render();save()}else if(v!==""&&c.fresh){c.fresh=false;save()}}
+ else if(d.xa!==undefined&&d.f==="n"){const a=S.xa.find(a=>a.id==d.xa);if(!a)return;if(v===""&&a.fresh){delete S.l["x"+a.id];S.xa=S.xa.filter(x=>x!==a);render();save()}else if(v!==""&&a.fresh){a.fresh=false;save()}}});
+document.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;const t=ev.target,d=t.dataset||{};
+ if(d.xa!==undefined&&d.f==="n"){ev.preventDefault();const i=document.querySelector('[data-xa="'+d.xa+'"][data-f="t"]');if(i)i.focus()}
+ else if(d.xc!==undefined||d.xa!==undefined||d.cn!==undefined||d.tr!==undefined||d.nm!==undefined){ev.preventDefault();t.blur()}});
+const U=[];
+function updU(){$("undo").disabled=!U.length}
+function pushU(r){U.push(r);if(U.length>20)U.shift();updU()}
+function undo(){const r=U.pop();if(!r)return;
+ if(r.rm)delete S.rm[r.rm];
+ if(r.xc)S.xc.splice(Math.min(r.xci,S.xc.length),0,r.xc);
+ if(r.xa)r.xa.slice().sort((p,q)=>p.i-q.i).forEach(z=>S.xa.splice(Math.min(z.i,S.xa.length),0,z.a));
+ if(r.l)Object.assign(S.l,r.l);
+ updU();render();save()}
+let DR=null;
+document.addEventListener("pointerdown",ev=>{const h=ev.target.closest?ev.target.closest(".dh"):null;if(!h)return;const tr=h.parentNode;DR={tr:tr,g:tr.dataset.g,tgt:null,after:false};tr.classList.add("dragging");document.body.style.userSelect="none";try{h.setPointerCapture(ev.pointerId)}catch(x){}ev.preventDefault()});
+document.addEventListener("pointermove",ev=>{if(!DR)return;
+ const w=DR.tr.closest(".wrap"),rc=w.getBoundingClientRect();if(ev.clientY<rc.top+40)w.scrollTop-=12;else if(ev.clientY>rc.bottom-40)w.scrollTop+=12;
+ document.querySelectorAll("tr.dropt,tr.dropb").forEach(r=>r.classList.remove("dropt","dropb"));DR.tgt=null;
+ const el=document.elementFromPoint(ev.clientX,ev.clientY),r=el&&el.closest?el.closest("tr[data-g]"):null;
+ if(r&&r!==DR.tr&&r.dataset.g===DR.g&&r.closest("table")===DR.tr.closest("table")){const b=r.getBoundingClientRect();DR.after=ev.clientY>b.top+b.height/2;DR.tgt=r;r.classList.add(DR.after?"dropb":"dropt")}});
+function endDrag(ok){if(!DR)return;const d=DR;DR=null;document.body.style.userSelect="";d.tr.classList.remove("dragging");document.querySelectorAll("tr.dropt,tr.dropb").forEach(r=>r.classList.remove("dropt","dropb"));
+ if(ok&&d.tgt){d.tgt.parentNode.insertBefore(d.tr,d.after?d.tgt.nextSibling:d.tgt);S.ord[d.g]=[...d.tr.closest("table").querySelectorAll('tr[data-g="'+d.g+'"]')].map(r=>r.dataset.row);save()}}
+document.addEventListener("pointerup",()=>endDrag(true));document.addEventListener("pointercancel",()=>endDrag(false));
+/* ===== Sauvegarde partagée (Supabase) ===== */
+/* >>> À RENSEIGNER : Supabase > Project Settings > API <<< */
+const SB_URL="https://gdyyzsdamajdboxpfunw.supabase.co";      /* ex : https://abcdxyz.supabase.co */
+const SB_KEY="sb_publishable_97irKVe9IleIoJIqpv0rnw_hP5FKUK6";      /* « anon public » ou « publishable » */
+
+async function rpc(fn,args,ka){
+ const h={"Content-Type":"application/json",apikey:SB_KEY};
+ if(SB_KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+SB_KEY;
+ const r=await fetch(SB_URL.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args),keepalive:!!ka});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r.json()}
+function applyState(x){x=x||{};S.r=Object.assign({m:25,t:10,cv:""},x.r);S.l=x.l||{};S.xc=x.xc||[];S.xa=x.xa||[];S.rm=x.rm||{};S.nid=x.nid||1;S.nm=x.nm||{};S.ord=x.ord||{};S.tr=x.tr||{};S.cn=x.cn||{}}
+function fmt(iso){const d=new Date(iso),z="Europe/Paris";return d.toLocaleDateString("fr-FR",{timeZone:z,day:"2-digit",month:"2-digit",year:"numeric"})+" à "+d.toLocaleTimeString("fr-FR",{timeZone:z,hour:"2-digit",minute:"2-digit"})}
+function setVd(iso){$("vd").textContent=iso?"Dernière validation : "+fmt(iso):"Aucune validation pour l'instant"}
+
+let PW="",rev=-1,dirty=false,saving=false,tm;
+try{PW=sessionStorage.getItem("vp")||localStorage.getItem("vp")||""}catch(x){}
+
+function save(){dirty=true;$("st").textContent="Enregistrement…";clearTimeout(tm);tm=setTimeout(()=>flush(),800)}
+async function flush(ka){
+ clearTimeout(tm);if(!dirty||!PW)return;
+ if(saving){tm=setTimeout(()=>flush(),500);return}
+ saving=true;dirty=false;
+ try{const r=await rpc("vety_save",{p_pass:PW,p_data:S},ka);
+  if(!r.ok){if(r.error==="bad_password"){showLock("Le mot de passe a changé : saisis le nouveau.");saving=false;return}throw new Error(r.error)}
+  rev=r.rev;if(!dirty)$("st").textContent="Sauvegardé ✓"}
+ catch(e){dirty=true;$("st").textContent="⚠ Sauvegarde impossible – nouvel essai…";clearTimeout(tm);tm=setTimeout(()=>flush(),5000)}
+ saving=false}
+
+function showLock(msg){try{sessionStorage.removeItem("vp");localStorage.removeItem("vp")}catch(x){}PW="";$("lockmsg").textContent=msg||"";$("lockpw").value="";$("lock").style.display="flex";setTimeout(()=>$("lockpw").focus(),50)}
+async function unlock(pw,keep,silent){
+ if(SB_URL.indexOf("COLLE_ICI")===0||SB_KEY.indexOf("COLLE_ICI")===0){showLock("Configuration manquante : renseigne SB_URL et SB_KEY dans le fichier.");return}
+ if(!pw){return}
+ PW=pw;$("lockmsg").textContent="Vérification…";
+ try{const r=await rpc("vety_get",{p_pass:PW});
+  if(!r.ok){showLock(silent?"":"Mot de passe incorrect.");return}
+  if(r.data)applyState(r.data);rev=r.rev;setVd(r.validated_at);
+  try{sessionStorage.setItem("vp",pw);if(keep)localStorage.setItem("vp",pw)}catch(x){}
+  $("lock").style.display="none";U.length=0;updU();syncR();render();
+  $("st").textContent=r.data?"Synchronisé ✓":"Première ouverture : rien d'enregistré pour l'instant"}
+ catch(e){PW=pw;$("lockmsg").textContent="Connexion impossible. Vérifie internet puis réessaie.";$("lock").style.display="flex"}}
+$("lockf").addEventListener("submit",ev=>{ev.preventDefault();unlock($("lockpw").value,$("lockkeep").checked,false)});
+
+async function refresh(){
+ if(!PW||dirty||saving||$("lock").style.display!=="none"||$("dlg").style.display==="flex")return;
+ const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=="checkbox")return;
+ try{const r=await rpc("vety_get",{p_pass:PW});if(!r.ok)return;setVd(r.validated_at);
+  if(r.data&&r.rev!==rev&&!dirty&&!saving){applyState(r.data);rev=r.rev;U.length=0;updU();syncR();render();$("st").textContent="Mis à jour ✓"}}
+ catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush(true);else refresh()});
+setInterval(refresh,30000);
+window.addEventListener("beforeunload",ev=>{if(dirty){ev.preventDefault();ev.returnValue=""}});
+
+/* ----- Valider / Historique / Importer ----- */
+function openDlg(h){$("dlgb").innerHTML=h;$("dlg").style.display="flex"}
+function closeDlg(){$("dlg").style.display="none"}
+$("valid").addEventListener("click",async()=>{
+ if(!confirm("Valider la version actuelle ?\nUne copie datée sera conservée dans l'historique."))return;
+ clearTimeout(tm);dirty=false;
+ try{const r=await rpc("vety_validate",{p_pass:PW,p_data:S});if(!r.ok)throw new Error(r.error);
+  rev=r.rev;setVd(r.validated_at);$("st").textContent="Version validée ✓"}
+ catch(e){dirty=true;alert("Validation impossible pour l'instant. Réessaie dans un moment.");save()}});
+$("hist").addEventListener("click",async()=>{
+ await flush();
+ try{const r=await rpc("vety_list",{p_pass:PW});if(!r.ok)throw new Error(r.error);
+  let h='<h2>Historique</h2><p class="s">Versions validées et 10 dernières sauvegardes automatiques (copie de l\'état juste avant une modification). Restaurer garde d\'abord l\'état actuel dans l\'historique.</p>';
+  if(!r.versions.length)h+='<p>Rien pour l\'instant.</p>';
+  r.versions.forEach(v=>{h+='<div class="vr"><span>'+(v.kind==="validation"?"✔ <b>Validée</b>":"Sauvegarde automatique")+" – "+esc(fmt(v.created_at))+'</span><button data-restore="'+v.id+'">Restaurer</button></div>'});
+  h+='<div style="text-align:right;margin-top:10px"><button data-close="1">Fermer</button></div>';openDlg(h)}
+ catch(e){alert("Impossible de charger l'historique.")}});
+$("imp").addEventListener("click",()=>{openDlg('<h2>Importer d\'anciennes données</h2><p class="s">Colle ici les données exportées depuis l\'ancienne version du simulateur (voir la marche à suivre). Elles remplaceront les données actuelles.</p><textarea id="impt" rows="6" style="width:100%"></textarea><div style="text-align:right;margin-top:10px"><button data-doimp="1">Importer</button><button data-close="1">Annuler</button></div>')});
+$("dlg").addEventListener("click",async ev=>{
+ const d=ev.target.dataset||{};
+ if(d.close||ev.target.id==="dlg"){closeDlg();return}
+ if(d.restore){
+  if(!confirm("Restaurer cette version ?\nL'état actuel sera gardé dans l'historique."))return;
+  try{const r=await rpc("vety_restore",{p_pass:PW,p_id:+d.restore});if(!r.ok)throw new Error(r.error);
+   applyState(r.data);rev=r.rev;U.length=0;updU();syncR();render();closeDlg();$("st").textContent="Version restaurée ✓"}
+  catch(e){alert("Restauration impossible pour l'instant.")}}
+ else if(d.doimp){
+  let x;try{x=JSON.parse($("impt").value.trim())}catch(e){alert("Ce texte n'est pas valide. Recopie-le en entier.");return}
+  if(!x||typeof x!=="object"||Array.isArray(x)||!(x.r||x.l||x.xa||x.tr)){alert("Ces données ne ressemblent pas à celles du simulateur.");return}
+  if(!confirm("Remplacer les données actuelles par celles-ci ?"))return;
+  applyState(x);U.length=0;updU();syncR();render();save();closeDlg()}});
+
+if(PW)unlock(PW,false,true);else showLock("");
+
+</script></body></html>
