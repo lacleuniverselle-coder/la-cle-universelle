@@ -10,7 +10,13 @@
 
   /* ============ RÉGLAGES À PERSONNALISER ============ */
   var CFG = {
-    cities: ['Toulouse', 'Balma', 'L’Union'],            /* communes acceptées pour l’adresse */
+    /* Zone d’intervention : distance maximale RÉELLE (par la route) depuis la gare Matabiau.
+       L’API ne donne que les coordonnées : on calcule la distance à vol d’oiseau et on la
+       compare à maxKm / detour (≈ 10,8 km à vol d’oiseau pour 14 km réels, coefficient 1,3).
+       Pour élargir ou réduire la zone, changez maxKm (ou detour si l’écart réel est différent). */
+    center: { lat: 43.6112, lon: 1.4538, name: 'Toulouse-Matabiau' },
+    maxKm: 14,
+    detour: 1.3,
     geoUrl: 'https://data.geopf.fr/geocodage/search/',   /* Base Adresse Nationale (IGN) */
     slotFrom: 8, slotTo: 22,       /* grille d’heures proposée */
     dayFrom: 8, eveningFrom: 18,   /* jour : lun-ven 8h-18h · soir : lun-ven avant 8h et dès 18h · week-end : sam, dim, fériés */
@@ -63,7 +69,7 @@
   function init() {
     S = {
       flow: ['sit', 'addr', 'when', 'quote'], i: 0, sit: null,
-      addrOk: false, addrVerified: false, api: null, addr: '',
+      addrOk: false, addrVerified: false, api: null, addr: '', num: '', street: false,
       day: 0, hour: null, asap: false,
       f: { p: '', n: '', t: '', m: '', c: '', rgpd: false }
     };
@@ -188,42 +194,58 @@
   }
 
   /* ---------- Étape 2 : adresse (Base Adresse Nationale) ---------- */
-  function citiesTxt() { var c = CFG.cities; return c.slice(0, -1).join(', ') + ' ou ' + c[c.length - 1]; }
-  function norm(t) { return String(t || '').toLowerCase().replace(/’/g, "'"); }
-  function hasCity(v) { var l = norm(v); return CFG.cities.some(function (c) { return l.indexOf(norm(c)) > -1; }); }
-  function cityOk(c) { return CFG.cities.some(function (x) { return norm(x) === norm(c); }); }
-  var ADDR = /^\d{1,4}\s?(?:bis|ter|quater|[a-z])?\s+[A-Za-zÀ-ÿ'’.-]{2,}(?:\s+\S+)+/i;
+  function zoneTxt() { return 'à moins de ' + CFG.maxKm + ' km de ' + CFG.center.name; }
+  function km(lat, lon) {   /* distance à vol d’oiseau (haversine) depuis le centre, en km */
+    var r = Math.PI / 180, dLat = (lat - CFG.center.lat) * r, dLon = (lon - CFG.center.lon) * r;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(CFG.center.lat * r) * Math.cos(lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function inZone(f) {
+    var c = f && f.geometry && f.geometry.coordinates;
+    return !!c && km(c[1], c[0]) <= CFG.maxKm / CFG.detour;
+  }
 
-  function geo(q) {
+  function geo(q, type, lim) {
     var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 5000);
-    return fetch(CFG.geoUrl + '?q=' + encodeURIComponent(q) + '&type=housenumber&limit=5&autocomplete=1', { signal: ctl.signal })
+    return fetch(CFG.geoUrl + '?q=' + encodeURIComponent(q) + '&type=' + type + '&limit=' + lim + '&autocomplete=1&lat=' + CFG.center.lat + '&lon=' + CFG.center.lon, { signal: ctl.signal })
       .then(function (r) { clearTimeout(t); if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { return j.features || []; })
       .catch(function () { clearTimeout(t); return null; });
   }
+  /* Saisie qui commence par un chiffre = adresse avec numéro ; sinon = recherche de rue (le numéro est facultatif) */
   function lookup(v) {
-    var qs = hasCity(v) ? [v] : CFG.cities.map(function (c) { return v + ' ' + c; });
-    return Promise.all(qs.map(geo)).then(function (rs) {
-      if (rs.every(function (r) { return r === null; })) return null;
-      var seen = {}, out = [];
-      rs.forEach(function (r) {
-        (r || []).forEach(function (f) {
-          var p = f.properties || {};
-          if (!p.label || !cityOk(p.city) || seen[p.label]) return;
-          seen[p.label] = 1; out.push({ label: p.label, score: p.score || 0 });
-        });
+    var street = !/^\s*\d/.test(v);
+    return geo(v, street ? 'street' : 'housenumber', street ? 20 : 10).then(function (r) {
+      if (r === null) return null;
+      var seen = {}, out = [], hors = 0;
+      r.forEach(function (f) {
+        var p = f.properties || {};
+        if (!p.label || seen[p.label]) return;
+        seen[p.label] = 1;
+        if (!inZone(f)) { hors++; return; }
+        out.push({ label: p.label, score: p.score || 0, street: p.type === 'street' });
       });
       out.sort(function (a, b) { return b.score - a.score; });
-      return out.slice(0, 6);
+      out = out.slice(0, 6);
+      out.hors = hors;
+      return out;
     });
   }
 
+  function fullAddr() { return (S.num ? S.num + ' ' : '') + S.addr; }
+
+  function horsMsg() { return 'Cette adresse est hors de notre zone d’intervention (' + zoneTxt() + '). Appelez-nous au ' + CFG.phoneLabel + '.'; }
+
   function vAddr() {
-    view.innerHTML = '<h1>À quelle adresse ?</h1><p class="rdv-sub">Intervention à ' + e(citiesTxt()) + '. Déplacement inclus dans un rayon de 5 km.</p>' +
-      '<label class="rdv-label" for="rdv-a">Numéro et rue *</label><p class="rdv-ex">Exemple : 12 rue Alsace-Lorraine</p>' +
-      '<div class="rdv-ac"><input class="rdv-input" id="rdv-a" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rdv-lst" value="' + e(S.addr) + '" placeholder="Commencez à taper, puis choisissez dans la liste"><div class="rdv-lst" id="rdv-lst" role="listbox" hidden></div></div>' +
+    view.innerHTML = '<h1>À quelle adresse ?</h1><p class="rdv-sub">Intervention à Toulouse et alentours (' + e(zoneTxt()) + '). Déplacement inclus dans un rayon de 5 km.</p>' +
+      '<label class="rdv-label" for="rdv-a">Rue ou adresse *</label><p class="rdv-ex">Exemple : rue de Metz, ou 12 rue Alsace-Lorraine</p>' +
+      '<div class="rdv-ac"><input class="rdv-input" id="rdv-a" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rdv-lst" value="' + e(S.addr) + '" placeholder="Tapez le nom de la rue, puis choisissez dans la liste"><div class="rdv-lst" id="rdv-lst" role="listbox" hidden></div></div>' +
+      '<div id="rdv-nw" hidden><label class="rdv-label" for="rdv-n">Numéro (facultatif)</label><input class="rdv-input" id="rdv-n" autocomplete="off" maxlength="8" style="max-width:9rem" placeholder="Ex. : 5 ou 12 bis"><p class="rdv-note">Conseil : indiquez le numéro pour gagner du temps. Vous pouvez continuer sans, nous vous le demanderons au rappel.</p></div>' +
       '<div class="rdv-hint" id="rdv-st"></div><div class="rdv-err" id="rdv-er" hidden></div><button type="button" class="rdv-btn" id="rdv-ok">Continuer</button>';
-    var inp = $('a'), lst = $('lst'), st = $('st'), er = $('er'), items = [], act = -1, timer, seq = 0;
+    var inp = $('a'), lst = $('lst'), st = $('st'), er = $('er'), nw = $('nw'), nin = $('n'), items = [], act = -1, timer, seq = 0;
+    function showNum() { nin.value = S.num; nw.hidden = false; }
+    function hideNum() { nw.hidden = true; nin.value = ''; }
+    if (S.addrOk && S.street) showNum();
 
     function setErr(m) { er.textContent = m || ''; er.hidden = !m; inp.classList.toggle('bad', !!m); }
     function show() {
@@ -234,18 +256,18 @@
       }).join('');
       lst.querySelectorAll('button').forEach(function (b) { b.onmousedown = function (ev) { ev.preventDefault(); pick(+b.dataset.i); }; });
     }
-    function pick(i) { S.addr = items[i].label; S.addrOk = true; inp.value = S.addr; items = []; act = -1; show(); st.textContent = ''; setErr(''); }
+    function pick(i) { S.addr = items[i].label; S.addrOk = true; S.street = !!items[i].street; S.num = ''; inp.value = S.addr; items = []; act = -1; show(); st.textContent = ''; setErr(''); if (S.street) { showNum(); nin.focus(); } else hideNum(); }
     function run(v) {
       var my = ++seq;
       return lookup(v).then(function (r) {
         if (my !== seq) return 'stale';
         S.api = r === null ? 'down' : 'ok'; items = r || []; act = -1; show();
-        st.textContent = r === null ? 'Vérification des adresses indisponible : votre saisie sera acceptée si le format est correct.' : (items.length ? '' : 'Aucune adresse trouvée à ' + citiesTxt() + '.');
+        st.textContent = r === null ? 'Vérification des adresses indisponible : votre saisie sera acceptée telle quelle.' : (items.length ? '' : (r.hors ? horsMsg() : 'Aucune adresse trouvée ' + zoneTxt() + '.'));
         return r;
       });
     }
     inp.oninput = function () {
-      S.addrOk = false; S.addr = inp.value; setErr(''); clearTimeout(timer);
+      S.addrOk = false; S.street = false; S.num = ''; hideNum(); S.addr = inp.value; setErr(''); clearTimeout(timer);
       var v = inp.value.trim();
       if (v.length < 3) { seq++; items = []; show(); st.textContent = ''; return; }
       timer = setTimeout(function () { run(v); }, 300);
@@ -259,15 +281,21 @@
     $('ok').onclick = function () {
       clearTimeout(timer);
       var v = inp.value.trim();
-      if (S.addrOk && v === S.addr) { S.addrVerified = true; next(); return; }
+      if (S.addrOk && v === S.addr) {
+        if (S.street) {
+          var nv = nin.value.trim();
+          if (nv && !/^\d{1,4}\s?(?:bis|ter|quater|[a-z])?$/i.test(nv)) { setErr('Numéro non reconnu (exemple : 5 ou 12 bis). Vous pouvez aussi le laisser vide.'); return; }
+          S.num = nv; S.addrVerified = !!nv;
+        } else { S.num = ''; S.addrVerified = true; }
+        next(); return;
+      }
       S.addrOk = false;
       if (!v) { setErr('Indiquez l’adresse de l’intervention.'); return; }
-      if (!ADDR.test(v)) { setErr('Indiquez un numéro puis le nom de la rue, par exemple 12 rue Alsace-Lorraine.'); return; }
       run(v).then(function (r) {
         if (r === 'stale') return;
-        if (r === null) { S.addr = v; S.addrVerified = false; next(); return; }
+        if (r === null) { S.addr = v; S.num = ''; S.street = false; S.addrVerified = false; next(); return; }
         if (r.length) { setErr('Choisissez votre adresse dans la liste proposée.'); return; }
-        setErr('Adresse introuvable à ' + citiesTxt() + '. Vérifiez l’orthographe ou appelez-nous.');
+        setErr(r.hors ? horsMsg() : 'Adresse introuvable ' + zoneTxt() + '. Vérifiez l’orthographe ou appelez-nous.');
       });
     };
   }
@@ -324,7 +352,7 @@
   function vQuote() {
     var urgent = S.sit.work !== null, f = S.f;
     var rows = '<div class="rdv-b"><span>Situation</span><span>' + e(S.sit.label) + '</span></div>' +
-      '<div><span>Adresse</span><span>' + e(S.addr) + (S.addrVerified ? '' : ' (à confirmer)') + '</span></div>';
+      '<div><span>Adresse</span><span>' + e(fullAddr()) + (S.addrVerified ? '' : ' (à confirmer)') + '</span></div>';
     var head;
     if (urgent) {
       var t = tier(), total = S.sit.work[t];
@@ -376,7 +404,7 @@
     fd.append('from_name', CFG.fromName);
     if ($('bot').checked) fd.append('botcheck', 'on');
     fd.append('situation', S.sit.label);
-    fd.append('adresse', S.addr + (S.addrVerified ? '' : ' (à confirmer)'));
+    fd.append('adresse', fullAddr() + (S.addrVerified ? '' : ' (à confirmer)'));
     if (urgent) {
       fd.append('creneau', whenText() + ' (tarif ' + CFG.tiers[t].toLowerCase() + ')');
       fd.append('prix_indicatif', 'dès ' + eur(S.sit.work[t]) + ' net, TVA non applicable');
