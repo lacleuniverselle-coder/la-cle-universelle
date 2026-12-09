@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prendre RDV | La clé universElle</title>
+  <meta name="description" content="Demandez une intervention de serrurerie à Toulouse, Balma ou L'Union.">
+  <meta name="theme-color" content="#482664">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="rdv.css">
+  <style>
+    body{margin:0;background:#482664}
+    .politique{position:fixed;inset:0;z-index:1000;display:none;overflow:auto;padding:1rem;background:rgba(36,18,56,.85);font:15px/1.5 Inter,system-ui,sans-serif}
+    .politique.open{display:block}
+    .politique-box{max-width:640px;margin:0 auto;padding:1.2rem;border-radius:14px;background:#fff;color:#241238}
+    .politique-box button{float:right;width:44px;height:44px;border:0;border-radius:50%;background:#482664;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <noscript><p style="color:#fff;padding:1rem">Appelez le <a style="color:#fac517" href="tel:+33743990437">07 43 99 04 37</a>.</p></noscript>
+  <button type="button" id="rdvBubble" style="display:none">Prendre RDV</button>
+  <div class="rdv-overlay" id="rdv-overlay" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous" hidden>
+    <div class="rdv-panel">
+      <div class="rdv-head">
+        <button type="button" class="rdv-back" id="rdv-back" hidden>← Retour</button>
+        <span class="rdv-step" id="rdv-step"></span>
+        <button type="button" class="rdv-close" id="rdv-close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="rdv-bar"><i id="rdv-fill"></i></div>
+      <div class="rdv-body" id="rdv-body">
+        <div id="rdv-view"></div>
+        <div class="rdv-foot"><button type="button" class="rdv-link" id="rdv-reset" hidden>Tout recommencer</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="politique" id="politique-overlay" role="dialog" aria-modal="true" aria-label="Politique de confidentialité">
+    <div class="politique-box"><button type="button" id="pol-close" aria-label="Fermer">✕</button>
+      <div class="politique-content">
+        <h2>Politique de Confidentialité</h2>
+        <p class="politique-date">Dernière mise à jour : juin 2026</p>
+        <p>La présente politique vous informe sur la façon dont <strong>La clé universElle</strong> collecte, utilise et protège vos données personnelles, conformément au <strong>RGPD</strong>.</p>
+        <h3>1. Responsable du traitement</h3>
+        <p><strong>La clé universElle</strong> — Elena Righettini EI<br>Toulouse, France<br>Email : <a href="mailto:contact@lacleuniverselle.fr">contact@lacleuniverselle.fr</a></p>
+        <h3>2. Données collectées</h3>
+        <p>Nom, prénom, email, téléphone, adresse postale, description de votre situation. Aucune donnée bancaire ni sensible n'est demandée.</p>
+        <h3>3. Finalité</h3>
+        <p>Vos données sont utilisées exclusivement pour traiter votre demande et vous contacter (email ou WhatsApp Business). Elles ne sont jamais transmises à des tiers à des fins commerciales.</p>
+        <h3>4. Service tiers — Web3Forms</h3>
+        <p>Le formulaire transite via <strong>Web3Forms</strong>, qui achemine vos données vers notre email professionnel sans les conserver au-delà de 30 jours.</p>
+        <h3>5. Durée de conservation</h3>
+        <p>Vos données sont conservées le temps nécessaire à votre demande, et au maximum <strong>3 ans</strong> après notre dernier échange.</p>
+        <h3>6. Sécurité</h3>
+        <p>Les échanges sont sécurisés par <strong>HTTPS</strong>. Les échanges WhatsApp bénéficient du chiffrement de bout en bout.</p>
+        <h3>7. Vos droits (RGPD)</h3>
+        <p>Accès, rectification, effacement, opposition, portabilité. Pour exercer vos droits : <a href="mailto:contact@lacleuniverselle.fr">contact@lacleuniverselle.fr</a> — réponse sous 30 jours. Recours possible auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+        <h3>8. Cookies</h3>
+        <p>Aucun cookie de traçage publicitaire n'est déposé sur ce site.</p>
+      </div>
+    </div>
+  </div>
+  <script src="rdv.js"></script>
+  <script>
+    (function () {
+      var pol = document.getElementById('politique-overlay');
+      var form = document.getElementById('rdv-overlay');
+      function fermer() { pol.classList.remove('open'); }
+      window.openPolitiqueConfidentialite = function () { pol.classList.add('open'); };
+      document.getElementById('pol-close').onclick = fermer;
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+      document.getElementById('rdvBubble').click();
+      new MutationObserver(function () { if (form.hidden) location.href = '../index.html'; })
+        .observe(form, { attributes: true, attributeFilter: ['hidden'] });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+    })();
+  </script>
+</body>
+</html>

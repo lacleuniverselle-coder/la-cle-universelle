@@ -1,0 +1,271 @@
+/* =====================================================================
+   rdv.css — Pastille « Prendre RDV » + popup de demande
+   La clé universElle · isolé de style.css (tout est préfixé « rdv- »)
+   Bureau : fenêtre centrée · Mobile (< 720 px) : plein écran
+   ===================================================================== */
+
+/* ---------- Pastille (à gauche, sur le modèle de .call-bubble) ---------- */
+.rdv-bubble {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    height: 46px;
+    padding: 0 1.15rem 0 .95rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fac517;
+    color: #482664;
+    font: 600 .92rem/1 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.6);
+    transform-origin: left bottom;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s, visibility 0s .2s, background .15s;
+}
+.rdv-bubble.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+.rdv-bubble:hover { background: #ffd23f; }
+.rdv-bubble:focus-visible { outline: 3px solid #482664; outline-offset: 3px; }
+
+/* ---------- Fenêtre ---------- */
+.rdv-overlay {
+    --rdv-violet: #482664;
+    --rdv-lilas: #8d68b1;
+    --rdv-lilas-clair: #b99bd6;
+    --rdv-pale: #f4eefa;
+    --rdv-jaune: #fac517;
+    --rdv-texte: #241238;
+    --rdv-muted: #6b5a80;
+    --rdv-line: #e0d3ee;
+    --rdv-err: #b3261e;
+
+    position: fixed;
+    inset: 0;
+    z-index: 990;               /* sous la politique de confidentialité (1000) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(36, 18, 56, .72);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--rdv-texte);
+    animation: rdv-fade .2s ease-out;
+}
+.rdv-overlay[hidden] { display: none; }
+.rdv-overlay *, .rdv-overlay *::before, .rdv-overlay *::after { box-sizing: border-box; }
+
+.rdv-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    max-height: min(780px, calc(100vh - 2rem));
+    max-height: min(780px, calc(100dvh - 2rem));
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(20, 8, 36, .45);
+    animation: rdv-rise .24s ease-out;
+}
+
+/* En-tête violet : retour, étape, fermer */
+.rdv-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .6rem .55rem 1.1rem;
+    background: var(--rdv-violet);
+    color: #fff;
+    min-height: 52px;
+}
+.rdv-step { flex: 1; font-size: .88rem; color: var(--rdv-lilas-clair); }
+.rdv-back {
+    background: none; border: 0; padding: .5rem 0; margin: 0;
+    color: #fff; font: inherit; font-size: .9rem; font-weight: 500;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.rdv-back[hidden] { display: none; }
+.rdv-close {
+    flex: none; width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .12); border: 0; border-radius: 50%; padding: 0;
+    color: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer;
+    transition: background .15s;
+}
+.rdv-close:hover { background: rgba(255, 255, 255, .24); }
+.rdv-bar { height: 4px; background: rgba(72, 38, 100, .14); }
+.rdv-bar i { display: block; height: 100%; width: 0; background: var(--rdv-jaune); border-radius: 0 2px 2px 0; transition: width .25s; }
+
+.rdv-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.3rem 1.3rem 1.6rem;
+}
+.rdv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Textes ---------- */
+.rdv-body h1 { font-size: 1.4rem; line-height: 1.2; font-weight: 700; color: var(--rdv-violet); margin: 0 0 .4rem; outline: none; }
+.rdv-h2 { font-size: 1.05rem; font-weight: 700; color: var(--rdv-violet); margin: 1.6rem 0 0; }
+.rdv-sub { color: var(--rdv-muted); font-size: .95rem; margin: 0 0 1.1rem; }
+.rdv-sub--or { margin: 1.2rem 0 .6rem; }
+.rdv-sub--tight { margin: .25rem 0 0; }
+.rdv-ex { color: var(--rdv-muted); font-size: .88rem; margin: 0 0 .4rem; }
+.rdv-note { color: var(--rdv-muted); font-size: .82rem; margin: 0 0 .4rem; }
+.rdv-note a, .rdv-hint a, .rdv-err a { color: var(--rdv-violet); text-underline-offset: 2px; }
+.rdv-hint { color: var(--rdv-muted); font-size: .88rem; margin: .5rem 0 0; }
+.rdv-alert { font-size: .82rem; color: var(--rdv-muted); border-top: 1px solid var(--rdv-line); padding-top: .8rem; margin: 1.2rem 0 0; }
+
+/* ---------- Choix (étape 1, « au plus tôt ») ---------- */
+.rdv-opt {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    width: 100%; text-align: left; margin: 0 0 .6rem; padding: .85rem 1rem;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 12px;
+    font: inherit; cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.rdv-opt:hover { border-color: var(--rdv-lilas); background: var(--rdv-pale); }
+.rdv-opt b { display: block; font-weight: 600; }
+.rdv-opt span { display: block; color: var(--rdv-muted); font-size: .88rem; }
+.rdv-opt em { font-style: normal; font-weight: 700; color: var(--rdv-violet); white-space: nowrap; }
+
+/* ---------- Créneaux ---------- */
+.rdv-tabs { display: flex; gap: .5rem; margin-bottom: .7rem; }
+.rdv-tab {
+    flex: 1; padding: .65rem .4rem; min-height: 44px;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    font: inherit; font-size: .9rem; cursor: pointer;
+}
+.rdv-tab.on { background: var(--rdv-violet); border-color: var(--rdv-violet); color: #fff; font-weight: 600; }
+.rdv-tab:disabled { color: var(--rdv-muted); background: var(--rdv-pale); cursor: not-allowed; }
+.rdv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.rdv-slot {
+    padding: .75rem 0; min-height: 44px;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    font: inherit; font-weight: 500; cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.rdv-slot:hover:not(:disabled) { border-color: var(--rdv-lilas); background: var(--rdv-pale); }
+.rdv-slot:disabled { background: var(--rdv-pale); color: #9a8bad; cursor: not-allowed; text-decoration: line-through; }
+
+/* ---------- Récapitulatif / devis ---------- */
+.rdv-recap { background: var(--rdv-pale); border-radius: 12px; padding: .8rem 1rem; margin: 0 0 .8rem; font-size: .95rem; }
+.rdv-recap > div { display: flex; justify-content: space-between; gap: 1rem; padding: .18rem 0; }
+.rdv-recap > div > span:last-child { text-align: right; }
+.rdv-recap .rdv-b { font-weight: 700; }
+.rdv-recap .rdv-total { border-top: 1.5px solid var(--rdv-line); margin-top: .5rem; padding-top: .6rem; font-weight: 700; font-size: 1.1rem; color: var(--rdv-violet); }
+.rdv-recap .rdv-small { display: block; font-size: .82rem; color: var(--rdv-muted); padding-top: .2rem; }
+
+/* ---------- Champs ---------- */
+.rdv-label { display: block; font-size: .9rem; font-weight: 500; margin: .9rem 0 .3rem; }
+.rdv-input {
+    display: block; width: 100%; margin: 0;
+    padding: .7rem .8rem;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid #d6c6e7; border-radius: 10px;
+    font: inherit; font-size: 16px;      /* 16 px : évite le zoom automatique sur iPhone */
+    transition: border-color .15s, box-shadow .15s;
+}
+textarea.rdv-input { resize: vertical; min-height: 4.2rem; }
+.rdv-input:focus { outline: none; border-color: var(--rdv-lilas); box-shadow: 0 0 0 3px rgba(141, 104, 177, .28); }
+.rdv-input.bad { border-color: var(--rdv-err); }
+.rdv-ferr { color: var(--rdv-err); font-size: .82rem; margin-top: .3rem; }
+.rdv-err { color: var(--rdv-err); font-size: .9rem; margin-top: .8rem; }
+.rdv-ferr[hidden], .rdv-err[hidden], .rdv-lst[hidden] { display: none; }
+.rdv-cnt { text-align: right; font-size: .8rem; color: var(--rdv-muted); margin-top: .2rem; }
+.rdv-row { display: flex; gap: .8rem; }
+.rdv-row > div { flex: 1; min-width: 0; }
+
+.rdv-ac { position: relative; }
+.rdv-lst {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
+    max-height: 260px; overflow: auto; margin-top: .3rem;
+    background: #fff; border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(36, 18, 56, .18);
+}
+.rdv-lst button {
+    display: block; width: 100%; text-align: left; padding: .7rem .8rem;
+    background: #fff; color: var(--rdv-texte); border: 0; font: inherit; font-size: .95rem; cursor: pointer;
+}
+.rdv-lst button.act, .rdv-lst button:hover { background: var(--rdv-pale); }
+
+/* Case RGPD */
+.rdv-rgpd { margin-top: 1.1rem; }
+.rdv-check { display: flex; align-items: flex-start; gap: .6rem; font-size: .88rem; color: var(--rdv-texte); cursor: pointer; }
+.rdv-check input { flex: none; width: 20px; height: 20px; margin: .1rem 0 0; accent-color: var(--rdv-violet); cursor: pointer; }
+.rdv-bot { display: none !important; }
+
+/* ---------- Boutons ---------- */
+.rdv-btn {
+    display: block; width: 100%; margin: 1.2rem 0 0; padding: .9rem 1rem; min-height: 48px;
+    background: var(--rdv-violet); color: #fff;
+    border: 0; border-radius: 12px;
+    font: inherit; font-weight: 600; cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+.rdv-btn:hover:not(:disabled) { background: #5a3380; }
+.rdv-btn:disabled { opacity: .65; cursor: wait; }
+.rdv-btn--go { background: var(--rdv-jaune); color: var(--rdv-violet); font-weight: 700; }
+.rdv-btn--go:hover:not(:disabled) { background: #ffd23f; }
+.rdv-btn--ghost { background: #fff; color: var(--rdv-violet); border: 1.5px solid var(--rdv-line); margin-top: .6rem; }
+.rdv-btn--ghost:hover:not(:disabled) { background: var(--rdv-pale); }
+.rdv-link {
+    background: none; border: 0; padding: 0; margin: 0;
+    color: var(--rdv-violet); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.rdv-foot { margin-top: 1rem; }
+.rdv-foot .rdv-link { font-size: .88rem; padding: .4rem 0; }
+.rdv-foot .rdv-link[hidden] { display: none; }
+
+/* Focus clavier */
+.rdv-overlay :focus-visible { outline: 3px solid var(--rdv-lilas); outline-offset: 2px; }
+.rdv-head :focus-visible { outline-color: #fff; }
+.rdv-btn--go:focus-visible { outline-color: var(--rdv-violet); }
+
+/* ---------- Animations ---------- */
+@keyframes rdv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rdv-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mobile : plein écran, sans être une vraie page ---------- */
+@media (max-width: 719px) {
+    .rdv-overlay { padding: 0; background: #fff; }
+    .rdv-panel {
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        animation: rdv-fade .2s ease-out;
+    }
+    .rdv-head { padding-top: calc(.55rem + env(safe-area-inset-top, 0px)); padding-left: calc(1.1rem + env(safe-area-inset-left, 0px)); padding-right: calc(.6rem + env(safe-area-inset-right, 0px)); }
+    .rdv-body { padding: 1.1rem 1.1rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
+    .rdv-body h1 { font-size: 1.3rem; }
+    .rdv-row { flex-direction: column; gap: 0; }
+    .rdv-tab { font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rdv-overlay, .rdv-panel { animation: none; }
+    .rdv-bubble, .rdv-bar i, .rdv-btn { transition: none; }
+}

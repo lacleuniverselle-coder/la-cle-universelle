@@ -36,6 +36,23 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="style.min.css">
+  <link rel="stylesheet" href="formulaire/rdv.css?v=2">
+  <!-- Bulle téléphone et pastille RDV toujours visibles -->
+  <style>#callBubble, #rdvBubble { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+    /* Fond jaune, contour blanc et halo léger */
+    #callBubble, #rdvBubble { background: #fac517; color: #482664; border: 2px solid #fff; box-sizing: border-box;
+      box-shadow: 0 0 12px rgba(250,197,23,.55), 0 4px 12px rgba(0,0,0,.25); }
+    #rdvBubble:focus-visible, #callBubble:focus-visible { outline: 3px solid #482664; outline-offset: 3px; }
+    @media (max-width: 719px) {
+      #callBubble, #rdvBubble { display: flex !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+      #callBubble { width: 46px; height: 46px; }
+      #callBubble svg { width: 22px; height: 22px; }
+      #rdvBubble { left: auto; right: 1rem; bottom: calc(1rem + 58px + env(safe-area-inset-bottom, 0px));
+        width: 46px; height: 46px; padding: 0; border-radius: 50%; flex-direction: column; justify-content: center; gap: 1px; font-size: .6rem; font-weight: 700; }
+      #rdvBubble .rdv-long { display: none; }
+      #rdvBubble svg { width: 18px; height: 18px; }
+    }
+  </style>
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -794,6 +811,24 @@
   </script>
 
   <!-- Web3Forms / hCaptcha : chargé au premier contact avec le formulaire (voir script.js) -->
+
+  <!-- PRISE DE RDV : pastille + pop-up (rdv.css / rdv.js) -->
+  <button type="button" class="rdv-bubble" id="rdvBubble" aria-haspopup="dialog" aria-label="Prendre RDV"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="rdv-long">Prendre </span>RDV</span></button>
+  <div class="rdv-overlay" id="rdv-overlay" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous" hidden>
+    <div class="rdv-panel">
+      <div class="rdv-head">
+        <button type="button" class="rdv-back" id="rdv-back" hidden>← Retour</button>
+        <span class="rdv-step" id="rdv-step"></span>
+        <button type="button" class="rdv-close" id="rdv-close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="rdv-bar"><i id="rdv-fill"></i></div>
+      <div class="rdv-body" id="rdv-body">
+        <div id="rdv-view"></div>
+        <div class="rdv-foot"><button type="button" class="rdv-link" id="rdv-reset" hidden>Tout recommencer</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="formulaire/rdv.js?v=2" defer></script>
 </body>
 
 </html>
