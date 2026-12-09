@@ -269,3 +269,7 @@ textarea.rdv-input { resize: vertical; min-height: 4.2rem; }
     .rdv-overlay, .rdv-panel { animation: none; }
     .rdv-bubble, .rdv-bar i, .rdv-btn { transition: none; }
 }
+
+/* Lien WhatsApp */
+.rdv-hint .rdv-wa { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; font-weight: 600; }
+.rdv-wa i { display: inline-flex; padding: 3px; border-radius: 50%; background: #25d366; }

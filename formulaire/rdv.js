@@ -17,7 +17,9 @@
     tiers: ['Jour', 'Soir', 'Week-end'],
     precisionsMax: 180,
     precisionsRequired: false,     /* true = le champ Précisions devient obligatoire */
-    photoHint: 'Pour envoyer des photos, de préférence par WhatsApp au 07 43 99 04 37.', /* vide = masqué */
+    photoHint: 'Pour envoyer des photos, de préférence par WhatsApp :', /* vide = masqué */
+    waUrl: 'https://wa.me/33743990437?text=' + encodeURIComponent('Bonjour, je vous envoie des photos pour mon intervention.'),
+    waIcon: '<svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="white"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.04 4C7.5 4 3.78 7.72 3.78 12.26c0 1.5.4 2.92 1.1 4.16L4 20l3.7-.97a8.84 8.84 0 0 0 4.32 1.1h.01c4.54 0 8.26-3.72 8.26-8.26 0-2.21-.86-4.29-2.69-5.55zM12.04 18.6a6.9 6.9 0 0 1-3.5-.96l-.25-.15-2.6.68.7-2.53-.17-.26a6.86 6.86 0 0 1-1.05-3.65c0-3.8 3.09-6.9 6.9-6.9 1.84 0 3.57.72 4.87 2.02a6.84 6.84 0 0 1 2.02 4.87c0 3.8-3.1 6.9-6.92 6.9zm3.78-5.17c-.21-.1-1.22-.6-1.41-.67-.19-.07-.32-.1-.46.1-.13.2-.52.66-.64.8-.12.13-.24.15-.45.05-1.22-.61-2.02-1.08-2.83-2.46-.21-.37.21-.34.61-1.14.07-.13.03-.25-.03-.36-.06-.1-.46-1.1-.63-1.51-.16-.4-.33-.34-.46-.35-.12-.01-.26-.01-.4-.01-.13 0-.35.05-.54.25-.19.2-.71.7-.71 1.71 0 1 .73 1.97.83 2.1.1.13 1.4 2.14 3.4 2.92 1.7.67 2.05.54 2.42.51.37-.03 1.22-.5 1.39-.99.18-.49.18-.91.13-1-.05-.1-.18-.15-.39-.25z"/></svg>',
     phoneHref: 'tel:+33743990437',
     phoneLabel: '07 43 99 04 37',
     /* Envoi : même compte Web3Forms que le formulaire de contact */
@@ -34,7 +36,7 @@
       { label: 'Porte fermée à clé', sub: 'Clé perdue, volée ou oubliée', work: [150, 170, 190], prec: 'Porte blindée ou standard, étage, digicode ou interphone, clé perdue ou volée…' },
       { label: 'Changer le cylindre / barillet', sub: 'Pièce non incluse', work: [100, 120, 130], extra: 'Pièce non incluse', prec: 'Marque ou longueur du cylindre si vous la connaissez, nombre de clés à remettre, type de porte…' },
       { label: 'Clé cassée / coincée dans la serrure', sub: 'Un morceau est resté dedans, ou elle ne tourne plus', work: [140, 180, 210], prec: 'Morceau resté dedans ou clé entière coincée, côté intérieur ou extérieur, type de porte…' },
-      { label: 'Remplacer la serrure / le mécanisme', sub: 'Prix selon le modèle', work: [120, 140, 175], extra: 'Prix de départ (serrure monopoint), selon le modèle : confirmé au rappel', prec: 'Type de porte, nombre de points de fermeture, marque ou modèle si connu…' },
+      { label: 'Installer / remplacer la serrure / le mécanisme', sub: 'Prix selon le modèle', work: [120, 140, 175], extra: 'Prix de départ (serrure monopoint), selon le modèle : confirmé au rappel', prec: 'Type de porte, nombre de points de fermeture, marque ou modèle si connu…' },
       { label: 'Installer / remplacer un verrou', sub: 'Prix selon le modèle', work: [100, 115, 145], extra: 'Prix de départ (verrou simple), selon le modèle : confirmé au rappel', prec: 'Type de porte, emplacement du verrou, marque si connue…' },
       { label: 'Autre situation, pas urgent', sub: 'Sans prix : nous vous rappelons pour en discuter', work: null }
     ]
@@ -339,7 +341,7 @@
       '<div class="rdv-row"><div>' + fld('p', 'Prénom *', 'given-name', 'text') + '</div><div>' + fld('n', 'Nom *', 'family-name', 'text') + '</div></div>' +
       '<div class="rdv-row"><div>' + fld('t', 'Téléphone *', 'tel', 'tel') + '</div><div>' + fld('m', 'E-mail *', 'email', 'email') + '</div></div>' +
       (urgent
-        ? '<label class="rdv-label" for="rdv-c">Précisions sur l’intervention' + (CFG.precisionsRequired ? ' *' : ' (facultatif)') + '</label><p class="rdv-ex">Deux lignes suffisent. Exemple : ' + e(S.sit.prec || '') + '</p><textarea class="rdv-input" id="rdv-c" rows="2" maxlength="' + CFG.precisionsMax + '">' + e(f.c) + '</textarea><div class="rdv-cnt" id="rdv-cnt">' + f.c.length + ' / ' + CFG.precisionsMax + '</div><div class="rdv-ferr" id="rdv-e_c" hidden></div>' + (CFG.photoHint ? '<p class="rdv-hint">' + e(CFG.photoHint) + '</p>' : '')
+        ? '<label class="rdv-label" for="rdv-c">Précisions sur l’intervention' + (CFG.precisionsRequired ? ' *' : ' (facultatif)') + '</label><p class="rdv-ex">Deux lignes suffisent. Exemple : ' + e(S.sit.prec || '') + '</p><textarea class="rdv-input" id="rdv-c" rows="2" maxlength="' + CFG.precisionsMax + '">' + e(f.c) + '</textarea><div class="rdv-cnt" id="rdv-cnt">' + f.c.length + ' / ' + CFG.precisionsMax + '</div><div class="rdv-ferr" id="rdv-e_c" hidden></div>' + (CFG.photoHint ? '<p class="rdv-hint">' + e(CFG.photoHint) + ' <a class="rdv-wa" href="' + CFG.waUrl + '" target="_blank" rel="noopener" aria-label="WhatsApp 07 43 99 04 37"><i>' + CFG.waIcon + '</i>' + CFG.phoneLabel + '</a></p>' : '')
         : '<label class="rdv-label" for="rdv-c">Votre demande (facultatif)</label><textarea class="rdv-input" id="rdv-c" rows="3" maxlength="' + CFG.precisionsMax + '">' + e(f.c) + '</textarea><div class="rdv-cnt" id="rdv-cnt">' + f.c.length + ' / ' + CFG.precisionsMax + '</div>') +
       '<input type="checkbox" id="rdv-bot" class="rdv-bot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="rdv-rgpd"><label class="rdv-check"><input type="checkbox" id="rdv-rgpd"' + (f.rgpd ? ' checked' : '') + '><span>J’accepte que mes données soient utilisées pour traiter ma demande, conformément à la <button type="button" class="rdv-link" id="rdv-pc">politique de confidentialité</button>. *</span></label><div class="rdv-ferr" id="rdv-e_rgpd" hidden></div></div>' +
