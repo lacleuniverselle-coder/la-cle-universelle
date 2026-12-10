@@ -30,7 +30,7 @@
     phoneLabel: '07 43 99 04 37',
     /* Envoi : même compte Web3Forms que le formulaire de contact */
     endpoint: 'https://api.web3forms.com/submit',
-    accessKey: 'c3845fad-f632-4795-8646-3e796cc8ecfc',
+    accessKey: 'fcf4636a-36e5-420d-b365-c19f5a41d592',
     subject: 'Demande de RDV — La clé universElle',
     fromName: 'La clé universElle',
     alertText: 'Odeur de gaz, plaque allumée ou danger immédiat : appelez d’abord les pompiers (18 ou 112).',
