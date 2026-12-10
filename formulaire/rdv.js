@@ -42,8 +42,8 @@
       { label: 'Porte fermée à clé', sub: 'Clé perdue, volée ou oubliée', work: [150, 170, 190], prec: 'Porte blindée ou standard, étage, digicode ou interphone, clé perdue ou volée…' },
       { label: 'Changer le cylindre / barillet', sub: 'Pièce non incluse', work: [100, 120, 130], extra: 'Pièce non incluse', prec: 'Marque ou longueur du cylindre si vous la connaissez, nombre de clés à remettre, type de porte…' },
       { label: 'Clé cassée / coincée dans la serrure', sub: 'Un morceau est resté dedans, ou elle ne tourne plus', work: [140, 180, 210], prec: 'Morceau resté dedans ou clé entière coincée, côté intérieur ou extérieur, type de porte…' },
-      { label: 'Installer / remplacer la serrure / le mécanisme', sub: 'Prix selon le modèle', work: [120, 140, 175], extra: 'Prix de départ (serrure monopoint), selon le modèle : confirmé au rappel', prec: 'Type de porte, nombre de points de fermeture, marque ou modèle si connu…' },
-      { label: 'Installer / remplacer un verrou', sub: 'Prix selon le modèle', work: [100, 115, 145], extra: 'Prix de départ (verrou simple), selon le modèle : confirmé au rappel', prec: 'Type de porte, emplacement du verrou, marque si connue…' },
+      { label: 'Remplacer la serrure / le mécanisme', sub: 'Pièce non incluse, prix selon le modèle', work: [120, 140, 175], extra: 'Prix de départ (serrure monopoint), selon le modèle : confirmé au rappel', prec: 'Type de porte, nombre de points de fermeture, marque ou modèle si connu…' },
+      { label: 'Installer / remplacer un verrou', sub: 'Pièce non incluse, prix selon le modèle', work: [100, 115, 145], extra: 'Prix de départ (verrou simple), selon le modèle : confirmé au rappel', prec: 'Type de porte, emplacement du verrou, marque si connue…' },
       { label: 'Autre situation, pas urgent', sub: 'Sans prix : nous vous rappelons pour en discuter', work: null }
     ]
   };

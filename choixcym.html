@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Choisir mon offre Cymer Monday | La clé universElle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body { margin: 0; background: #482664; }
+/* =====================================================================
+   rdv.css — Pastille « Prendre RDV » + popup de demande
+   La clé universElle · isolé de style.css (tout est préfixé « rdv- »)
+   Bureau : fenêtre centrée · Mobile (< 720 px) : plein écran
+   ===================================================================== */
+
+/* ---------- Pastille (à gauche, sur le modèle de .call-bubble) ---------- */
+.rdv-bubble {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    height: 46px;
+    padding: 0 1.15rem 0 .95rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fac517;
+    color: #482664;
+    font: 600 .92rem/1 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.6);
+    transform-origin: left bottom;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s, visibility 0s .2s, background .15s;
+}
+.rdv-bubble.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+.rdv-bubble:hover { background: #ffd23f; }
+.rdv-bubble:focus-visible { outline: 3px solid #482664; outline-offset: 3px; }
+
+/* ---------- Fenêtre ---------- */
+.rdv-overlay {
+    --rdv-violet: #482664;
+    --rdv-lilas: #8d68b1;
+    --rdv-lilas-clair: #b99bd6;
+    --rdv-pale: #f4eefa;
+    --rdv-jaune: #fac517;
+    --rdv-texte: #241238;
+    --rdv-muted: #6b5a80;
+    --rdv-line: #e0d3ee;
+    --rdv-err: #b3261e;
+
+    position: fixed;
+    inset: 0;
+    z-index: 990;               /* sous la politique de confidentialité (1000) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(36, 18, 56, .72);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--rdv-texte);
+    animation: rdv-fade .2s ease-out;
+}
+.rdv-overlay[hidden] { display: none; }
+.rdv-overlay *, .rdv-overlay *::before, .rdv-overlay *::after { box-sizing: border-box; }
+
+.rdv-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    max-height: min(780px, calc(100vh - 2rem));
+    max-height: min(780px, calc(100dvh - 2rem));
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(20, 8, 36, .45);
+    animation: rdv-rise .24s ease-out;
+}
+
+/* En-tête violet : retour, étape, fermer */
+.rdv-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .6rem .55rem 1.1rem;
+    background: var(--rdv-violet);
+    color: #fff;
+    min-height: 52px;
+}
+.rdv-step { flex: 1; font-size: .88rem; color: var(--rdv-lilas-clair); }
+.rdv-back {
+    background: none; border: 0; padding: .5rem 0; margin: 0;
+    color: #fff; font: inherit; font-size: .9rem; font-weight: 500;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.rdv-back[hidden] { display: none; }
+.rdv-close {
+    flex: none; width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .12); border: 0; border-radius: 50%; padding: 0;
+    color: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer;
+    transition: background .15s;
+}
+.rdv-close:hover { background: rgba(255, 255, 255, .24); }
+.rdv-bar { height: 4px; background: rgba(72, 38, 100, .14); }
+.rdv-bar i { display: block; height: 100%; width: 0; background: var(--rdv-jaune); border-radius: 0 2px 2px 0; transition: width .25s; }
+
+.rdv-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.3rem 1.3rem 1.6rem;
+}
+.rdv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Textes ---------- */
+.rdv-body h1 { font-size: 1.4rem; line-height: 1.2; font-weight: 700; color: var(--rdv-violet); margin: 0 0 .4rem; outline: none; }
+.rdv-h2 { font-size: 1.05rem; font-weight: 700; color: var(--rdv-violet); margin: 1.6rem 0 0; }
+.rdv-sub { color: var(--rdv-muted); font-size: .95rem; margin: 0 0 1.1rem; }
+.rdv-sub--or { margin: 1.2rem 0 .6rem; }
+.rdv-sub--tight { margin: .25rem 0 0; }
+.rdv-ex { color: var(--rdv-muted); font-size: .88rem; margin: 0 0 .4rem; }
+.rdv-note { color: var(--rdv-muted); font-size: .82rem; margin: 0 0 .4rem; }
+.rdv-note a, .rdv-hint a, .rdv-err a { color: var(--rdv-violet); text-underline-offset: 2px; }
+.rdv-hint { color: var(--rdv-muted); font-size: .88rem; margin: .5rem 0 0; }
+.rdv-alert { font-size: .82rem; color: var(--rdv-muted); border-top: 1px solid var(--rdv-line); padding-top: .8rem; margin: 1.2rem 0 0; }
+
+/* ---------- Choix (étape 1, « au plus tôt ») ---------- */
+.rdv-opt {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    width: 100%; text-align: left; margin: 0 0 .6rem; padding: .85rem 1rem;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 12px;
+    font: inherit; cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.rdv-opt:hover { border-color: var(--rdv-lilas); background: var(--rdv-pale); }
+.rdv-opt b { display: block; font-weight: 600; }
+.rdv-opt span { display: block; color: var(--rdv-muted); font-size: .88rem; }
+.rdv-opt em { font-style: normal; font-weight: 700; color: var(--rdv-violet); white-space: nowrap; }
+
+/* ---------- Créneaux ---------- */
+.rdv-tabs { display: flex; gap: .5rem; margin-bottom: .7rem; }
+.rdv-tab {
+    flex: 1; padding: .65rem .4rem; min-height: 44px;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    font: inherit; font-size: .9rem; cursor: pointer;
+}
+.rdv-tab.on { background: var(--rdv-violet); border-color: var(--rdv-violet); color: #fff; font-weight: 600; }
+.rdv-tab:disabled { color: var(--rdv-muted); background: var(--rdv-pale); cursor: not-allowed; }
+.rdv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.rdv-slot {
+    padding: .75rem 0; min-height: 44px;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    font: inherit; font-weight: 500; cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.rdv-slot:hover:not(:disabled) { border-color: var(--rdv-lilas); background: var(--rdv-pale); }
+.rdv-slot:disabled { background: var(--rdv-pale); color: #9a8bad; cursor: not-allowed; text-decoration: line-through; }
+
+/* ---------- Récapitulatif / devis ---------- */
+.rdv-recap { background: var(--rdv-pale); border-radius: 12px; padding: .8rem 1rem; margin: 0 0 .8rem; font-size: .95rem; }
+.rdv-recap > div { display: flex; justify-content: space-between; gap: 1rem; padding: .18rem 0; }
+.rdv-recap > div > span:last-child { text-align: right; }
+.rdv-recap .rdv-b { font-weight: 700; }
+.rdv-recap .rdv-total { border-top: 1.5px solid var(--rdv-line); margin-top: .5rem; padding-top: .6rem; font-weight: 700; font-size: 1.1rem; color: var(--rdv-violet); }
+.rdv-recap .rdv-small { display: block; font-size: .82rem; color: var(--rdv-muted); padding-top: .2rem; }
+
+/* ---------- Champs ---------- */
+.rdv-label { display: block; font-size: .9rem; font-weight: 500; margin: .9rem 0 .3rem; }
+.rdv-input {
+    display: block; width: 100%; margin: 0;
+    padding: .7rem .8rem;
+    background: #fff; color: var(--rdv-texte);
+    border: 1.5px solid #d6c6e7; border-radius: 10px;
+    font: inherit; font-size: 16px;      /* 16 px : évite le zoom automatique sur iPhone */
+    transition: border-color .15s, box-shadow .15s;
+}
+textarea.rdv-input { resize: vertical; min-height: 4.2rem; }
+.rdv-input:focus { outline: none; border-color: var(--rdv-lilas); box-shadow: 0 0 0 3px rgba(141, 104, 177, .28); }
+.rdv-input.bad { border-color: var(--rdv-err); }
+.rdv-ferr { color: var(--rdv-err); font-size: .82rem; margin-top: .3rem; }
+.rdv-err { color: var(--rdv-err); font-size: .9rem; margin-top: .8rem; }
+.rdv-ferr[hidden], .rdv-err[hidden], .rdv-lst[hidden] { display: none; }
+.rdv-cnt { text-align: right; font-size: .8rem; color: var(--rdv-muted); margin-top: .2rem; }
+.rdv-row { display: flex; gap: .8rem; }
+.rdv-row > div { flex: 1; min-width: 0; }
+
+.rdv-ac { position: relative; }
+.rdv-lst {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
+    max-height: 260px; overflow: auto; margin-top: .3rem;
+    background: #fff; border: 1.5px solid var(--rdv-line); border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(36, 18, 56, .18);
+}
+.rdv-lst button {
+    display: block; width: 100%; text-align: left; padding: .7rem .8rem;
+    background: #fff; color: var(--rdv-texte); border: 0; font: inherit; font-size: .95rem; cursor: pointer;
+}
+.rdv-lst button.act, .rdv-lst button:hover { background: var(--rdv-pale); }
+
+/* Case RGPD */
+.rdv-rgpd { margin-top: 1.1rem; }
+.rdv-check { display: flex; align-items: flex-start; gap: .6rem; font-size: .88rem; color: var(--rdv-texte); cursor: pointer; }
+.rdv-check input { flex: none; width: 20px; height: 20px; margin: .1rem 0 0; accent-color: var(--rdv-violet); cursor: pointer; }
+.rdv-bot { display: none !important; }
+
+/* ---------- Boutons ---------- */
+.rdv-btn {
+    display: block; width: 100%; margin: 1.2rem 0 0; padding: .9rem 1rem; min-height: 48px;
+    background: var(--rdv-violet); color: #fff;
+    border: 0; border-radius: 12px;
+    font: inherit; font-weight: 600; cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+.rdv-btn:hover:not(:disabled) { background: #5a3380; }
+.rdv-btn:disabled { opacity: .65; cursor: wait; }
+.rdv-btn--go { background: var(--rdv-jaune); color: var(--rdv-violet); font-weight: 700; }
+.rdv-btn--go:hover:not(:disabled) { background: #ffd23f; }
+.rdv-btn--ghost { background: #fff; color: var(--rdv-violet); border: 1.5px solid var(--rdv-line); margin-top: .6rem; }
+.rdv-btn--ghost:hover:not(:disabled) { background: var(--rdv-pale); }
+.rdv-link {
+    background: none; border: 0; padding: 0; margin: 0;
+    color: var(--rdv-violet); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.rdv-foot { margin-top: 1rem; }
+.rdv-foot .rdv-link { font-size: .88rem; padding: .4rem 0; }
+.rdv-foot .rdv-link[hidden] { display: none; }
+
+/* Focus clavier */
+.rdv-overlay :focus-visible { outline: 3px solid var(--rdv-lilas); outline-offset: 2px; }
+.rdv-head :focus-visible { outline-color: #fff; }
+.rdv-btn--go:focus-visible { outline-color: var(--rdv-violet); }
+
+/* ---------- Animations ---------- */
+@keyframes rdv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rdv-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mobile : plein écran, sans être une vraie page ---------- */
+@media (max-width: 719px) {
+    .rdv-overlay { padding: 0; background: #fff; }
+    .rdv-panel {
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        animation: rdv-fade .2s ease-out;
+    }
+    .rdv-head { padding-top: calc(.55rem + env(safe-area-inset-top, 0px)); padding-left: calc(1.1rem + env(safe-area-inset-left, 0px)); padding-right: calc(.6rem + env(safe-area-inset-right, 0px)); }
+    .rdv-body { padding: 1.1rem 1.1rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
+    .rdv-body h1 { font-size: 1.3rem; }
+    .rdv-row { flex-direction: column; gap: 0; }
+    .rdv-tab { font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rdv-overlay, .rdv-panel { animation: none; }
+    .rdv-bubble, .rdv-bar i, .rdv-btn { transition: none; }
+}
+
+/* Lien WhatsApp */
+.rdv-hint .rdv-wa { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; font-weight: 600; }
+.rdv-wa i { display: inline-flex; padding: 3px; border-radius: 50%; background: #25d366; }
+
+/* ---------- Pastille sur ordinateur : plus petite, à droite, au-dessus du bouton d'appel ----------
+   Le mobile (< 720 px) n'est pas modifié.
+   46px = hauteur supposée du bouton d'appel (.call-bubble) : ajuster si les deux ne s'alignent pas. */
+@media (min-width: 720px) {
+    .rdv-bubble {
+        left: auto;
+        right: 1rem;
+        bottom: calc(1rem + 46px + .6rem + env(safe-area-inset-bottom, 0px));
+        height: 36px;
+        padding: 0 .9rem 0 .75rem;
+        gap: .4rem;
+        font-size: .8rem;
+        transform-origin: right bottom;
+    }
+    .rdv-bubble svg { width: 16px; height: 16px; }
+}
+/* Complément de rdv.css : cartes photo du formulaire Cymer Monday */
+.cy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: .6rem; }
+.cy-3 { grid-template-columns: repeat(3, 1fr); }
+.cy-card { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .6rem; background: #fff; color: #241238; border: 1.5px solid #e0d3ee; border-radius: 12px; font: inherit; font-size: .85rem; text-align: center; cursor: pointer; }
+.cy-card img { width: 100%; height: 90px; object-fit: contain; }
+.cy-card span { color: #6b5a80; font-size: .78rem; }
+.cy-card em { margin-top: auto; font-style: normal; font-weight: 700; color: #482664; font-size: 1rem; }
+.cy-card:hover, .cy-card.on { border-color: #482664; background-color: #f4eefa; }
+.cy-card.on { box-shadow: 0 0 0 2px #482664; }
+/* Packs mis en avant */
+.cy-card.cy-top, .cy-card.cy-a2p { grid-column: 1 / -1; border: 3px solid #482664; font-size: 1rem; }
+.cy-card.cy-a2p { order: -1; background: #482664; border-color: #fac517; color: #fff; }
+.cy-card.cy-a2p span { color: #eadcf7; }
+.cy-card.cy-a2p em { color: #fac517; }
+.cy-card em { font-size: 1.05rem; }
+.cy-photos { display: flex; justify-content: center; gap: .5rem; width: 100%; }
+.cy-card .cy-photos img { width: 50%; height: 120px; background: #fff; border-radius: 8px; padding: .3rem; box-sizing: border-box; }
+.cy-card.cy-a2p.on, .cy-card.cy-a2p:hover { background: #482664; border-color: #fac517; }
+.cy-card.cy-a2p.on { box-shadow: 0 0 0 3px #fac517; }
+.cy-sep { grid-column: 1 / -1; margin: .8rem 0 0; padding-top: .8rem; border-top: 2px solid #482664; color: #482664; font-weight: 700; text-align: center; }
+.cy-days .rdv-slot.on { background: #482664; color: #fff; }
+.cy-tel { font-size: 1.3rem; font-weight: 700; color: #482664; }
+</style>
+</head>
+<body>
+<noscript><p style="color:#fff;padding:1rem">Pour commander, appelez le 07 43 99 04 37.</p></noscript>
+<script>
+/* Commande Cymer Monday : popup en 5 étapes (à charger après rdv.css et cymer.css) */
+(function () {
+  var C = { lat: 43.6297657, lon: 1.4717541, max: 7, key: 'fcf4636a-36e5-420d-b365-c19f5a41d592', tel: '+33743990437', telTxt: '07 43 99 04 37' };
+  var FIN = new Date(2026, 11, 23, 23, 59, 59);
+  /* h = poignée : 's' standard, 'a' A2P*, '' aucune */
+  var O = [
+    ['Pack Sécurité Renforcée', 'Poignée blindée + cylindre renforcé', 355, 375, 's', 'coloris-aspect-inox', 1],
+    ['Pack Haute Sécurité A2P*', 'Poignée et cylindre certifiés', 525, 555, 'a', 'cylindre-y8c-a2p', 1],
+    ['Pack mixte : cylindre A2P*', '+ poignée blindée standard', 485, 510, 's', 'cylindre-y8c-a2p', 1],
+    ['Pack mixte : poignée A2P*', '+ cylindre renforcé', 399, 420, 'a', 'coloris-noir', 1],
+    ['Poignée blindée seule', 'Standard', 230, 0, 's', 'coloris-argente', 0],
+    ['Poignée blindée A2P* seule', 'Certifiée', 275, 0, 'a', 'coloris-noir', 0],
+    ['Cylindre renforcé seul', 'Standard', 145, 0, '', 'cylindre-y7plus', 0],
+    ['Cylindre A2P* seul', 'Certifié', 280, 0, '', 'cylindre-y8c-a2p', 0]
+  ];
+  var CONF = [['Double béquille', 'config-double-bequille'], ['Palière', 'config-paliere'], ['Borgne', 'config-borgne']];
+  var COL = [['Aspect inox', 'aspect-inox'], ['Noir', 'noir'], ['Argenté', 'argente'], ['Laiton poli', 'laiton-poli'], ['Champagne', 'champagne'], ['Doré', 'dore'], ['Gris perle', 'gris-perle']];
+  var S, i, ov, view, timer;
+  function $(id) { return document.getElementById('cy-' + id); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function card(group, n, img, title, sub, price, on) {
+    return '<button type="button" class="cy-card' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" data-g="' + group + '" data-n="' + n + '">' + (img.indexOf('+') > 0 ? '<span class="cy-photos">' + img.split('+').map(function (f) { return '<img src="' + f + '.webp" alt="">'; }).join('') + '</span>' : '<img src="' + img + '.webp" alt="">') + '<b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + (price ? '<em>' + price + ' €</em>' : '') + '</button>';
+  }
+  function next(label) { return '<div class="rdv-err" id="cy-err" role="alert" hidden></div><button type="button" class="rdv-btn" id="cy-next">' + (label || 'Continuer') + '</button>'; }
+  function err(t) { $('err').textContent = t; $('err').hidden = false; }
+  function field(k, label, type, auto) { return '<label class="rdv-label" for="cy-' + k + '">' + label + '</label><input class="rdv-input" id="cy-' + k + '" type="' + type + '" autocomplete="' + auto + '">'; }
+  function km(lat, lon) {
+    var r = Math.PI / 180, a = Math.pow(Math.sin((lat - C.lat) * r / 2), 2) + Math.cos(C.lat * r) * Math.cos(lat * r) * Math.pow(Math.sin((lon - C.lon) * r / 2), 2);
+    return 12742 * Math.asin(Math.sqrt(a));
+  }
+  function days() {
+    var out = [], d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 1);
+    while (d <= FIN) { out.push(d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })); d.setDate(d.getDate() + 1); }
+    return out;
+  }
+  function go(n) { i = n; render(); }
+  function render() {
+    var o = O[S.o], h = '';
+    var over = new Date() > FIN;
+    $('back').hidden = over || i === 0 || i > 4;
+    $('step').textContent = over || i > 4 ? '' : 'Étape ' + (i + 1) + ' sur 5';
+    $('bar').style.width = Math.min(i + 1, 5) * 20 + '%';
+    if (over) { view.innerHTML = '<h1>Offre terminée</h1><p class="rdv-sub">Appelez-nous pour connaître les tarifs actuels.</p><a class="cy-tel" href="tel:' + C.tel + '">' + C.telTxt + '</a>'; return; }
+    if (i === 0) {
+      h = '<h1>Votre offre</h1><p class="rdv-sub">Pose et déplacement offerts. Prix TTC.</p><div class="cy-grid">' + O.map(function (x, n) {
+        var img = n === 0 ? 'coloris-aspect-inox+cylindre-y7plus' : n === 1 ? 'coloris-noir+cylindre-y8c-a2p' : x[5];
+        var html = card('o', n, img, x[0], x[1], x[2], n === S.o);
+        if (n < 2) html = html.replace('class="cy-card', 'class="cy-card ' + (n ? 'cy-a2p' : 'cy-top'));
+        return (n === 2 ? '<div class="cy-sep">Autres formules</div>' : '') + html;
+      }).join('') + '</div>';
+    } else if (i === 1) {
+      var a = o[4] === 'a';
+      h = '<h1>Votre poignée</h1><h2 class="rdv-h2">Configuration</h2><div class="cy-grid cy-3">' + CONF.slice(0, a ? 2 : 3).map(function (x) { return card('conf', x[0], x[1], x[0], '', 0, S.conf === x[0]); }).join('') +
+        '</div><h2 class="rdv-h2">Coloris</h2><div class="cy-grid cy-3">' + COL.slice(0, a ? 2 : 7).map(function (x) { return card('col', x[0], 'coloris-' + x[1], a && x[1] === 'aspect-inox' ? 'Inox' : x[0], '', 0, S.col === x[0]); }).join('') + '</div>' + next();
+    } else if (i === 2) {
+      h = '<h1>Votre adresse</h1><p class="rdv-sub">Choisissez-la dans la liste.</p><div class="rdv-ac">' + field('adr', 'Adresse', 'text', 'off') + '<div class="rdv-lst" id="cy-lst" hidden></div></div>' + next();
+    } else if (i === 3) {
+      h = '<h1>Jour souhaité</h1><p class="rdv-sub">C’est un souhait : il sera confirmé par mon appel.</p><div class="rdv-grid cy-days">' + days().map(function (d) { return '<button type="button" class="rdv-slot' + (S.day === d ? ' on' : '') + '" data-g="day" data-n="' + d + '">' + d + '</button>'; }).join('') + '</div>' +
+        (days().length ? '' : '<p>Plus de date en ligne, appelez le <a href="tel:' + C.tel + '">' + C.telTxt + '</a>.</p>');
+    } else if (i === 4) {
+      h = '<h1>Votre devis</h1><div class="rdv-recap">' + rows().map(function (r) { return '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('') +
+        '<span class="rdv-small">Prix TTC. Sur rendez-vous, dans la limite des stocks.</span></div>' +
+        field('nom', 'Nom *', 'text', 'name') + field('phone', 'Téléphone *', 'tel', 'tel') + field('mail', 'E-mail', 'email', 'email') + field('info', 'Précisions (étage, type de porte…)', 'text', 'off') +
+        '<input type="checkbox" id="cy-bot" class="rdv-bot" tabindex="-1"><div class="rdv-rgpd"><label class="rdv-check"><input type="checkbox" id="cy-ok"><span>J’accepte que mes données soient utilisées pour traiter ma demande (<a href="mentions-legales.html" target="_blank">mentions légales</a>). *</span></label></div>' + next('Envoyer ma commande');
+    } else {
+      h = '<h1>Demande envoyée</h1><p class="rdv-sub">Je vous appelle pour confirmer le jour, la compatibilité avec votre porte et l’acompte.</p>';
+    }
+    view.innerHTML = h; view.scrollTop = 0;
+    if (i === 2) address();
+    if (i === 4) ['nom', 'phone', 'mail', 'info'].forEach(function (k) { $(k).value = S[k] || ''; $(k).oninput = function () { S[k] = this.value; }; });
+    if ($('next')) $('next').onclick = check;
+  }
+  function rows() {
+    var o = O[S.o], r = [[o[0], o[6] ? '<s>' + o[3] + ' €</s>' : o[2] + ' €']];
+    if (o[4]) r.push(['Poignée', S.conf + ', ' + S.col.toLowerCase()]);
+    if (o[6]) r.push(['Remise de 5 %', '−' + (o[3] - o[2]) + ' €']);
+    r.push(['Pose et déplacement', 'offerts'], ['Jour souhaité', S.day], ['<b>Total</b>', '<b>' + o[2] + ' €</b>'], ['Acompte à la commande', (o[6] ? 200 : o[2]) + ' €']);
+    return r;
+  }
+  function address() {
+    var inp = $('adr'), lst = $('lst');
+    inp.value = S.adr || '';
+    inp.oninput = function () {
+      S.adr = inp.value; S.dist = null; lst.hidden = true; $('err').hidden = true;
+      clearTimeout(timer);
+      if (inp.value.trim().length < 4) return;
+      var q = inp.value;
+      timer = setTimeout(function () {
+        fetch('https://data.geopf.fr/geocodage/search/?q=' + encodeURIComponent(q) + '&type=housenumber&limit=5&autocomplete=1&lat=' + C.lat + '&lon=' + C.lon)
+          .then(function (r) { return r.json(); }).then(function (j) {
+            if (q !== inp.value) return;
+            lst.innerHTML = '';
+            (j.features || []).forEach(function (f) {
+              var b = document.createElement('button'); b.type = 'button'; b.textContent = f.properties.label;
+              b.onclick = function () {
+                var c = f.geometry.coordinates;
+                S.adr = inp.value = f.properties.label; S.dist = km(c[1], c[0]); lst.hidden = true;
+                if (S.dist > C.max) err('Cette adresse est hors de la zone de 7 km de l’offre. Appelez le ' + C.telTxt + '.');
+              };
+              lst.appendChild(b);
+            });
+            lst.hidden = !lst.children.length;
+          }).catch(function () { err('Recherche d’adresse indisponible. Appelez le ' + C.telTxt + '.'); });
+      }, 300);
+    };
+  }
+  function check() {
+    if (i === 1) return S.conf && S.col ? go(2) : err('Choisissez une configuration et un coloris.');
+    if (i === 2) return S.dist != null && S.dist <= C.max ? go(3) : err('Choisissez dans la liste une adresse située à moins de 7 km. Sinon, appelez le ' + C.telTxt + '.');
+    if (!(S.nom || '').trim()) return err('Indiquez votre nom.');
+    if ((S.phone || '').replace(/\D/g, '').length < 10) return err('Indiquez un numéro à 10 chiffres.');
+    if (!$('ok').checked) return err('Cochez la case d’accord.');
+    var fd = new FormData(), btn = $('next'), o = O[S.o];
+    var data = { access_key: C.key, subject: 'Commande Cymer Monday — La clé universElle', Offre: o[0] + ' (' + o[1] + ')', 'Type et coloris': o[4] ? S.conf + ', ' + S.col : 'sans', Prix: o[2] + ' €', Acompte: (o[6] ? 200 : o[2]) + ' €', Adresse: S.adr, 'Date voulue': S.day, Nom: S.nom, Tel: S.phone, Infos: S.info || '-' };
+    if (S.mail) data.email = S.mail;
+    if ($('bot').checked) data.botcheck = 'on';
+    for (var k in data) fd.append(k, data[k]);
+    function fail() { btn.disabled = false; err('Envoi impossible. Réessayez ou appelez le ' + C.telTxt + '.'); }
+    btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
+      .then(function (r) { return r.json(); }).then(function (d) { if (d.success) { go(5); S = { o: 0 }; } else fail(); }).catch(fail);
+  }
+  function close() { location.href = 'cymer-monday.html'; }
+  function open() {
+    if (!ov) {
+      ov = document.createElement('div'); ov.className = 'rdv-overlay';
+      ov.innerHTML = '<div class="rdv-panel" role="dialog" aria-modal="true" aria-label="Commande Cymer Monday"><div class="rdv-head"><button type="button" class="rdv-back" id="cy-back">Retour</button><span class="rdv-step" id="cy-step"></span><button type="button" class="rdv-close" id="cy-x" aria-label="Fermer">✕</button></div><div class="rdv-bar"><i id="cy-bar"></i></div><div class="rdv-body" id="cy-view"></div></div>';
+      document.body.appendChild(ov); view = $('view'); S = { o: 0 }; i = 0;
+      $('x').onclick = close;
+      $('back').onclick = function () { go(i === 2 && !O[S.o][4] ? 0 : i - 1); };
+      view.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-g]'); if (!b) return;
+        var g = b.dataset.g, n = b.dataset.n;
+        if (g === 'o') { if (S.o !== +n) { S.conf = S.col = null; } S.o = +n; go(O[S.o][4] ? 1 : 2); }
+        else if (g === 'day') { S.day = n; go(4); }
+        else { S[g] = n; var y = view.scrollTop; render(); view.scrollTop = y; }
+      });
+    }
+    if (i > 4) i = 0;
+    render();
+  }
+  open();
+})();
+</script>
+</body>
+</html>
