@@ -336,7 +336,7 @@
       (type === 'tel' ? ' inputmode="tel"' : '') + ' value="' + e(S.f[id]) + '"><div class="rdv-ferr" id="rdv-e_' + id + '" hidden></div>';
   }
   function check(id) {
-    var el = $(id), v = el.value.trim(), m = v ? CHECK[id](v) : (id === 'm' ? '' : 'Ce champ est obligatoire.'), er = $('e_' + id);
+    var el = $(id), v = el.value.trim(), m = v ? CHECK[id](v) : 'Ce champ est obligatoire.', er = $('e_' + id);
     er.textContent = m; er.hidden = !m; el.classList.toggle('bad', !!m); el.setAttribute('aria-invalid', m ? 'true' : 'false');
     if (!m && id === 't') el.value = phone(v).replace(/(\d{2})(?=\d)/g, '$1 ');
     if (!m && id === 'm') el.value = v.toLowerCase();
@@ -365,9 +365,9 @@
       head = '<h1>Vos coordonnées</h1><div class="rdv-recap">' + rows + '</div>';
     }
     view.innerHTML = head +
-      '<h2 class="rdv-h2">Personne à contacter</h2><p class="rdv-sub rdv-sub--tight">Nous vous rappelons pour confirmer avant de partir. Prénom, nom et téléphone sont obligatoires. L’e-mail est facultatif.</p>' +
+      '<h2 class="rdv-h2">Personne à contacter</h2><p class="rdv-sub rdv-sub--tight">Nous vous rappelons pour confirmer avant de partir. Prénom, nom, téléphone et e-mail sont obligatoires.</p>' +
       '<div class="rdv-row"><div>' + fld('p', 'Prénom *', 'given-name', 'text') + '</div><div>' + fld('n', 'Nom *', 'family-name', 'text') + '</div></div>' +
-      '<div class="rdv-row"><div>' + fld('t', 'Téléphone *', 'tel', 'tel') + '</div><div>' + fld('m', 'E-mail (facultatif)', 'email', 'email') + '</div></div>' +
+      '<div class="rdv-row"><div>' + fld('t', 'Téléphone *', 'tel', 'tel') + '</div><div>' + fld('m', 'E-mail *', 'email', 'email') + '</div></div>' +
       (urgent
         ? '<label class="rdv-label" for="rdv-c">Précisions sur l’intervention' + (CFG.precisionsRequired ? ' *' : ' (facultatif)') + '</label><p class="rdv-ex">Deux lignes suffisent. Exemple : ' + e(S.sit.prec || '') + '</p><textarea class="rdv-input" id="rdv-c" rows="2" maxlength="' + CFG.precisionsMax + '">' + e(f.c) + '</textarea><div class="rdv-cnt" id="rdv-cnt">' + f.c.length + ' / ' + CFG.precisionsMax + '</div><div class="rdv-ferr" id="rdv-e_c" hidden></div>' + (CFG.photoHint ? '<p class="rdv-hint">' + e(CFG.photoHint) + ' <a class="rdv-wa" href="' + CFG.waUrl + '" target="_blank" rel="noopener" aria-label="WhatsApp 07 43 99 04 37"><i>' + CFG.waIcon + '</i>' + CFG.phoneLabel + '</a></p>' : '')
         : '<label class="rdv-label" for="rdv-c">Votre demande (facultatif)</label><textarea class="rdv-input" id="rdv-c" rows="3" maxlength="' + CFG.precisionsMax + '">' + e(f.c) + '</textarea><div class="rdv-cnt" id="rdv-cnt">' + f.c.length + ' / ' + CFG.precisionsMax + '</div>') +
@@ -412,8 +412,7 @@
     fd.append('prenom', $('p').value.trim());
     fd.append('nom', $('n').value.trim());
     fd.append('telephone', phone($('t').value.trim()));
-    var mail = $('m').value.trim();
-    if (mail) fd.append('email', mail); else fd.append('email_client', '(non renseigné)');
+    fd.append('email', $('m').value.trim());
     fd.append('precisions', $('c').value.trim() || '(non renseigné)');
     fd.append('rgpd', 'accepté');
 
