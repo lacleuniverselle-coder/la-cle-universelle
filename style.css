@@ -4818,3 +4818,22 @@ body.pq-page { font-family: "Inter", sans-serif; }
 /* ===== Lien nav "Offre" (offres temporaires) ===== */
 .nav-links a.nav-offre, .mobile-menu a.nav-offre { display: inline-flex; align-items: center; gap: .4rem; }
 .nav-badge { background: #fac517; color: #482664; font-size: .68rem; font-weight: 800; line-height: 1.3; padding: .1rem .45rem; border-radius: 999px; }
+
+/* ===== Le concept : photo à gauche, de la hauteur du texte (titre → fin) ===== */
+.pq-page .pq-about.pq-about { grid-template-columns: 32% minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
+.pq-page .pq-about .pq-about-txt { display: contents; }
+.pq-page .pq-about .pq-about-txt > * { grid-column: 2; }
+.pq-page .pq-about .pq-about-txt > .pq-label { grid-row: 1; }
+.pq-page .pq-about .pq-h2 { margin-top: 0; }
+.pq-page .pq-about .pq-about-txt p:last-of-type { margin-bottom: 0; }
+/* lignes 2 à 5 = titre + 3 paragraphes : à ajuster si on ajoute un paragraphe */
+.pq-page .pq-about .pq-photo { grid-column: 1; grid-row: 2 / span 4; align-self: stretch; position: relative; width: 100%; margin: 0; }
+.pq-page .pq-about .pq-photo img { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 25%; }
+.pq-page .pq-about .pq-about-txt > .pq-creds { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .pq-page .pq-about.pq-about { grid-template-columns: clamp(160px, 28%, 260px) minmax(0, 1fr); column-gap: 1.8rem; }
+}
+
+/* ===== Le concept : silhouette entière dans le cadre, côtés remplis par la photo floutée ===== */
+.pq-page .pq-about .pq-photo::before { content: ""; position: absolute; inset: -20px; background: url("elena-atelier.webp") center / cover no-repeat; filter: blur(10px); clip-path: inset(20px round 14px); }
+.pq-page .pq-about .pq-photo img { object-fit: contain; object-position: center; }
