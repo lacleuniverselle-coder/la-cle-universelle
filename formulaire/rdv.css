@@ -147,8 +147,23 @@
 .rdv-opt span { display: block; color: var(--rdv-muted); font-size: .88rem; }
 .rdv-opt em { font-style: normal; font-weight: 700; color: var(--rdv-violet); white-space: nowrap; }
 
+/* Choix « Le plus tôt possible » : centré, jaune, plus visible */
+.rdv-opt--asap {
+    justify-content: center;
+    text-align: center;
+    background: var(--rdv-jaune);
+    border-color: var(--rdv-jaune);
+    color: var(--rdv-violet);
+    padding: 1.1rem 1rem;
+    box-shadow: 0 4px 12px rgba(72, 38, 100, .22);
+}
+.rdv-opt--asap b { font-size: 1.15rem; font-weight: 700; }
+.rdv-opt--asap span { color: var(--rdv-violet); }
+.rdv-opt--asap:hover { background: #ffd23f; border-color: #ffd23f; }
+.rdv-opt--asap:focus-visible { outline-color: var(--rdv-violet); }
+
 /* ---------- Créneaux ---------- */
-.rdv-tabs { display: flex; gap: .5rem; margin-bottom: .7rem; }
+.rdv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: .7rem; }
 .rdv-tab {
     flex: 1; padding: .65rem .4rem; min-height: 44px;
     background: #fff; color: var(--rdv-texte);
@@ -156,6 +171,8 @@
     font: inherit; font-size: .9rem; cursor: pointer;
 }
 .rdv-tab.on { background: var(--rdv-violet); border-color: var(--rdv-violet); color: #fff; font-weight: 600; }
+.rdv-tab b { display: block; font-weight: inherit; text-transform: capitalize; }
+.rdv-tab small { display: block; font-size: .75rem; opacity: .8; }
 .rdv-tab:disabled { color: var(--rdv-muted); background: var(--rdv-pale); cursor: not-allowed; }
 .rdv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
 .rdv-slot {

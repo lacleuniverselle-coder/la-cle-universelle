@@ -18,9 +18,10 @@
     maxKm: 14,
     detour: 1.3,
     geoUrl: 'https://data.geopf.fr/geocodage/search/',   /* Base Adresse Nationale (IGN) */
-    slotFrom: 8, slotTo: 22,       /* grille d’heures proposée */
-    dayFrom: 8, eveningFrom: 18,   /* jour : lun-ven 8h-18h · soir : lun-ven avant 8h et dès 18h · week-end : sam, dim, fériés */
-    tiers: ['Jour', 'Soir', 'Week-end'],
+    slotFrom: 9, slotTo: 23,       /* grille d’heures proposée */
+    dayFrom: 8.5, eveningFrom: 18, nightFrom: 23,   /* jour : lun-ven 8h30-18h · soir : lun-ven 18h-23h · nuit/week-end : lun-ven 23h-8h30, sam, dim, fériés */
+    daysAhead: 7,                  /* nombre de jours proposés, aujourd’hui compris */
+    tiers: ['Jour', 'Soir', 'Nuit/Week-end'],
     precisionsMax: 180,
     precisionsRequired: false,     /* true = le champ Précisions devient obligatoire */
     photoHint: 'Pour envoyer des photos, de préférence par WhatsApp :', /* vide = masqué */
@@ -36,11 +37,11 @@
     alertText: 'Odeur de gaz, plaque allumée ou danger immédiat : appelez d’abord les pompiers (18 ou 112).',
     noteHtml: 'Devis indicatif, confirmé par la serrurière avant son intervention. Prix nets, TVA non applicable. Déplacement inclus dans un rayon de 5 km, majoration au kilomètre au-delà (voir les <a href="/cgv.html" target="_blank" rel="noopener">CGV</a>).',
     confirmText: 'Merci, votre demande est bien enregistrée. Nous vous rappelons très vite pour confirmer l’intervention.',
-    /* work = [prix jour, prix soir, prix week-end] ; null = sans prix, pas urgent */
+    /* work = [prix jour, prix soir, prix nuit/week-end] ; null = sans prix, pas urgent */
     situations: [
-      { label: 'Porte claquée', sub: 'La clé est restée à l’intérieur', work: [120, 150, 180], prec: 'Type de porte (blindée, bois, vitrée…), étage, digicode ou interphone, présence d’un animal…' },
-      { label: 'Porte fermée à clé', sub: 'Clé perdue, volée ou oubliée', work: [150, 170, 190], prec: 'Porte blindée ou standard, étage, digicode ou interphone, clé perdue ou volée…' },
-      { label: 'Changer le cylindre / barillet', sub: 'Pièce non incluse', work: [100, 120, 130], extra: 'Pièce non incluse', prec: 'Marque ou longueur du cylindre si vous la connaissez, nombre de clés à remettre, type de porte…' },
+      { label: 'Porte claquée', sub: 'La clé est restée à l’intérieur', work: [120, 150, 190], prec: 'Type de porte (blindée, bois, vitrée…), étage, digicode ou interphone, présence d’un animal…' },
+      { label: 'Porte fermée à clé', sub: 'Clé perdue, volée ou oubliée', work: [150, 180, 210], prec: 'Porte blindée ou standard, étage, digicode ou interphone, clé perdue ou volée…' },
+      { label: 'Changer le cylindre / barillet', sub: 'Pièce non incluse', work: [110, 120, 150], extra: 'Pièce non incluse', prec: 'Marque ou longueur du cylindre si vous la connaissez, nombre de clés à remettre, type de porte…' },
       { label: 'Clé cassée / coincée dans la serrure', sub: 'Un morceau est resté dedans, ou elle ne tourne plus', work: [140, 180, 210], prec: 'Morceau resté dedans ou clé entière coincée, côté intérieur ou extérieur, type de porte…' },
       { label: 'Remplacer la serrure / le mécanisme', sub: 'Pièce non incluse, prix selon le modèle', work: [120, 140, 175], extra: 'Prix de départ (serrure monopoint), selon le modèle : confirmé au rappel', prec: 'Type de porte, nombre de points de fermeture, marque ou modèle si connu…' },
       { label: 'Installer / remplacer un verrou', sub: 'Pièce non incluse, prix selon le modèle', work: [100, 115, 145], extra: 'Prix de départ (verrou simple), selon le modèle : confirmé au rappel', prec: 'Type de porte, emplacement du verrou, marque si connue…' },
@@ -132,7 +133,7 @@
     }).observe(cible);
   }
 
-  /* ---------- Tarifs : jour / soir / week-end ---------- */
+  /* ---------- Tarifs : jour / soir / nuit-week-end ---------- */
   function easter(y) {
     var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e2 = b % 4, f = Math.floor((b + 8) / 25),
       g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
@@ -146,18 +147,26 @@
     return [1, 39, 50].some(function (o) { var x = easter(d.getFullYear()); x.setDate(x.getDate() + o); return x.getMonth() + 1 === m && x.getDate() === j; });
   }
   function nowH() { return new Date().getHours(); }
-  function chosenHour() { return S.asap ? nowH() : S.hour; }
+  function nowT() { var n = new Date(); return n.getHours() + n.getMinutes() / 60; }   /* heure décimale : 8h15 = 8,25 */
+  function chosenHour() { return S.asap ? nowT() : S.hour; }
   function tier() {
     var d = new Date(); d.setDate(d.getDate() + (S.asap ? 0 : S.day));
     var w = d.getDay(), h = chosenHour();
     if (w === 0 || w === 6 || isHoliday(d)) return 2;
-    return (h < CFG.dayFrom || h >= CFG.eveningFrom) ? 1 : 0;
+    if (h < CFG.dayFrom || h >= CFG.nightFrom) return 2;
+    return h >= CFG.eveningFrom ? 1 : 0;
   }
+  function dayDate(d) { var x = new Date(); x.setDate(x.getDate() + d); return x; }
   function dayLabel(d) {
-    var x = new Date(); x.setDate(x.getDate() + d);
-    return (d ? 'Demain' : 'Aujourd’hui') + ' (' + x.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) + ')';
+    var x = dayDate(d);
+    var top = d === 0 ? 'Aujourd’hui' : d === 1 ? 'Demain' : x.toLocaleDateString('fr-FR', { weekday: 'short' });
+    return '<b>' + top + '</b><small>' + x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + '</small>';
   }
-  function whenText() { return S.asap ? 'Au plus tôt' : (S.day ? 'Demain' : 'Aujourd’hui') + ' à ' + S.hour + 'h'; }
+  function whenText() {
+    if (S.asap) return 'Le plus tôt possible';
+    var jour = S.day === 0 ? 'Aujourd’hui' : S.day === 1 ? 'Demain' : dayDate(S.day).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    return jour + ' à ' + S.hour + 'h';
+  }
 
   /* ---------- Navigation entre étapes ---------- */
   function next() { S.i++; render(); }
@@ -305,9 +314,15 @@
     var today = nowH(), hasToday = today < CFG.slotTo;
     if (!hasToday && S.day === 0) S.day = 1;
     view.innerHTML = '<h1>Pour quand ?</h1><p class="rdv-sub">Tout de suite, ou à l’heure qui vous arrange.</p>' +
-      '<button type="button" class="rdv-opt" id="rdv-asap"><div><b>Au plus tôt</b><span>Dès qu’une serrurière est disponible</span></div></button>' +
+      '<button type="button" class="rdv-opt rdv-opt--asap" id="rdv-asap"><div><b>Le plus tôt possible</b><span>Dès que la serrurière est disponible</span></div></button>' +
       '<p class="rdv-sub rdv-sub--or">Ou choisissez un créneau</p>' +
-      '<div class="rdv-tabs"><button type="button" class="rdv-tab' + (S.day === 0 ? ' on' : '') + '" data-d="0"' + (hasToday ? '' : ' disabled') + '>' + dayLabel(0) + '</button><button type="button" class="rdv-tab' + (S.day === 1 ? ' on' : '') + '" data-d="1">' + dayLabel(1) + '</button></div>' +
+      '<div class="rdv-tabs">' + (function () {
+        var t = '';
+        for (var d = 0; d < CFG.daysAhead; d++) {
+          t += '<button type="button" class="rdv-tab' + (S.day === d ? ' on' : '') + '" data-d="' + d + '"' + (d === 0 && !hasToday ? ' disabled' : '') + '>' + dayLabel(d) + '</button>';
+        }
+        return t;
+      })() + '</div>' +
       '<div class="rdv-grid">' + (function () {
         var h = '';
         for (var x = CFG.slotFrom; x <= CFG.slotTo; x++) {
