@@ -1352,9 +1352,9 @@ let pendingCompta = null;   // infos lues dans le dernier PDF importé
 function comptaInfoFromLines(lines){
   const txt = lines.join(' ').replace(/\s+/g,' ');
   const o = { ref:'', date:'', mode:'', acquittee:false, montant:null };
-  let m = txt.match(/Facture N°\s*(\S+)/i); if(m) o.ref = m[1];
+  let m = txt.match(/(?:Facture N°|Référence\s*:)\s*(\S+)/i); if(m) o.ref = m[1];
   m = txt.match(/Net à payer\s*([\d\s.,]+?)\s*€/i); if(m) o.montant = pdfParseNumber(m[1]);
-  m = txt.match(/payée le\s*(\d{2})\/(\d{2})\/(\d{4})\s*par\s*([^.]+)\./i);
+  m = txt.match(/payée le\s*(\d{2})\/(\d{2})\/(\d{4})\s*par\s*(virement|esp[èe]ces|carte|cb|ch[èe]que|\S+)/i);
   if(m){
     o.acquittee = true;
     o.date = m[3]+'-'+m[2]+'-'+m[1];
@@ -1957,7 +1957,7 @@ function pdfTryParseRow(line, hasRemise){
   // Lit un montant à partir de la fin, en regroupant les milliers (« 1 236,32 »).
   // Sûr pour le total et la remise : ils sont toujours précédés d'une unité (€, %, -).
   const readAmountGreedy = ()=>{
-    if(i < 0 || !/^\d+([.,]\d+)?$/.test(tokens[i])) return null;
+    if(i < 0 || !/^-?\d+([.,]\d+)?$/.test(tokens[i])) return null;
     let str = tokens[i]; i--;
     while(i >= 0 && /^\d{1,3}$/.test(tokens[i]) && /^\d{3}([.,]\d+)?$/.test(str)){ str = tokens[i] + str; i--; }
     return pdfParseNumber(str);
@@ -2000,7 +2000,7 @@ function pdfTryParseRow(line, hasRemise){
   if(tokens[i] !== '€') return null;
   i--; if(i < 0) return null;
   const puTok = tokens[i];
-  if(!/^\d+([.,]\d+)?$/.test(puTok)) return null;
+  if(!/^-?\d+([.,]\d+)?$/.test(puTok)) return null;
 
   // Le PU peut être « 236,32 » (qty = jeton précédent) ou « 1 236,32 » (milliers, qty = jeton encore avant).
   // On garde l'hypothèse dont le calcul qté × PU (− remise) retombe sur le total HT de la ligne.
@@ -2027,19 +2027,20 @@ function pdfTryParseRow(line, hasRemise){
 
 function parseDevisLines(lines){
   let client = '';
-  const adrIdx = lines.findIndex(l=>l.trim().startsWith('Adressé à'));
+  const adrIdx = lines.findIndex(l=>/^(Adressé à|CLIENT\s*:?$)/.test(l.trim()));
   if(adrIdx !== -1 && lines[adrIdx+1]) client = lines[adrIdx+1].trim();
 
   let netAPayer = null;
   for(let i=0;i<lines.length;i++){
     const t = lines[i].trim();
-    if((t === 'Net à payer' || t === 'Total TTC') && lines[i+1]){
-      const m = lines[i+1].match(/([\d\s.,-]+)\s*€/);
+    const h = t.match(/^(?:Net à payer|Total TTC)(.*)$/i);
+    if(h){
+      const m = (h[1].trim() || lines[i+1] || '').match(/([\d\s.,-]+)\s*€/);
       if(m){ netAPayer = pdfParseNumber(m[1]); break; }
     }
   }
 
-  const headerRe = /^(Service|Matériel|Remise globale)\s+Qté\.?\s+PU\s*HT/i;
+  const headerRe = /^(Services?|Matériel|Remise globale)\s+Qté\.?\s+P\.?U\.?\s*HT/i;
   let currentSection = null;
   let servTotal = 0, remiseTotal = 0;
   let servCount = 0;
@@ -2048,7 +2049,7 @@ function parseDevisLines(lines){
   for(let idx=0; idx<lines.length; idx++){
     const line = lines[idx].trim();
     if(!line) continue;
-    if(line.startsWith('Coordonnées bancaires')) break;
+    if(currentSection && /^(Coordonnées bancaires|Modes de règlement|Total des remises|Total HT)/i.test(line)) break;
     const hm = line.match(headerRe);
     if(hm){
       const residual = line.slice(hm[1].length);
